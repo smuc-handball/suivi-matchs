@@ -926,7 +926,7 @@ def build_hub(teams_data, venues, meta, out):
   <img src="logo.jpg" alt="SMUC Handball" width="76" height="76">
   <div>
     <h1>Carnet de saison</h1>
-    <p>Résultats, classements et récits des équipes SMUC handball, tenus par des supporters.</p>
+    <p>Résultats, classements et récits, tenus par des supporters.</p>
   </div>
 </header>
 <main>
