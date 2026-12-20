@@ -698,25 +698,53 @@ def build_team(team, teams, venues, meta, out):
 
 
 def build_hub(teams_data, venues, meta, out):
+    """Accueil : un en-tête au blason, puis une tuile par équipe, rangées par catégorie."""
     now = datetime.now(timezone.utc)
-    cards = []
+    groups = {}
     for t in teams_data:
-        nxt = next((m for m in t["matches"] if m["main"] and not m["result"] and m["date"]
-                    and dt(m["date"]) > now), None)
-        line = ""
-        if nxt:
-            d = dt(nxt["date"])
-            line = (f'<span class="pick-next">Prochain match : {e(date_courte(d))} {heure(d)}, '
-                    f'{"contre" if nxt["home"] else "chez"} {e(court(nxt["opponent"]))}</span>')
-        cards.append(f'<li class="pick-row"><a class="pick" href="{t["slug"]}/" data-pick="{t["slug"]}">'
-                     f'<span class="pick-name">{e(t["name"])}</span>{line}</a>{fav_button(t["slug"], t["name"])}</li>')
+        cat, _, lvl = t["name"].partition(" ")
+        groups.setdefault(cat, []).append((t, lvl))
+    # prochain rendez-vous du club, toutes équipes confondues
+    nexts = sorted((dt(m["date"]) for t in teams_data for m in t["matches"]
+                    if m["main"] and not m["result"] and m["date"] and dt(m["date"]) > now))
+    rdv = ""
+    if nexts:
+        day0 = weekend_key(nexts[0])
+        same = [x for x in nexts if weekend_key(x) == day0]
+        rdv = (f'<p class="hub-rdv"><b>Prochain rendez-vous</b> {e(weekend_label(day0))} : '
+               f'{len(same)} match{"s" if len(same) > 1 else ""}</p>')
+    tiles = []
+    for cat, items in groups.items():
+        tiles.append(f'<h2 class="hub-cat">{e(cat)}</h2><ul class="tiles">')
+        for t, lvl in items:
+            nxt = next((m for m in t["matches"] if m["main"] and not m["result"] and m["date"] and dt(m["date"]) > now), None)
+            last = next((m for m in reversed(t["matches"]) if m["main"] and m["result"]), None)
+            me = next((x for x in t["standings"] if x["me"]), None)
+            rank = f'<span class="t-rank">{ordinal(me["rank"])}<small>/{len(t["standings"])}</small></span>' if me else ""
+            if nxt:
+                d = dt(nxt["date"])
+                nx = (f'<span class="t-next"><b>{e(cap1(date_courte(d)))} {heure(d)}</b>'
+                      f'{"contre" if nxt["home"] else "chez"} {e(court(nxt["opponent"]))}</span>')
+            else:
+                nx = '<span class="t-next"><b>Pas de match programmé</b></span>'
+            ls = ""
+            if last:
+                ls = (f'<span class="t-last">Dernier : <span class="score score-{last["result"]} score-inline">'
+                      f'<b>{last["score_us"]}</b><span>{last["score_them"]}</span></span></span>')
+            tiles.append(f'<li class="tile pick-row"><a class="pick" href="{t["slug"]}/" data-pick="{t["slug"]}">'
+                         f'<span class="t-head"><span class="t-lvl">{e(lvl)}</span>{rank}</span>{nx}{ls}</a>'
+                         f'{fav_button(t["slug"], t["name"])}</li>')
+        tiles.append("</ul>")
     body = f"""
-<header class="hub-head">
-  <img src="logo.jpg" alt="" width="88" height="88">
-  <div><h1>SMUC Handball</h1><p>Choisis ton équipe. Touche le cœur pour qu'elle s'ouvre directement à chaque visite.</p></div>
+<header class="hub-hero">
+  <img src="logo.jpg" alt="SMUC Handball" width="110" height="110">
+  <h1>SMUC Handball</h1>
+  <p>Marseille, depuis 1923</p>
 </header>
 <main>
-  <ul class="picks">{''.join(cards)}</ul>
+  {rdv}
+  <p class="hub-help">Choisis ton équipe. Touche le cœur pour qu'elle s'ouvre directement à chaque visite.</p>
+  <div class="picks">{''.join(tiles)}</div>
 </main>
 <footer class="foot"><p>{updated_line(meta)}. Source : FFHandball.</p></footer>"""
     (out / "index.html").write_text(
