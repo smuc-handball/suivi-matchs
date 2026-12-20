@@ -238,7 +238,7 @@ def score_svg(sheet, m, opp="Adversaire", marks=(), width=600, height=230):
     if m.get("ht_us") is not None:
         xh = X(half)
         ht = (f'<line x1="{xh}" y1="{T}" x2="{xh}" y2="{T + H}" class="g-ht"/>'
-              f'<text x="{xh + 6}" y="{T + 12}" class="g-lbl">Mi-temps {m["ht_us"]}-{m["ht_them"]}</text>')
+              f'<text x="{xh + 6}" y="{T + 12}" class="g-lbl">Mi-temps {(str(m["ht_us"]) + "-" + str(m["ht_them"])) if m["home"] else (str(m["ht_them"]) + "-" + str(m["ht_us"]))}</text>')
     dots = []
     for t, n in marks:
         cx, cy = X(min(t, end)), Y(us_at(t))

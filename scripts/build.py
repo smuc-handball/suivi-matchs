@@ -154,7 +154,7 @@ def ics(team, matches, venues):
         loc = f"{v['name']}, {v['street']}, {v['zip']} {v['city']}" if v else ""
         title = f"SMUC {team['short']} {'vs' if m['home'] else '@'} {court(m['opponent'])}"
         if m["result"]:
-            title += f" ({m['score_us']}-{m['score_them']})"
+            title += f" ({hs(m)})"
         lines += ["BEGIN:VEVENT", f"UID:smuc-{m['id']}@suivi-matchs", f"DTSTAMP:{now}",
                   f"DTSTART:{start:%Y%m%dT%H%M%SZ}", f"DTEND:{end:%Y%m%dT%H%M%SZ}",
                   f"SUMMARY:{ics_escape(title)}", f"LOCATION:{ics_escape(loc)}",
@@ -230,7 +230,7 @@ def pct(a, b):
     return f"{round(100 * a / b)} %" if b else "—"
 
 
-def stat_rows(sh):
+def stat_rows(sh, home=True):
     u, t = sh["us"], sh["them"]
 
     def ratio(a, b):
@@ -253,7 +253,8 @@ def stat_rows(sh):
         if more is not None and ca != cb:
             best_us = (ca > cb) if more else (ca < cb)
             ka, kb = ("best", "") if best_us else ("", "best")
-        out.append(f'<tr><td class="n {ka}">{a}</td><th scope="row">{lbl}</th><td class="n {kb}">{b}</td></tr>')
+        l, r = (f'<td class="n {ka}">{a}</td>', f'<td class="n {kb}">{b}</td>') if home else (f'<td class="n {kb}">{b}</td>', f'<td class="n {ka}">{a}</td>')
+        out.append(f'<tr>{l}<th scope="row">{lbl}</th>{r}</tr>')
     return "".join(out)
 
 
@@ -281,7 +282,7 @@ def match_context(team, m, done_ids):
                 bits.append(f"Fin d'une série de {k} matchs sans défaite.")
         first = next((x for x in main[:idx] if x["opponent"] == m["opponent"]), None)
         if first:
-            a, b = first["score_us"], first["score_them"]
+            a, b = hs(first).split("-")
             if first["result"] == "D" and m["result"] == "V":
                 bits.append(f"Revanche du match aller, perdu {a}-{b}.")
             elif first["result"] == "V" and m["result"] == "V":
@@ -293,6 +294,32 @@ def match_context(team, m, done_ids):
         if me and idx == len(main) - 1:
             bits.append(f"Le SMUC est {ordinal(me['rank'])} du classement avec {me['pts']} points.")
     return " ".join(bits)
+
+
+
+def hs(m, a="score_us", b="score_them"):
+    """Score dans l'ordre officiel : l'équipe qui reçoit d'abord."""
+    x, y = m[a], m[b]
+    return f"{x}-{y}" if m["home"] else f"{y}-{x}"
+
+
+def chip(m, extra=""):
+    """Pastille de score, domicile à gauche ; le gagnant en noir (b = SMUC, span = adversaire)."""
+    us, th = f'<b>{m["score_us"]}</b>', f'<span>{m["score_them"]}</span>'
+    return f'<span class="score score-{m["result"]} {extra}">{us + th if m["home"] else th + us}</span>'
+
+
+def score_block(m, smuc_crest, opp_name, opp_crest):
+    """Bloc de score, domicile à gauche. Le gagnant est souligné."""
+    win = {"V": "us", "D": "them"}.get(m["result"])
+    sides = [("us", "SMUC", m["score_us"], smuc_crest), ("them", opp_name, m["score_them"], opp_crest)]
+    if not m["home"]:
+        sides.reverse()
+    (k1, n1, s1, c1), (k2, n2, s2, c2) = sides
+    w = lambda k: " is-win" if win == k else ""
+    return (f'<div class="last-side{w(k1)}">{c1}<span class="last-name">{n1}</span><b>{s1}</b></div>\n'
+            f'    <span class="last-sep">–</span>\n'
+            f'    <div class="last-side{w(k2)}"><b>{s2}</b><span class="last-name">{n2}</span>{c2}</div>')
 
 
 def build_match_pages(team, venues, meta, out):
@@ -322,7 +349,7 @@ def build_match_pages(team, venues, meta, out):
                 replay = (f'<p class="replay"><a class="btn btn-ghost" href="https://www.twitch.tv/{e(team["twitch"])}/videos" '
                           f'target="_blank" rel="noopener">{ico("play")}Revoir le match sur Twitch</a>'
                           f'<span>Replay disponible jusqu\'au {e(date_longue(until))}, si le match a été diffusé.</span></p>')
-        ht = f'<p class="last-meta">Mi-temps {m["ht_us"]}-{m["ht_them"]}</p>' if m.get("ht_us") is not None else ""
+        ht = f'<p class="last-meta">Mi-temps {hs(m, "ht_us", "ht_them")}</p>' if m.get("ht_us") is not None else ""
         verdict = {"V": "Victoire", "N": "Match nul", "D": "Défaite"}[m["result"]]
         where = "à domicile" if m["home"] else "à l'extérieur"
         prev_m = done[i - 1] if i > 0 else None
@@ -333,7 +360,7 @@ def build_match_pages(team, venues, meta, out):
         nav += (f'<a class="mnav-next" href="../{next_m["id"]}/"><span>Match suivant</span>{e(court(next_m["opponent"]))}</a>'
                 if next_m else '<span></span>')
         nav += "</nav>"
-        share_text = (f"SMUC {team['name']} {m['score_us']}-{m['score_them']} {opp}\n{title}\n"
+        share_text = (f"{hs(m)}, SMUC {team['name']} {'contre' if m['home'] else 'chez'} {opp}\n{title}\n"
                       f"{SITE_URL}{team['slug']}/matchs/{m['id']}/")
         body = f"""
 <header class="top"><a class="back" href="../../">{e(team['name'])}</a></header>
@@ -341,9 +368,7 @@ def build_match_pages(team, venues, meta, out):
   <p class="kicker"><span class="verdict verdict-{m['result']}">{verdict}</span>{e(cap1(date_longue(d)))}, {where}</p>
   <h1 class="m-title">{e(title)}</h1>
   <div class="last-score last-{m['result']} match-score">
-    <div class="last-side"><img class="crest crest-md" src="../../../logo.jpg" alt="" width="40" height="40"><span class="last-name">SMUC</span><b>{m['score_us']}</b></div>
-    <span class="last-sep">–</span>
-    <div class="last-side"><b>{m['score_them']}</b><span class="last-name">{e(opp)}</span>{crest(m['opponent_logo'], m['opponent'], 'crest crest-md')}</div>
+    {score_block(m, '<img class="crest crest-md" src="../../../logo.jpg" alt="" width="40" height="40">', e(opp), crest(m['opponent_logo'], m['opponent'], 'crest crest-md'))}
   </div>
   {ht}
   {f'<p class="m-ctx">{ctx}</p>' if ctx else ''}
@@ -352,7 +377,7 @@ def build_match_pages(team, venues, meta, out):
   <section class="block sec"><h2>Les chiffres</h2>
     {f'<p class="m-diff">{diff_txt}</p>' if diff_txt else ''}
     <table class="table vs"><colgroup><col class="vs-side"><col><col class="vs-side"></colgroup>
-    <thead><tr><th scope="col">SMUC</th><th scope="col"><span class="sr">Statistique</span></th><th scope="col">{e(opp)}</th></tr></thead><tbody>{stat_rows(sh)}</tbody></table>
+    <thead><tr><th scope="col">{"SMUC" if m["home"] else e(opp)}</th><th scope="col"><span class="sr">Statistique</span></th><th scope="col">{e(opp) if m["home"] else "SMUC"}</th></tr></thead><tbody>{stat_rows(sh, m["home"])}</tbody></table>
   </section>
   {replay}
   <button class="btn btn-ghost share-recit" type="button" data-share="{e(share_text)}">{ico("share")}Partager le récit</button>
@@ -361,12 +386,12 @@ def build_match_pages(team, venues, meta, out):
 </main>"""
         pd = root / m["id"]
         pd.mkdir(parents=True, exist_ok=True)
-        (pd / "index.html").write_text(page(f"SMUC {team['name']} {m['score_us']}-{m['score_them']} {opp}", body, 3,
+        (pd / "index.html").write_text(page(f"SMUC {team['name']} {'contre' if m['home'] else 'chez'} {opp}, {hs(m)}", body, 3,
                                             f"{title}. Récit du match SMUC {team['name']}."), encoding="utf-8")
     items = "".join(
         f'<li><a href="{m["id"]}/"><span class="m-when">{e(cap1(date_courte(dt(m["date"]))))}</span>'
         f'<span class="arc-opp">{e(recit.headline(sheet_of(m), m, court(m["opponent"])))}</span>'
-        f'<span class="score score-{m["result"]} score-inline"><b>{m["score_us"]}</b><span>{m["score_them"]}</span></span></a></li>'
+        f'{chip(m, "score-inline")}</a></li>'
         for m in reversed(done))
     body = f"""
 <header class="top"><a class="back" href="../">{e(team['name'])}</a></header>
@@ -386,7 +411,7 @@ def fav_button(slug, name):
 def half_time(m):
     if m.get("ht_us") is None or m.get("ht_them") is None:
         return ""
-    return f'<span class="ht">mi-temps {m["ht_us"]}-{m["ht_them"]}</span>'
+    return f'<span class="ht">mi-temps {hs(m, "ht_us", "ht_them")}</span>'
 
 
 def last_card(m, team):
@@ -394,17 +419,15 @@ def last_card(m, team):
     verdict = {"V": "Victoire", "N": "Match nul", "D": "Défaite"}[m["result"]]
     share = {"team": f"SMUC {team['name']}", "us": m["score_us"], "them": m["score_them"],
              "opp": court(m["opponent"]), "home": m["home"], "date": cap1(date_longue(d)),
-             "ht": f"{m['ht_us']}-{m['ht_them']}" if m.get("ht_us") is not None else "",
+             "ht": hs(m, "ht_us", "ht_them") if m.get("ht_us") is not None else "",
              "verdict": verdict, "url": f"{SITE_URL}{team['slug']}/"}
     return f"""
 <section class="last" hidden data-ts="{ts(m['date'])}" aria-labelledby="last-title">
   <h2 id="last-title" class="last-kicker">Dernier match <span>{e(cap1(date_longue(d)))}</span></h2>
   <div class="last-score last-{m['result']}">
-    <div class="last-side"><span class="last-name">SMUC</span><b>{m['score_us']}</b></div>
-    <span class="last-sep">–</span>
-    <div class="last-side"><b>{m['score_them']}</b><span class="last-name">{e(court(m['opponent']))}</span></div>
+    {score_block(m, "", e(court(m['opponent'])), "")}
   </div>
-  <p class="last-meta">{verdict} {'à domicile' if m['home'] else 'à l\'extérieur'}{(', mi-temps ' + str(m['ht_us']) + '-' + str(m['ht_them'])) if m.get('ht_us') is not None else ''}</p>
+  <p class="last-meta">{verdict} {'à domicile' if m['home'] else 'à l\'extérieur'}{(', mi-temps ' + hs(m, 'ht_us', 'ht_them')) if m.get('ht_us') is not None else ''}</p>
   {f'<a class="btn btn-ghost" href="matchs/{m["id"]}/">{ico("read")}Lire le récit</a>' if sheet_of(m) else ''}
   <button class="btn" type="button" data-share-score="{e(json.dumps(share, ensure_ascii=False))}">{ico("share")}Partager le score</button>
 </section>"""
@@ -564,8 +587,9 @@ def match_row(m, venues, team=None):
                 extra += ' <b class="key">match clé</b>'
     if m["result"]:
         score = (f'<span class="score-wrap"><a class="score score-{m["result"]}" href="{e(m["url"])}" target="_blank" rel="noopener" '
-                 f'aria-label="Score {m["score_us"]} à {m["score_them"]}">'
-                 f'<b>{m["score_us"]}</b><span>{m["score_them"]}</span></a>{half_time(m)}</span>')
+                 f'aria-label="Score {hs(m).replace("-", " à ")}">'
+                 + (f'<b>{m["score_us"]}</b><span>{m["score_them"]}</span>' if m["home"] else f'<span>{m["score_them"]}</span><b>{m["score_us"]}</b>')
+                 + f'</a>{half_time(m)}</span>')
     else:
         score = '<span class="score-tbd"></span>'
     if team and m.get("result") and (DATA / "matchs" / f"{m['id']}.json").exists():
@@ -729,8 +753,7 @@ def build_hub(teams_data, venues, meta, out):
                 nx = '<span class="t-next"><b>Pas de match programmé</b></span>'
             ls = ""
             if last:
-                ls = (f'<span class="t-last">Dernier : <span class="score score-{last["result"]} score-inline">'
-                      f'<b>{last["score_us"]}</b><span>{last["score_them"]}</span></span></span>')
+                ls = f'<span class="t-last"><span>Dernier match, {"à domicile" if last["home"] else "à l\'extérieur"}</span>{chip(last, "score-inline")}</span>'
             tiles.append(f'<li class="tile pick-row"><a class="pick" href="{t["slug"]}/" data-pick="{t["slug"]}">'
                          f'<span class="t-head"><span class="t-lvl">{e(lvl)}</span>{rank}</span>{nx}{ls}</a>'
                          f'{fav_button(t["slug"], t["name"])}</li>')
@@ -826,9 +849,9 @@ def build_coach(all_data, venues, meta, out):
                 f'<span>{e(cap1(date_courte(d)))} {heure(d)}, {e(place)}</span></span></li>')
 
     def res(d, t, m):
-        ht = f'<span>mi-temps {m["ht_us"]}-{m["ht_them"]}</span>' if m.get("ht_us") is not None else ""
+        ht = f'<span>mi-temps {hs(m, "ht_us", "ht_them")}</span>' if m.get("ht_us") is not None else ""
         return (f'<li><span class="cl-t">{e(t["short"])}</span><span class="cl-m"><b>{"contre" if m["home"] else "chez"} {e(court(m["opponent"]))}</b>{ht}</span>'
-                f'<span class="score score-{m["result"]} score-inline"><b>{m["score_us"]}</b><span>{m["score_them"]}</span></span></li>')
+                f'{chip(m, "score-inline")}</li>')
 
     upcoming = [x for x in allm if not x[2]["result"] and now - timedelta(hours=2) <= x[0] <= now + timedelta(days=35)]
     results = [x for x in reversed(allm) if x[2]["result"] and now - timedelta(days=21) <= x[0] <= now]

@@ -103,7 +103,7 @@
       x.font = "400 52px Graduate, serif"; x.fillText(d.team, 540, 360);
       x.font = "600 40px Barlow, sans-serif"; x.fillStyle = "#cfcfca"; x.fillText(d.date, 540, 425);
       x.fillStyle = "#fff"; x.font = "800 260px 'Barlow Condensed', sans-serif";
-      x.fillText(d.us + "–" + d.them, 540, 700);
+      x.fillText(d.home ? d.us + "–" + d.them : d.them + "–" + d.us, 540, 700);
       x.font = "700 56px 'Barlow Condensed', sans-serif";
       x.fillText((d.home ? "contre " : "chez ") + d.opp, 540, 800);
       x.font = "600 40px Barlow, sans-serif"; x.fillStyle = "#cfcfca";
@@ -111,7 +111,8 @@
       x.font = "500 30px Barlow, sans-serif"; x.fillText(d.url.replace("https://", ""), 540, 1010);
       c.toBlob(function (blob) {
         var file = new File([blob], "smuc-score.png", { type: "image/png" });
-        var text = d.team + " : " + d.us + "-" + d.them + (d.home ? " contre " : " chez ") + d.opp + "\n" + d.url;
+        var sc = d.home ? d.us + "-" + d.them : d.them + "-" + d.us;
+        var text = d.team + (d.home ? " contre " : " chez ") + d.opp + " : " + sc + "\n" + d.url;
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
           navigator.share({ files: [file], text: text }).catch(function () {});
         } else {
