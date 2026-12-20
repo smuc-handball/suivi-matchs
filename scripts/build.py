@@ -261,7 +261,7 @@ def build_match_pages(team, venues, meta, out):
     <div class="last-side"><b>{m['score_them']}</b><span class="last-name">{e(opp)}</span></div>
   </div>
   {ht}
-  <section class="block"><h2>Le fil du score</h2><p class="note g-help">Le score des deux équipes, minute par minute.</p>{recit.score_svg(sh, m, opp)}</section>
+  <section class="block"><h2>Le fil du score</h2>{recit.score_svg(sh, m, opp)}</section>
   <section class="block"><h2>Le récit</h2>{story_html}</section>
   <section class="block"><h2>Les chiffres</h2>
     <table class="table vs"><colgroup><col class="vs-side"><col><col class="vs-side"></colgroup>
