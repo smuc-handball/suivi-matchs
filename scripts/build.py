@@ -313,43 +313,81 @@ def last_card(m, team):
 
 
 def neighbours(team):
-    """Équipes juste devant / juste derrière : leur dernier résultat et leur prochain match."""
+    """Les 2 équipes juste devant et les 2 juste derrière : dernier résultat, prochain match,
+    ce que ça change pour nous, et choc direct éventuel."""
     me = next((x for x in team["standings"] if x["me"]), None)
     rounds = team.get("rounds") or {}
     if not me or not rounds:
         return ""
-    near = [x for x in team["standings"] if x["rank"] in (me["rank"] - 1, me["rank"] + 1)]
+    near = [x for x in team["standings"] if not x["me"] and abs(x["rank"] - me["rank"]) <= 2]
     if not near:
         return ""
     games = sorted((g for r in rounds.values() for g in r), key=lambda g: g["date"] or "9999")
+    now_iso = datetime.now(timezone.utc).isoformat()
+    my_next = next((m for m in team["matches"] if m["main"] and not m["result"] and m["date"] and m["date"] > now_iso[:16]), None)
 
     def side(g, name):
         home = g["home"] == name
-        other = g["away"] if home else g["home"]
-        return home, other
+        return home, (g["away"] if home else g["home"])
+
+    def last_of(name):
+        mine = [g for g in games if name in (g["home"], g["away"]) and g["score_home"] is not None]
+        if not mine:
+            return None, None
+        g = mine[-1]
+        home, other = side(g, name)
+        sn, so = (g["score_home"], g["score_away"]) if home else (g["score_away"], g["score_home"])
+        return g, ("V" if sn > so else "D" if sn < so else "N", sn, so, other)
+
+    # Ce que ça change pour nous : l'équipe juste devant et juste derrière
+    impact = []
+    for n in near:
+        if abs(n["rank"] - me["rank"]) != 1:
+            continue
+        _, res = last_of(n["team"])
+        gap = n["pts"] - me["pts"]
+        name = e(court(n["team"]))
+        verb = {"V": "a gagné", "D": "a perdu", "N": "a fait match nul"}.get(res[0], "") if res else ""
+        if n["rank"] < me["rank"]:
+            where = (f"il nous devance de {gap} point{'s' if gap > 1 else ''}" if gap > 0
+                     else "à égalité de points avec nous")
+            impact.append(f"{name} {verb + ', ' if verb else ''}{where}.")
+        else:
+            where = (f"il est à {-gap} point{'s' if -gap > 1 else ''} derrière nous" if gap < 0
+                     else "à égalité de points avec nous")
+            impact.append(f"{name} {verb + ', ' if verb else ''}{where}.")
+
+    clash = ""
+    if my_next:
+        rival = next((n for n in near if n["team"] == my_next["opponent"]), None)
+        if rival:
+            d = dt(my_next["date"])
+            clash = (f'<p class="clash"><b>Choc direct</b> {e(date_courte(d))} {heure(d)} : '
+                     f'{"on reçoit" if my_next["home"] else "on va chez"} {e(court(rival["team"]))}, {ordinal(rival["rank"])} au classement.</p>')
 
     rows = []
-    for n in sorted(near, key=lambda x: x["rank"]):
-        mine = [g for g in games if n["team"] in (g["home"], g["away"])]
-        last = next((g for g in reversed(mine) if g["score_home"] is not None), None)
-        nxt = next((g for g in mine if g["score_home"] is None), None)
+    for n in sorted(near + [me], key=lambda x: x["rank"]):
+        if n["me"]:
+            rows.append(f'<li class="nb-me"><span class="nb-rank">{ordinal(n["rank"])}</span>'
+                        f'<span class="nb-txt"><span class="nb-name">SMUC <i>{n["pts"]} pts</i></span></span></li>')
+            continue
         bits = []
-        if last:
-            home, other = side(last, n["team"])
-            sn, so = (last["score_home"], last["score_away"]) if home else (last["score_away"], last["score_home"])
-            word = "a battu" if sn > so else "a perdu contre" if sn < so else "a fait match nul contre"
-            bits.append(f'<span class="nb-info"><b class="nb-k">J{last["journee"]}</b> {word} {e(court(other))}, <b>{sn}-{so}</b></span>')
+        g, res = last_of(n["team"])
+        if res:
+            word = {"V": "a battu", "D": "a perdu contre", "N": "a fait match nul contre"}[res[0]]
+            bits.append(f'<span class="nb-info"><b class="nb-k">J{g["journee"]}</b> {word} {e(court(res[3]))}, <b>{res[1]}-{res[2]}</b></span>')
+        nxt = next((x for x in games if n["team"] in (x["home"], x["away"]) and x["score_home"] is None), None)
         if nxt:
             home, other = side(nxt, n["team"])
             d = dt(nxt["date"])
             when = f", {e(date_courte(d))} {heure(d)}" if d else ""
-            bits.append(f'<span class="nb-info"><b class="nb-k">J{nxt["journee"]}</b> {"reçoit" if home else "va chez"} {e(court(other))}{when}</span>')
-        label = "Juste devant" if n["rank"] < me["rank"] else "Juste derrière"
+            vs_us = " (contre nous)" if "SMUC" in other else ""
+            bits.append(f'<span class="nb-info"><b class="nb-k">J{nxt["journee"]}</b> {"reçoit" if home else "va chez"} {e(court(other))}{when}{vs_us}</span>')
         rows.append(f'<li><span class="nb-rank">{ordinal(n["rank"])}</span>'
-                    f'<span class="nb-txt"><span class="nb-name">{e(court(n["team"]))} <i>{label}, {n["pts"]} pts</i></span>'
+                    f'<span class="nb-txt"><span class="nb-name">{e(court(n["team"]))} <i>{n["pts"]} pts</i></span>'
                     f'{"".join(bits) or "<span class=nb-info>Pas de match récent</span>"}</span></li>')
-    return (f'<section class="block"><h2>La course au classement</h2>'
-            f'<p class="note nb-note">Les équipes juste devant et juste derrière nous : leur dernier résultat et leur prochain match.</p>'
+    impact_html = f'<p class="impact">{" ".join(impact)}</p>' if impact else ""
+    return (f'<section class="block"><h2>La course au classement</h2>{clash}{impact_html}'
             f'<ul class="nb">{"".join(rows)}</ul></section>')
 
 

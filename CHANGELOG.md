@@ -1,5 +1,14 @@
 # Historique
 
+## V2.1 (20 décembre 2026, après-midi)
+
+- « Mon équipe » : cœur cliquable/décliquable sur chaque équipe (accueil et page équipe), choix explicite.
+- Carte « Dernier match » le week-end, score à la mi-temps, partage du score en image.
+- « La course au classement » : 2 équipes devant / 2 derrière, dernier résultat et prochain match, phrase « ce que ça change pour nous », choc direct.
+- Récits de match automatiques pour toutes les équipes jeunes, tirés de la feuille de match officielle (fil du score, 3 lignes par mi-temps, chiffres d'équipe, archive). Aucun nom de joueur.
+- Espace coachs (lien discret, non référencé) : 9 équipes dont les seniors, matchs par week-end, une carte de stats par équipe.
+- Mise à jour en fin de match (vérification toutes les 15 min, collecte seulement si un score manque).
+
 ## V2.0 (20 décembre 2026)
 
 - Refonte complète : un seul modèle de page pour les 6 équipes jeunes (U13 Pré-Excellence, U13 Standard, U15 Pré-Excellence, U15 Inter-Départemental, U18 Inter-Départemental, U18 Standard).
