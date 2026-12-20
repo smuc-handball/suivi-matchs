@@ -1,8 +1,8 @@
-# SMUC Handball : suivi des matchs des équipes jeunes
+# SMUC Handball : suivi des matchs
 
 Site : **https://smuc-handball.github.io/suivi-matchs/**
 
-Calendrier, résultats et classement des 6 équipes jeunes du SMUC Handball (U13, U15, U18), mis à jour automatiquement chaque jour à 18h à partir du site de la FFHandball.
+Calendrier, résultats, classement et récits des 9 équipes du SMUC Handball (U13, U15, U18, seniors), mis à jour automatiquement chaque jour à 18h à partir du site de la FFHandball.
 
 ## Ce que propose le site
 
@@ -19,7 +19,7 @@ Calendrier, résultats et classement des 6 équipes jeunes du SMUC Handball (U13
 
 - **Récits de match** (`<équipe>/matchs/`) : fil du score, 3 lignes par mi-temps et chiffres d'équipe, générés automatiquement à partir de la feuille de match officielle (`scripts/fdme.py`, `scripts/recit.py`). Aucun nom de joueur n'est enregistré.
 - **La course au classement** : les 2 équipes devant et derrière, leur dernier résultat, leur prochain match, l'écart de points et le choc direct.
-- **Espace coachs** (`coachs-k7q2m9xv4t/`, non relié au site, non référencé) : toutes les équipes dont les seniors (`coach_only` dans la config).
+- **Espace coachs** (`coachs-k7q2m9xv4t/`, non relié au site, non référencé) : toutes les équipes sur une page, avec les stats d'équipe.
 - **Mise à jour en fin de match** (`.github/workflows/fin-de-match.yml`) : vérification toutes les 15 min, collecte uniquement pour l'équipe dont le match vient de finir et tant que le score n'est pas publié.
 
 ## Comment ça marche

@@ -323,3 +323,9 @@ body:has(.coach) { max-width: 960px; }
 .mnav-next { text-align: right; grid-column: 2; }
 .mnav-prev span::before { content: "‹ "; }
 .mnav-next span::after { content: " ›"; }
+
+/* ---------- pictos des boutons ---------- */
+.btn { gap: 8px; }
+.ico { width: 19px; height: 19px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.actions .btn { gap: 6px; padding: 0 6px; }
+@media (max-width: 360px) { .actions .ico { display: none; } }

@@ -89,8 +89,7 @@
       "name": "Seniors N3",
       "competition": "n3",
       "poule": "190856",
-      "equipe": "2121899",
-      "coach_only": true
+      "equipe": "2121899"
     },
     {
       "slug": "seniors-honneur",
@@ -98,8 +97,7 @@
       "name": "Seniors Honneur Territorial",
       "competition": "htm",
       "poule": "190056",
-      "equipe": "2116748",
-      "coach_only": true
+      "equipe": "2116748"
     },
     {
       "slug": "seniors-1div",
@@ -107,8 +105,7 @@
       "name": "Seniors 1re Division Territoriale",
       "competition": "d1",
       "poule": "190934",
-      "equipe": "2122121",
-      "coach_only": true
+      "equipe": "2122121"
     }
   ],
   "season_root": "/competitions/saison-2026-2027-22",

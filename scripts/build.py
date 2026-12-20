@@ -24,6 +24,21 @@ TPL = ROOT / "templates"
 SITE_URL = "https://smuc-handball.github.io/suivi-matchs/"
 
 
+ICONS = {
+    "route": '<path d="M12 21s-6-5.4-6-11a6 6 0 1 1 12 0c0 5.6-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/>',
+    "calendar": '<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+    "share": '<path d="M12 15V3M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>',
+    "read": '<path d="M5 4h10l4 4v12H5z"/><path d="M15 4v4h4M8.5 12h7M8.5 16h7"/>',
+    "download": '<path d="M12 3v12M7.5 10.5 12 15l4.5-4.5"/><path d="M4 19h16"/>',
+    "link": '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+    "play": '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/>',
+}
+
+
+def ico(name):
+    return f'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">{ICONS[name]}</svg>'
+
+
 def _asset_version():
     import hashlib
     h = hashlib.sha1()
@@ -176,9 +191,9 @@ def next_card(m, venues, team):
                       f'{e(clean_street(v["street"]))}, {e(v["zip"] or "")} {e(nom(v["city"] or ""))}</p>')
     actions = []
     if v:
-        actions.append(f'<a class="btn" href="{e(maps_url(v))}" target="_blank" rel="noopener">Itinéraire</a>')
-    actions.append(f'<a class="btn btn-ghost" href="ics/{e(m["id"])}.ics">Agenda</a>')
-    actions.append(f'<button class="btn btn-ghost" type="button" data-share="{e(share_text(m, v, team))}">Partager</button>')
+        actions.append(f'<a class="btn" href="{e(maps_url(v))}" target="_blank" rel="noopener">{ico("route")}Itinéraire</a>')
+    actions.append(f'<a class="btn btn-ghost" href="ics/{e(m["id"])}.ics">{ico("calendar")}Agenda</a>')
+    actions.append(f'<button class="btn btn-ghost" type="button" data-share="{e(share_text(m, v, team))}">{ico("share")}Partager</button>')
     return f"""
 <section class="next" aria-labelledby="next-title" data-ts="{ts(m['date'])}">
   <h2 id="next-title" class="next-kicker">Prochain match <span class="countdown" data-countdown="{ts(m['date'])}"></span></h2>
@@ -305,7 +320,7 @@ def build_match_pages(team, venues, meta, out):
             until = d + timedelta(days=7)
             if datetime.now(timezone.utc) < until:
                 replay = (f'<p class="replay"><a class="btn btn-ghost" href="https://www.twitch.tv/{e(team["twitch"])}/videos" '
-                          f'target="_blank" rel="noopener">Revoir le match sur Twitch</a>'
+                          f'target="_blank" rel="noopener">{ico("play")}Revoir le match sur Twitch</a>'
                           f'<span>Replay disponible jusqu\'au {e(date_longue(until))}, si le match a été diffusé.</span></p>')
         ht = f'<p class="last-meta">Mi-temps {m["ht_us"]}-{m["ht_them"]}</p>' if m.get("ht_us") is not None else ""
         verdict = {"V": "Victoire", "N": "Match nul", "D": "Défaite"}[m["result"]]
@@ -340,7 +355,7 @@ def build_match_pages(team, venues, meta, out):
     <thead><tr><th scope="col">SMUC</th><th scope="col"><span class="sr">Statistique</span></th><th scope="col">{e(opp)}</th></tr></thead><tbody>{stat_rows(sh)}</tbody></table>
   </section>
   {replay}
-  <button class="btn btn-ghost share-recit" type="button" data-share="{e(share_text)}">Partager le récit</button>
+  <button class="btn btn-ghost share-recit" type="button" data-share="{e(share_text)}">{ico("share")}Partager le récit</button>
   {nav}
   <p class="note auto">Généré automatiquement à partir de la feuille de match officielle. <a href="{e(m['url'])}" target="_blank" rel="noopener">Fiche FFHandball</a>.</p>
 </main>"""
@@ -390,8 +405,8 @@ def last_card(m, team):
     <div class="last-side"><b>{m['score_them']}</b><span class="last-name">{e(court(m['opponent']))}</span></div>
   </div>
   <p class="last-meta">{verdict} {'à domicile' if m['home'] else 'à l\'extérieur'}{(', mi-temps ' + str(m['ht_us']) + '-' + str(m['ht_them'])) if m.get('ht_us') is not None else ''}</p>
-  {f'<a class="btn btn-ghost" href="matchs/{m["id"]}/">Lire le récit</a>' if sheet_of(m) else ''}
-  <button class="btn" type="button" data-share-score="{e(json.dumps(share, ensure_ascii=False))}">Partager le score</button>
+  {f'<a class="btn btn-ghost" href="matchs/{m["id"]}/">{ico("read")}Lire le récit</a>' if sheet_of(m) else ''}
+  <button class="btn" type="button" data-share-score="{e(json.dumps(share, ensure_ascii=False))}">{ico("share")}Partager le score</button>
 </section>"""
 
 
@@ -663,8 +678,8 @@ def build_team(team, teams, venues, meta, out):
     <h2>Tous les matchs dans ton agenda</h2>
     <p>Abonne-toi au calendrier de l'équipe : les horaires se mettent à jour tout seuls.</p>
     <div class="sub-actions">
-      <a class="btn btn-ghost" href="calendrier.ics">Télécharger le calendrier</a>
-      <button class="btn btn-ghost" type="button" data-copy="{SITE_URL}{team['slug']}/calendrier.ics">Copier le lien d'abonnement</button>
+      <a class="btn btn-ghost" href="calendrier.ics">{ico("download")}Télécharger le calendrier</a>
+      <button class="btn btn-ghost" type="button" data-copy="{SITE_URL}{team['slug']}/calendrier.ics">{ico("link")}<span>Copier le lien d'abonnement</span></button>
     </div>
   </section>
 </main>
@@ -705,7 +720,7 @@ def build_hub(teams_data, venues, meta, out):
 </main>
 <footer class="foot"><p>{updated_line(meta)}. Source : FFHandball.</p></footer>"""
     (out / "index.html").write_text(
-        page("SMUC Handball, équipes jeunes", body, 0, "Prochains matchs, résultats et classements des équipes jeunes du SMUC Handball."),
+        page("SMUC Handball, suivi des matchs", body, 0, "Prochains matchs, résultats, classements et récits des équipes du SMUC Handball."),
         encoding="utf-8")
 
 
@@ -809,7 +824,7 @@ def build_coach(all_data, venues, meta, out):
     body = f"""
 <header class="hub-head">
   <img src="../logo.jpg" alt="" width="64" height="64">
-  <div><h1>Espace coachs</h1><p>Tous les matchs du club, jeunes et seniors. Page non référencée : ne la partage qu'aux coachs.</p></div>
+  <div><h1>Espace coachs</h1><p>Tous les matchs du club. Page non référencée : ne la partage qu'aux coachs.</p></div>
 </header>
 <main class="coach">
   <div class="cols">

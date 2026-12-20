@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Collecte les données FFHandball des équipes jeunes du SMUC.
+"""Collecte les données FFHandball des équipes du SMUC.
 
 Frugal : 1 page par catégorie (tous les matchs du club) + 1 page par poule
 (classement) + 1 page par nouvelle salle (mise en cache). ~9 requêtes/jour.

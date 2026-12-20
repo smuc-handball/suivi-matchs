@@ -125,10 +125,10 @@
   // 7. Copier le lien d'abonnement au calendrier
   document.querySelectorAll("[data-copy]").forEach(function (b) {
     b.addEventListener("click", function () {
-      var label = b.textContent;
+      var span = b.querySelector("span") || b, label = span.textContent;
       (navigator.clipboard ? navigator.clipboard.writeText(b.dataset.copy) : Promise.reject())
-        .then(function () { b.textContent = "Lien copié"; }, function () { prompt("Copie ce lien :", b.dataset.copy); })
-        .finally(function () { setTimeout(function () { b.textContent = label; }, 2000); });
+        .then(function () { span.textContent = "Lien copié"; }, function () { prompt("Copie ce lien :", b.dataset.copy); })
+        .finally(function () { setTimeout(function () { span.textContent = label; }, 2000); });
     });
   });
 })();
