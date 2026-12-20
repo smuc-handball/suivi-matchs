@@ -151,7 +151,7 @@ def form_dots(matches):
     return f'<span class="form" aria-label="5 derniers matchs">{dots}</span>'
 
 
-def next_card(m, venues):
+def next_card(m, venues, team):
     d = dt(m["date"])
     v = venues.get(m["venue"] or "")
     where = "Domicile" if m["home"] else "Extérieur"
@@ -162,7 +162,8 @@ def next_card(m, venues):
     actions = []
     if v:
         actions.append(f'<a class="btn" href="{e(maps_url(v))}" target="_blank" rel="noopener">Itinéraire</a>')
-    actions.append(f'<a class="btn btn-ghost" href="ics/{e(m["id"])}.ics">Ajouter à l\'agenda</a>')
+    actions.append(f'<a class="btn btn-ghost" href="ics/{e(m["id"])}.ics">Agenda</a>')
+    actions.append(f'<button class="btn btn-ghost" type="button" data-share="{e(share_text(m, v, team))}">Partager</button>')
     return f"""
 <section class="next" aria-labelledby="next-title" data-ts="{ts(m['date'])}">
   <h2 id="next-title" class="next-kicker">Prochain match <span class="countdown" data-countdown="{ts(m['date'])}"></span></h2>
@@ -176,6 +177,16 @@ def next_card(m, venues):
   {venue_html}
   <div class="actions">{''.join(actions)}</div>
 </section>"""
+
+
+def share_text(m, v, team):
+    d = dt(m["date"])
+    lines = [f"🤾 SMUC {team['name']}",
+             f"{cap1(date_longue(d))} {heure(d)}, {'contre' if m['home'] else 'chez'} {court(m['opponent'])}"]
+    if v:
+        lines.append(f"📍 {nom(v['name'])}, {clean_street(v['street'])}, {v['zip'] or ''} {nom(v['city'] or '')}".strip())
+    lines.append(f"{SITE_URL}{team['slug']}/")
+    return "\n".join(lines)
 
 
 def match_row(m, venues):
@@ -209,19 +220,12 @@ def standings_table(team):
             f'<tbody>{"".join(rows)}</tbody></table>')
 
 
-def team_nav(teams, current):
-    items = []
-    for t in teams:
-        cur = ' aria-current="page"' if t["slug"] == current else ""
-        items.append(f'<a href="../{t["slug"]}/"{cur} data-slug="{t["slug"]}">{e(t["short"])}</a>')
-    return '<nav class="tabs" aria-label="Équipes">' + "".join(items) + "</nav>"
-
-
-def page(title, body, depth, desc, extra_head=""):
+def page(title, body, depth, desc, extra_head="", team=""):
     pre = "../" * depth
     tpl = (TPL / "base.html").read_text(encoding="utf-8")
     return (tpl.replace("{{TITLE}}", e(title)).replace("{{DESC}}", e(desc))
-            .replace("{{PRE}}", pre).replace("{{HEAD}}", extra_head).replace("{{BODY}}", body))
+            .replace("{{PRE}}", pre).replace("{{HEAD}}", extra_head).replace("{{BODY}}", body)
+            .replace("{{TEAM}}", e(team)))
 
 
 def updated_line(meta):
@@ -242,11 +246,11 @@ def build_team(team, teams, venues, meta, out):
     played = [m for m in main if m["result"]]
     me = next((s for s in team["standings"] if s["me"]), None)
 
-    hero = next_card(upcoming[0], venues) if upcoming else (
+    hero = next_card(upcoming[0], venues, team) if upcoming else (
         '<section class="next next-empty"><h2 class="next-kicker">Prochain match</h2>'
         '<p class="next-when">Pas de match programmé pour l\'instant.</p></section>')
     # Les matchs suivants servent de relais si le prochain est passé entre deux mises à jour
-    relay = "".join(f"<template data-next>{next_card(m, venues)}</template>" for m in upcoming[1:4])
+    relay = "".join(f"<template data-next>{next_card(m, venues, team)}</template>" for m in upcoming[1:4])
 
     summary = ""
     if me:
@@ -258,7 +262,6 @@ def build_team(team, teams, venues, meta, out):
     <div><dt>V-N-D</dt><dd>{me['w']}-{me['d']}-{me['l']}</dd></div>
     <div><dt>Diff.</dt><dd>{me['diff']:+d}</dd></div>
   </dl>
-  {form_dots(team['matches'])}
 </section>"""
 
     def block(title, items, open_=True, cls=""):
@@ -275,10 +278,9 @@ def build_team(team, teams, venues, meta, out):
 
     body = f"""
 <header class="top">
-  <a class="brand" href="../"><img src="../logo.jpg" alt="SMUC Handball" width="44" height="44"><span>Tous les matchs</span></a>
-  <button class="fav" type="button" data-fav="{team['slug']}" aria-pressed="false">Mon équipe</button>
+  <a class="back" href="../?choisir" data-pick="">Équipes</a>
+  <img src="../logo.jpg" alt="SMUC Handball" width="40" height="40">
 </header>
-{team_nav(teams, team['slug'])}
 <main>
   <h1 class="team-title">{e(team['name'])}</h1>
   {hero}{relay}
@@ -302,7 +304,7 @@ def build_team(team, teams, venues, meta, out):
     desc = f"SMUC Handball {team['name']} : calendrier, résultats et classement."
     if nxt:
         desc = f"Prochain match : {date_longue(dt(nxt['date']))} {heure(dt(nxt['date']))} contre {court(nxt['opponent'])}. " + desc
-    (d / "index.html").write_text(page(f"SMUC {team['name']}", body, 1, desc), encoding="utf-8")
+    (d / "index.html").write_text(page(f"SMUC {team['name']}", body, 1, desc, team=team["slug"]), encoding="utf-8")
     (d / "calendrier.ics").write_text(ics(team, team["matches"], venues), encoding="utf-8")
     for m in team["matches"]:
         if m["date"] and not m["result"]:
@@ -311,41 +313,24 @@ def build_team(team, teams, venues, meta, out):
 
 def build_hub(teams_data, venues, meta, out):
     now = datetime.now(timezone.utc)
-    rows = []
+    cards = []
     for t in teams_data:
         nxt = next((m for m in t["matches"] if m["main"] and not m["result"] and m["date"]
                     and dt(m["date"]) > now), None)
-        last = next((m for m in reversed(t["matches"]) if m["main"] and m["result"]), None)
-        rows.append((t, nxt, last))
-    rows.sort(key=lambda r: r[1]["date"] if r[1] else "9999")
-
-    cards = []
-    for t, nxt, last in rows:
-        me = next((s for s in t["standings"] if s["me"]), None)
-        rank = f'<span class="h-rank">{me["rank"]}<sup>{"er" if me["rank"] == 1 else "e"}</sup>/{len(t["standings"])}</span>' if me else ""
+        line = ""
         if nxt:
             d = dt(nxt["date"])
-            v = venues.get(nxt["venue"] or "")
-            place = f"<span class='h-place'>{'à ' + e(nom(v['city'])) if v and not nxt['home'] else 'à domicile' if nxt['home'] else ''}</span>"
-            nx = (f'<p class="h-next" data-ts="{ts(nxt["date"])}"><span class="h-date">{e(cap1(date_courte(d)))} <b>{heure(d)}</b></span>'
-                  f'<span class="h-opp">{"contre" if nxt["home"] else "chez"} {e(court(nxt["opponent"]))}</span>{place}</p>')
-        else:
-            nx = '<p class="h-next"><span class="h-date">Pas de match programmé</span></p>'
-        ls = ""
-        if last:
-            ls = (f'<p class="h-last">Dernier : <span class="score score-{last["result"]} score-inline">'
-                  f'<b>{last["score_us"]}</b><span>{last["score_them"]}</span></span> '
-                  f'{"contre" if last["home"] else "chez"} {e(court(last["opponent"]))}</p>')
-        cards.append(f'<li class="h-card" data-slug="{t["slug"]}"><a href="{t["slug"]}/">'
-                     f'<span class="h-head"><span class="h-team">{e(t["name"])}</span>{rank}</span>{nx}{ls}</a></li>')
-
+            line = (f'<span class="pick-next">Prochain match : {e(date_courte(d))} {heure(d)}, '
+                    f'{"contre" if nxt["home"] else "chez"} {e(court(nxt["opponent"]))}</span>')
+        cards.append(f'<li><a class="pick" href="{t["slug"]}/" data-pick="{t["slug"]}">'
+                     f'<span class="pick-name">{e(t["name"])}</span>{line}</a></li>')
     body = f"""
 <header class="hub-head">
   <img src="logo.jpg" alt="" width="88" height="88">
-  <div><h1>SMUC Handball</h1><p>Les matchs des équipes jeunes, du prochain au plus lointain.</p></div>
+  <div><h1>SMUC Handball</h1><p>Choisis ton équipe. La prochaine fois, le site s'ouvrira directement dessus.</p></div>
 </header>
 <main>
-  <ol class="hub">{''.join(cards)}</ol>
+  <ul class="picks">{''.join(cards)}</ul>
 </main>
 <footer class="foot"><p>{updated_line(meta)}. Source : FFHandball.</p></footer>"""
     (out / "index.html").write_text(

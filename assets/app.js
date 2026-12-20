@@ -1,10 +1,30 @@
-// Petits plus côté navigateur : compte à rebours, relais du « prochain match »,
-// équipe favorite, copie du lien d'abonnement. Le site marche aussi sans JS.
+// Petits plus côté navigateur : équipe mémorisée, compte à rebours, relais du
+// « prochain match », partage, copie du lien d'abonnement. Le site marche aussi sans JS.
 (function () {
+  var KEY = "smuc-equipe";
+  var store = {
+    get: function () { try { return localStorage.getItem(KEY); } catch (e) { return null; } },
+    set: function (v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+  };
+
+  // 1. Accueil : on ouvre directement l'équipe déjà choisie, sauf si on revient pour en changer.
+  var picks = document.querySelector(".picks");
+  if (picks) {
+    var saved = store.get();
+    if (saved && location.search.indexOf("choisir") === -1 && document.querySelector('[data-pick="' + saved + '"]')) {
+      location.replace(saved + "/");
+      return;
+    }
+    picks.addEventListener("click", function (ev) {
+      var a = ev.target.closest("[data-pick]");
+      if (a) store.set(a.dataset.pick);
+    });
+  }
+
   var now = Date.now() / 1000;
   var GRACE = 2 * 3600; // un match reste « prochain » jusqu'à 2h après le coup d'envoi
 
-  // 1. Si le prochain match est passé depuis la dernière mise à jour, on montre le suivant.
+  // 2. Si le prochain match est passé depuis la dernière mise à jour, on montre le suivant.
   var next = document.querySelector("section.next[data-ts]");
   if (next && +next.dataset.ts + GRACE < now) {
     var relays = document.querySelectorAll("template[data-next]");
@@ -17,44 +37,30 @@
     if (li.dataset.ts && +li.dataset.ts + GRACE < now && li.querySelector(".score-tbd")) li.classList.add("is-past");
   });
 
-  // 2. Compte à rebours lisible
+  // 3. Compte à rebours lisible
   document.querySelectorAll("[data-countdown]").forEach(function (el) {
     var s = +el.dataset.countdown - now;
     if (s < -GRACE) return;
-    var start = new Date(+el.dataset.countdown * 1000);
     var today = new Date(); today.setHours(0, 0, 0, 0);
-    var day = new Date(start); day.setHours(0, 0, 0, 0);
+    var day = new Date(+el.dataset.countdown * 1000); day.setHours(0, 0, 0, 0);
     var days = Math.round((day - today) / 864e5);
-    var txt;
-    if (s <= 0) txt = "en cours";
-    else if (days === 0) txt = "aujourd'hui";
-    else if (days === 1) txt = "demain";
-    else txt = "dans " + days + " jours";
-    el.textContent = txt;
+    el.textContent = s <= 0 ? "en cours" : days === 0 ? "aujourd'hui" : days === 1 ? "demain" : "dans " + days + " jours";
   });
 
-  // 3. Équipe favorite (mémorisée sur ce téléphone)
-  var KEY = "smuc-fav";
-  var fav = null;
-  try { fav = localStorage.getItem(KEY); } catch (e) {}
-  function paint() {
-    document.querySelectorAll("[data-fav]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.fav === fav)); });
-    document.querySelectorAll(".tabs a, .h-card").forEach(function (el) { el.classList.toggle("is-fav", el.dataset.slug === fav); });
-  }
-  document.querySelectorAll("[data-fav]").forEach(function (b) {
-    b.addEventListener("click", function () {
-      fav = fav === b.dataset.fav ? null : b.dataset.fav;
-      try { fav ? localStorage.setItem(KEY, fav) : localStorage.removeItem(KEY); } catch (e) {}
-      paint();
-    });
+  // 4. Une page équipe visitée devient l'équipe mémorisée
+  var slug = document.body.dataset.team;
+  if (slug) store.set(slug);
+
+  // 5. Partager le match (feuille de partage du téléphone, sinon WhatsApp)
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest("[data-share]");
+    if (!b) return;
+    var text = b.dataset.share;
+    if (navigator.share) navigator.share({ text: text }).catch(function () {});
+    else window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener");
   });
-  paint();
 
-  // 4. Onglet courant visible dans la barre
-  var cur = document.querySelector('.tabs a[aria-current="page"]');
-  if (cur) cur.scrollIntoView({ block: "nearest", inline: "center" });
-
-  // 5. Copier le lien d'abonnement
+  // 6. Copier le lien d'abonnement au calendrier
   document.querySelectorAll("[data-copy]").forEach(function (b) {
     b.addEventListener("click", function () {
       var label = b.textContent;
