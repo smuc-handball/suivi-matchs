@@ -2,7 +2,7 @@
 
 Site : **https://smuc-handball.github.io/suivi-matchs/**
 
-Calendrier, résultats, classement et récits des 9 équipes du SMUC Handball (U13, U15, U18, seniors), mis à jour automatiquement chaque jour à 18h à partir du site de la FFHandball.
+« Carnet de saison » : calendrier, résultats, classement et récits des 13 équipes du SMUC Handball (U9 et U11 en plateaux, U11 Standard, U13, U15, U18, seniors), mis à jour automatiquement chaque jour à 18h à partir du site de la FFHandball. Les équipes en plateaux (`"mode": "plateau"` dans config/teams.json) affichent dates, lieux, adversaires et scores publiés, sans classement.
 
 ## Ce que propose le site
 
