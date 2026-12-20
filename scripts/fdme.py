@@ -15,7 +15,7 @@ import pypdf
 
 UA = "Mozilla/5.0 (compatible; smuc-suivi-matchs/2.0; +https://github.com/smuc-handball/suivi-matchs)"
 LICENCE = re.compile(r"\b\d{13}\b")
-CLOCK = re.compile(r"^(\d{1,2}):(\d{2})\s+(\d+)\s*-\s*(\d+)\s*$")
+CLOCK = re.compile(r"^(?:(\d{1,2}):)?(\d{1,2}):(\d{2})\s+(\d+)\s*-\s*(\d+)\s*$")  # mm:ss ou hh:mm:ss (60e minute pile)
 
 
 def fdm_url(code):
@@ -78,7 +78,7 @@ def parse(pdf_bytes):
             continue
         cm = CLOCK.match(ln)
         if cm:
-            clock = (int(cm.group(1)) + int(cm.group(2)) / 60, int(cm.group(3)), int(cm.group(4)))
+            clock = (int(cm.group(1) or 0) * 60 + int(cm.group(2)) + int(cm.group(3)) / 60, int(cm.group(4)), int(cm.group(5)))
             continue
         if clock is None or not ln:
             continue

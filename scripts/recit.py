@@ -63,7 +63,7 @@ def _half(goals, start, opp, final=False, result=None):
         if u > h:
             items.append((f"Le SMUC mène {u}-{h} à la {_mn(t)} minute.", t))
         elif h > u:
-            items.append((f"{opp} mène {u}-{h} à la {_mn(t)} minute.", t))
+            items.append((f"{opp} mène {h}-{u} à la {_mn(t)} minute.", t))
         else:
             items.append((f"Égalité {u}-{h} à la {_mn(t)} minute.", t))
     else:
@@ -73,7 +73,7 @@ def _half(goals, start, opp, final=False, result=None):
             if d >= 2:
                 txt = f"Le SMUC démarre fort : {u}-{h} à la {_mn(t)} minute."
             elif d <= -2:
-                txt = f"{opp} prend les devants : {u}-{h} à la {_mn(t)} minute."
+                txt = f"{opp} prend les devants : {h}-{u} à la {_mn(t)} minute."
             else:
                 txt = f"Début serré : {u}-{h} à la {_mn(t)} minute."
         else:
@@ -82,7 +82,7 @@ def _half(goals, start, opp, final=False, result=None):
                 txt = f"Le SMUC {verb} à la reprise : {u}-{h} à la {_mn(t)} minute."
             elif d <= -2:
                 verb = "creuse l'écart" if lead_at_start < 0 else "réagit"
-                txt = f"{opp} {verb} à la reprise : {u}-{h} à la {_mn(t)} minute."
+                txt = f"{opp} {verb} à la reprise : {h}-{u} à la {_mn(t)} minute."
             else:
                 txt = f"Après la pause, les deux équipes se rendent coup pour coup : {u}-{h} à la {_mn(t)} minute."
         items.append((txt, t))
@@ -108,7 +108,7 @@ def _half(goals, start, opp, final=False, result=None):
         if eu > et:
             items.append((f"À la pause, le SMUC mène {eu}-{et}.", tend))
         elif eu < et:
-            items.append((f"À la pause, {opp} mène {eu}-{et}.", tend))
+            items.append((f"À la pause, {opp} mène {et}-{eu}.", tend))
         else:
             items.append((f"Égalité parfaite à la pause, {eu}-{et}.", tend))
     else:
