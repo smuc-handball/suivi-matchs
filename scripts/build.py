@@ -291,7 +291,7 @@ def match_context(team, m, done_ids):
                 word = {"V": "gagné", "D": "perdu", "N": "nul"}[first["result"]]
                 bits.append(f"Au match aller : {word} {a}-{b}." if first["result"] != "N" else f"Au match aller : nul {a}-{b}.")
         me = next((x for x in team["standings"] if x["me"]), None)
-        if me and idx == len(main) - 1:
+        if me and idx == len(main) - 1 and me["rank"] <= 4:  # le rang seulement quand il est flatteur
             bits.append(f"Le SMUC est {ordinal(me['rank'])} du classement avec {me['pts']} points.")
     return " ".join(bits)
 
