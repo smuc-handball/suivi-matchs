@@ -18,6 +18,8 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 BASE = "https://www.ffhandball.fr"
@@ -135,6 +137,7 @@ def build_team(cfg, team, comp_data, venues):
             "ht_us": ht_us,
             "ht_them": ht_them,
             "venue": r.get("equipementId"),
+            "fdm": r.get("fdmCode"),
             "url": f"{BASE}{cfg['season_root']}/{comp['type']}/{comp['slug']}/poule-{poule.get('ext')}/rencontre-{r['ext_rencontreId']}/",
             "_poule_ext": poule.get("ext"),
         })
@@ -205,6 +208,31 @@ def build_team(cfg, team, comp_data, venues):
     }
 
 
+def fetch_match_sheets(data):
+    """Feuilles de match : une seule fois par match joué, mises en cache (données d'équipe, sans noms)."""
+    try:
+        import fdme
+    except ImportError:
+        print("  pypdf absent : feuilles de match ignorées", file=sys.stderr)
+        return
+    out = DATA / "matchs"
+    out.mkdir(exist_ok=True)
+    for m in data["matches"]:
+        if not (m["result"] and m["main"] and m.get("fdm")):
+            continue
+        f = out / f"{m['id']}.json"
+        if f.exists():
+            continue
+        try:
+            sheet = fdme.for_team(fdme.parse(fdme.download(m["fdm"])), m["home"])
+            if sheet["us"]["goals"] != m["score_us"] or sheet["them"]["goals"] != m["score_them"]:
+                raise ValueError("buts de la feuille différents du score officiel")
+            write_json(f, sheet)
+            print(f"  feuille de match {m['id']} OK")
+        except Exception as err:  # noqa: BLE001 — une feuille manquante ne bloque rien
+            print(f"  feuille de match {m['id']} non lue : {err}", file=sys.stderr)
+
+
 def main():
     cfg = json.loads((ROOT / "config" / "teams.json").read_text(encoding="utf-8"))
     DATA.mkdir(exist_ok=True)
@@ -223,6 +251,7 @@ def main():
                 comp_cache[key] = fetch_competition(cfg, cfg["competitions"][key])
             data = build_team(cfg, team, comp_cache[key], venues)
             write_json(DATA / f"{team['slug']}.json", data)
+            fetch_match_sheets(data)
             print(f"OK  {team['slug']}: {len(data['matches'])} matchs, {len(data['standings'])} équipes au classement")
         except Exception as e:  # noqa: BLE001
             errors.append(f"{team['slug']}: {e}")

@@ -12,6 +12,10 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import recit  # noqa: E402
+
 PARIS = ZoneInfo("Europe/Paris")
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -189,6 +193,92 @@ def share_text(m, v, team):
     return "\n".join(lines)
 
 
+def sheet_of(m):
+    f = DATA / "matchs" / f"{m['id']}.json"
+    if m.get("result") and f.exists():
+        return json.loads(f.read_text(encoding="utf-8"))
+    return None
+
+
+def pct(a, b):
+    return f"{round(100 * a / b)} %" if b else "—"
+
+
+def stat_rows(sh):
+    u, t = sh["us"], sh["them"]
+    rows = [
+        ("Tirs", u["goals"] + u["missed"], t["goals"] + t["missed"]),
+        ("Efficacité au tir", pct(u["goals"], u["goals"] + u["missed"]), pct(t["goals"], t["goals"] + t["missed"])),
+        ("Arrêts du gardien", u["saves"], t["saves"]),
+        ("Jets de 7 m réussis", f'{u["goals_7m"]}/{u["goals_7m"] + u["missed_7m"]}', f'{t["goals_7m"]}/{t["goals_7m"] + t["missed_7m"]}'),
+        ("Exclusions 2 min", u["two_min"], t["two_min"]),
+        ("Avertissements", u["warnings"], t["warnings"]),
+        ("Temps morts", u["timeouts"], t["timeouts"]),
+    ]
+    return "".join(f'<tr><td class="n">{a}</td><th scope="row">{lbl}</th><td class="n">{b}</td></tr>' for lbl, a, b in rows)
+
+
+def build_match_pages(team, venues, meta, out):
+    """Une page par match joué (récit, fil du score, stats d'équipe) + l'archive."""
+    root = out / team["slug"] / "matchs"
+    shutil.rmtree(root, ignore_errors=True)
+    done = []
+    for m in team["matches"]:
+        sh = sheet_of(m)
+        if not sh:
+            continue
+        d = dt(m["date"])
+        opp = court(m["opponent"])
+        st = recit.story(sh, m, opp)
+        story_html = "".join(f'<h3>{h}</h3><ul class="story">' + "".join(f"<li>{x}</li>" for x in lines) + "</ul>"
+                             for h, lines in st.items() if lines)
+        replay = ""
+        if team.get("twitch") and d:
+            until = d + timedelta(days=7)
+            if datetime.now(timezone.utc) < until:
+                replay = (f'<p class="replay"><a class="btn btn-ghost" href="https://www.twitch.tv/{e(team["twitch"])}/videos" '
+                          f'target="_blank" rel="noopener">Revoir le match sur Twitch</a>'
+                          f'<span>Replay disponible jusqu\'au {e(date_longue(until))}, si le match a été diffusé.</span></p>')
+        ht = f'<p class="last-meta">Mi-temps {m["ht_us"]}-{m["ht_them"]}</p>' if m.get("ht_us") is not None else ""
+        body = f"""
+<header class="top"><a class="back" href="../../">{e(team['name'])}</a></header>
+<main>
+  <p class="kicker">{e(cap1(date_longue(d)))}, {'à domicile' if m['home'] else 'à l\'extérieur'}</p>
+  <div class="last-score last-{m['result']} match-score">
+    <div class="last-side"><span class="last-name">SMUC</span><b>{m['score_us']}</b></div>
+    <span class="last-sep">–</span>
+    <div class="last-side"><b>{m['score_them']}</b><span class="last-name">{e(opp)}</span></div>
+  </div>
+  {ht}
+  <section class="block"><h2>Le fil du score</h2>{recit.score_svg(sh, m)}</section>
+  <section class="block"><h2>Le récit</h2>{story_html}</section>
+  <section class="block"><h2>Les chiffres</h2>
+    <table class="table vs"><thead><tr><th class="n">SMUC</th><th></th><th class="n">{e(opp)}</th></tr></thead><tbody>{stat_rows(sh)}</tbody></table>
+  </section>
+  {replay}
+  <p class="note auto">Récit et chiffres générés automatiquement à partir de la feuille de match officielle. <a href="{e(m['url'])}" target="_blank" rel="noopener">Fiche FFHandball</a>.</p>
+</main>"""
+        pd = root / m["id"]
+        pd.mkdir(parents=True, exist_ok=True)
+        (pd / "index.html").write_text(page(f"SMUC {team['name']} {m['score_us']}-{m['score_them']} {opp}", body, 3,
+                                            f"Récit du match SMUC {team['name']} contre {opp}"), encoding="utf-8")
+        done.append(m)
+    if not done:
+        return set()
+    items = "".join(
+        f'<li><a href="{m["id"]}/"><span class="m-when">{e(cap1(date_courte(dt(m["date"]))))}</span>'
+        f'<span class="arc-opp">{"contre" if m["home"] else "chez"} {e(court(m["opponent"]))}</span>'
+        f'<span class="score score-{m["result"]} score-inline"><b>{m["score_us"]}</b><span>{m["score_them"]}</span></span></a></li>'
+        for m in reversed(done))
+    body = f"""
+<header class="top"><a class="back" href="../">{e(team['name'])}</a></header>
+<main><h1 class="team-title">Tous les récits</h1><ul class="archive">{items}</ul>
+<p class="note auto">Récits générés automatiquement à partir des feuilles de match officielles.</p></main>"""
+    (root / "index.html").write_text(page(f"SMUC {team['name']} : tous les récits", body, 2,
+                                          f"Récits des matchs SMUC {team['name']}"), encoding="utf-8")
+    return {m["id"] for m in done}
+
+
 def fav_button(slug, name):
     return (f'<button class="fav-btn" type="button" data-fav="{slug}" aria-pressed="false" '
             f'aria-label="Mon équipe : {e(name)}" title="Mon équipe">'
@@ -217,6 +307,7 @@ def last_card(m, team):
     <div class="last-side"><b>{m['score_them']}</b><span class="last-name">{e(court(m['opponent']))}</span></div>
   </div>
   <p class="last-meta">{verdict} {'à domicile' if m['home'] else 'à l\'extérieur'}{(', mi-temps ' + str(m['ht_us']) + '-' + str(m['ht_them'])) if m.get('ht_us') is not None else ''}</p>
+  {f'<a class="btn btn-ghost" href="matchs/{m["id"]}/">Lire le récit</a>' if sheet_of(m) else ''}
   <button class="btn" type="button" data-share-score="{e(json.dumps(share, ensure_ascii=False))}">Partager le score</button>
 </section>"""
 
@@ -339,6 +430,8 @@ def match_row(m, venues, team=None):
                  f'<b>{m["score_us"]}</b><span>{m["score_them"]}</span></a>{half_time(m)}</span>')
     else:
         score = '<span class="score-tbd"></span>'
+    if team and m.get("result") and (DATA / "matchs" / f"{m['id']}.json").exists():
+        extra += f', <a class="recit" href="matchs/{m["id"]}/">le récit</a>'
     return (f'<li class="match" data-ts="{ts(m["date"]) or ""}">'
             f'<span class="m-when">{when}</span>'
             f'<span class="m-opp">{crest(m["opponent_logo"], m["opponent"], "crest crest-sm")}'
@@ -439,6 +532,7 @@ def build_team(team, teams, venues, meta, out):
   {neighbours(team)}
   {block('À venir', upcoming[1:] + unscheduled)}
   {block('Résultats', list(reversed(played)))}
+  {'<p class="arc-link"><a href="matchs/">Tous les récits de la saison</a></p>' if any(sheet_of(m) for m in played) else ''}
   <section class="block"><h2>Classement</h2>{standings_table(team)}
     <p class="note">{e(nom(team['phase']))}, {e(nom(team['poule']).lower())}</p></section>
   {qual_html}
@@ -512,7 +606,14 @@ def team_stats(t):
         f2 = sum(m["score_us"] - m["ht_us"] for m in halves) / n
         a2 = sum(m["score_them"] - m["ht_them"] for m in halves) / n
         h1, h2 = f"{f1:.1f} / {a1:.1f}", f"{f2:.1f} / {a2:.1f}"
-    return {"me": me, "n": len(st), "ra": ra, "rd": rd,
+    sheets = [x for x in (sheet_of(m) for m in main) if x]
+    eff = sav = exc = "—"
+    if sheets:
+        g = sum(x["us"]["goals"] for x in sheets); tr = g + sum(x["us"]["missed"] for x in sheets)
+        sv = sum(x["us"]["saves"] for x in sheets); ga = sum(x["them"]["goals"] for x in sheets)
+        eff, sav = pct(g, tr), pct(sv, sv + ga)
+        exc = f'{sum(x["us"]["two_min"] for x in sheets) / len(sheets):.1f}'
+    return {"me": me, "n": len(st), "ra": ra, "rd": rd, "eff": eff, "sav": sav, "exc": exc,
             "home": rec([m for m in main if m["home"]]), "away": rec([m for m in main if not m["home"]]),
             "h1": h1, "h2": h2}
 
@@ -548,7 +649,8 @@ def build_coach(all_data, venues, meta, out):
                     f'<td class="n">{me["w"]}-{me["d"]}-{me["l"]}</td><td class="n">{me["diff"]:+d}</td>'
                     f'<td class="n">{k["ra"] or "—"}</td><td class="n">{k["rd"] or "—"}</td>'
                     f'<td class="n">{k["home"]}</td><td class="n">{k["away"]}</td>'
-                    f'<td class="n">{k["h1"]}</td><td class="n">{k["h2"]}</td></tr>')
+                    f'<td class="n">{k["h1"]}</td><td class="n">{k["h2"]}</td>'
+                    f'<td class="n">{k["eff"]}</td><td class="n">{k["sav"]}</td><td class="n">{k["exc"]}</td></tr>')
     empty = '<tr><td colspan="3" class="c-p">Aucun match</td></tr>'
     body = f"""
 <header class="hub-head">
@@ -564,9 +666,10 @@ def build_coach(all_data, venues, meta, out):
     <div class="scroll"><table class="table dash">
       <thead><tr><th>Équipe</th><th class="n">Rang</th><th class="n">Pts</th><th class="n">V-N-D</th><th class="n">Diff</th>
       <th class="n">Rang att.</th><th class="n">Rang déf.</th><th class="n">Dom.</th><th class="n">Ext.</th>
-      <th class="n">1re mi-t.</th><th class="n">2e mi-t.</th></tr></thead>
+      <th class="n">1re mi-t.</th><th class="n">2e mi-t.</th>
+      <th class="n">Eff. tir</th><th class="n">Arrêts</th><th class="n">2 min/m.</th></tr></thead>
       <tbody>{''.join(dash)}</tbody></table></div>
-    <p class="note">Rang att. / déf. : buts marqués / encaissés par match, classés dans la poule. Mi-temps : buts marqués / encaissés en moyenne par période.</p>
+    <p class="note">Rang att. / déf. : buts marqués / encaissés par match, classés dans la poule. Mi-temps : buts marqués / encaissés en moyenne par période. Eff. tir : buts / tirs. Arrêts : part des tirs cadrés adverses arrêtés. 2 min/m. : exclusions par match. Source des trois dernières colonnes : feuilles de match officielles.</p>
   </section>
 </main>
 <footer class="foot"><p>{updated_line(meta)}. Source : FFHandball.</p></footer>"""
@@ -599,6 +702,7 @@ def main():
     for td in teams_data:
         td["twitch"] = cfg_by_slug.get(td["slug"], {}).get("twitch")
         shutil.rmtree(out / td["slug"] / "ics", ignore_errors=True)
+        build_match_pages(td, venues, meta, out)
         build_team(td, teams, venues, meta, out)
     build_hub(teams_data, venues, meta, out)
     if cfg.get("coach_page"):

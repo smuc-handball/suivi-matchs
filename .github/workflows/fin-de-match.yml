@@ -21,6 +21,9 @@ jobs:
       - name: Un match vient-il de se terminer ?
         id: due
         run: echo "teams=$(python3 scripts/match_ended.py)" >> "$GITHUB_OUTPUT"
+      - name: Dépendance (lecture des feuilles de match)
+        if: steps.due.outputs.teams != ''
+        run: pip install pypdf
       - name: Collecte des équipes concernées
         if: steps.due.outputs.teams != ''
         continue-on-error: true

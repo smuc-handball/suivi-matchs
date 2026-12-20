@@ -157,6 +157,7 @@
    "ht_us": 17,
    "ht_them": 18,
    "venue": "2533",
+   "fdm": "WAGRKYD",
    "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/1ere-division-masculine-territoriale-32514/poule-190934/rencontre-2636915/"
   },
   {
@@ -175,6 +176,7 @@
    "ht_us": 11,
    "ht_them": 17,
    "venue": "3394",
+   "fdm": "WAGRKYG",
    "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/1ere-division-masculine-territoriale-32514/poule-190934/rencontre-2636918/"
   },
   {
@@ -193,6 +195,7 @@
    "ht_us": 12,
    "ht_them": 12,
    "venue": "3394",
+   "fdm": "WAGRKYJ",
    "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/1ere-division-masculine-territoriale-32514/poule-190934/rencontre-2636921/"
   },
   {
@@ -211,6 +214,7 @@
    "ht_us": 8,
    "ht_them": 10,
    "venue": "2706",
+   "fdm": "WAGRKYO",
    "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/1ere-division-masculine-territoriale-32514/poule-190934/rencontre-2636926/"
   },
   {
@@ -229,6 +233,7 @@
    "ht_us": 17,
    "ht_them": 11,
    "venue": "3394",
+   "fdm": "WAGRKYT",
    "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/1ere-division-masculine-territoriale-32514/poule-190934/rencontre-2636931/"
   },
   {
@@ -247,6 +252,7 @@
    "ht_us": 14,
    "ht_them": 15,
    "venue": "5805",
+   "fdm": "WAGRKYY",
    "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/1ere-division-masculine-territoriale-32514/poule-190934/rencontre-2636936/"
   },
   {
@@ -265,6 +271,7 @@
    "ht_us": 15,
    "ht_them": 13,
    "venue": "3394",
+   "fdm": "WAGRKZF",
    "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/1ere-division-masculine-territoriale-32514/poule-190934/rencontre-2636943/"
   },
   {
@@ -283,6 +290,7 @@
    "ht_us": 9,
    "ht_them": 13,
    "venue": "2688",
+   "fdm": "WAGRKZI",
    "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/1ere-division-masculine-territoriale-32514/poule-190934/rencontre-2636946/"
   },
   {
@@ -301,6 +309,7 @@
    "ht_us": 13,
    "ht_them": 14,
    "venue": "5884",
+   "fdm": "WAGRKZL",
    "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/1ere-division-masculine-territoriale-32514/poule-190934/rencontre-2636949/"
   },
   {
@@ -319,6 +328,7 @@
    "ht_us": null,
    "ht_them": null,
    "venue": "2687",
+   "fdm": "WAHBNAQ",
    "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/1ere-division-masculine-territoriale-32514/poule-190934/rencontre-2636954/"
   },
   {
@@ -337,6 +347,7 @@
    "ht_us": null,
    "ht_them": null,
    "venue": "2687",
+   "fdm": "WAGRLAA",
    "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/1ere-division-masculine-territoriale-32514/poule-190934/rencontre-2636964/"
   },
   {
@@ -355,6 +366,7 @@
    "ht_us": null,
    "ht_them": null,
    "venue": null,
+   "fdm": "WAGRKZV",
    "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/1ere-division-masculine-territoriale-32514/poule-190934/rencontre-2636959/"
   }
  ]

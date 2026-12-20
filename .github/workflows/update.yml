@@ -39,6 +39,10 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Dépendance (lecture des feuilles de match)
+        if: steps.clock.outputs.go == 'true'
+        run: pip install pypdf
+
       - name: Collecte FFHandball
         id: fetch
         if: steps.clock.outputs.go == 'true'
