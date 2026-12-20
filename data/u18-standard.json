@@ -134,6 +134,50 @@
    "me": false
   }
  ],
+ "rounds": {
+  "9": [
+   {
+    "journee": 9,
+    "date": "2027-01-09T18:00:00+01:00",
+    "home": "SMUC HANDBALL 2",
+    "away": "ALLAUCH HANDBALL 2",
+    "home_logo": "https://media-logos-clubs.ffhandball.fr/128/2022-05-24-311de510-b497-41dd-becc-c8f21a465086.webp",
+    "away_logo": "https://media-logos-clubs.ffhandball.fr/128/2022-08-03-1de7979c-d109-4ba0-9768-68d5c5c9ff22.webp",
+    "score_home": null,
+    "score_away": null
+   },
+   {
+    "journee": 9,
+    "date": "2027-01-10T13:00:00+01:00",
+    "home": "CS MARSEILLE PROVENCE HB 2",
+    "away": "LANCON HANDBALL",
+    "home_logo": "https://media-logos-clubs.ffhandball.fr/128/2023-08-06-90c9d30d-eb42-4168-8620-c92c23384aeb.webp",
+    "away_logo": "https://media-logos-clubs.ffhandball.fr/128/2022-01-27-dc1960c2-c08c-44a2-8c06-01c5c6b4469b.webp",
+    "score_home": null,
+    "score_away": null
+   },
+   {
+    "journee": 9,
+    "date": null,
+    "home": "ROGNAC VELAUX COUDOUX HANDBALL",
+    "away": "MARSEILLE NORD HANDBALL",
+    "home_logo": "https://media-logos-clubs.ffhandball.fr/128/2023-01-11-42ab6333-b47d-47a3-bbc2-ae462ae537cd.webp",
+    "away_logo": "https://media-logos-clubs.ffhandball.fr/128/2025-08-26-b4855da2-5487-46d7-8a0f-1da8d85032e7.webp",
+    "score_home": null,
+    "score_away": null
+   },
+   {
+    "journee": 9,
+    "date": "2027-01-09T16:00:00+01:00",
+    "home": "APHB EYGUIERES CLUB",
+    "away": "GARDANNE SIMIANE HANDBALL 2",
+    "home_logo": "https://media-logos-clubs.ffhandball.fr/128/2016-07-04-e92479e9-405b-4bcd-b6ba-1385b1c3acf4.webp",
+    "away_logo": "https://media-logos-clubs.ffhandball.fr/128/2017-07-17-92f39fc7-dfd0-4130-b25f-3dfc18890327.webp",
+    "score_home": null,
+    "score_away": null
+   }
+  ]
+ },
  "matches": [
   {
    "id": "2719218",
@@ -148,6 +192,8 @@
    "score_us": 30,
    "score_them": 26,
    "result": "V",
+   "ht_us": 14,
+   "ht_them": 14,
    "venue": "3394",
    "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u18-masculins-departementale-32719/poule-196242/rencontre-2719218/"
   },
@@ -164,6 +210,8 @@
    "score_us": 28,
    "score_them": 31,
    "result": "D",
+   "ht_us": 13,
+   "ht_them": 15,
    "venue": "3394",
    "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u18-masculins-departementale-32719/poule-196242/rencontre-2719223/"
   },
@@ -180,6 +228,8 @@
    "score_us": 81,
    "score_them": 32,
    "result": "V",
+   "ht_us": null,
+   "ht_them": null,
    "venue": "5591",
    "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u18-masculins-departementale-32719/poule-196242/rencontre-2719231/"
   },
@@ -196,6 +246,8 @@
    "score_us": 28,
    "score_them": 28,
    "result": "N",
+   "ht_us": 13,
+   "ht_them": 14,
    "venue": "3394",
    "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u18-masculins-departementale-32719/poule-196242/rencontre-2719233/"
   },
@@ -212,6 +264,8 @@
    "score_us": 22,
    "score_them": 38,
    "result": "D",
+   "ht_us": 12,
+   "ht_them": 19,
    "venue": "2530",
    "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u18-masculins-departementale-32719/poule-196242/rencontre-2719240/"
   },
@@ -228,6 +282,8 @@
    "score_us": 29,
    "score_them": 24,
    "result": "V",
+   "ht_us": 12,
+   "ht_them": 13,
    "venue": "3394",
    "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u18-masculins-departementale-32719/poule-196242/rencontre-2719243/"
   },
@@ -244,6 +300,8 @@
    "score_us": 40,
    "score_them": 25,
    "result": "V",
+   "ht_us": 22,
+   "ht_them": 13,
    "venue": "2695",
    "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u18-masculins-departementale-32719/poule-196242/rencontre-2719249/"
   },
@@ -260,6 +318,8 @@
    "score_us": null,
    "score_them": null,
    "result": null,
+   "ht_us": null,
+   "ht_them": null,
    "venue": "2687",
    "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u18-masculins-departementale-32719/poule-196242/rencontre-2719253/"
   },
@@ -276,6 +336,8 @@
    "score_us": null,
    "score_them": null,
    "result": null,
+   "ht_us": null,
+   "ht_them": null,
    "venue": "2706",
    "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u18-masculins-departementale-32719/poule-196242/rencontre-2719268/"
   },
@@ -292,6 +354,8 @@
    "score_us": null,
    "score_them": null,
    "result": null,
+   "ht_us": null,
+   "ht_them": null,
    "venue": "2687",
    "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u18-masculins-departementale-32719/poule-196242/rencontre-2719276/"
   },
@@ -308,6 +372,8 @@
    "score_us": null,
    "score_them": null,
    "result": null,
+   "ht_us": null,
+   "ht_them": null,
    "venue": "2687",
    "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u18-masculins-departementale-32719/poule-196242/rencontre-2719294/"
   },
@@ -324,6 +390,8 @@
    "score_us": null,
    "score_them": null,
    "result": null,
+   "ht_us": null,
+   "ht_them": null,
    "venue": null,
    "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u18-masculins-departementale-32719/poule-196242/rencontre-2719263/"
   },
@@ -340,6 +408,8 @@
    "score_us": null,
    "score_them": null,
    "result": null,
+   "ht_us": null,
+   "ht_them": null,
    "venue": null,
    "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u18-masculins-departementale-32719/poule-196242/rencontre-2719278/"
   },
@@ -356,6 +426,8 @@
    "score_us": null,
    "score_them": null,
    "result": null,
+   "ht_us": null,
+   "ht_them": null,
    "venue": null,
    "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u18-masculins-departementale-32719/poule-196242/rencontre-2719285/"
   },
@@ -372,6 +444,8 @@
    "score_us": null,
    "score_them": null,
    "result": null,
+   "ht_us": null,
+   "ht_them": null,
    "venue": null,
    "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u18-masculins-departementale-32719/poule-196242/rencontre-2719288/"
   },
@@ -388,6 +462,8 @@
    "score_us": null,
    "score_them": null,
    "result": null,
+   "ht_us": null,
+   "ht_them": null,
    "venue": null,
    "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u18-masculins-departementale-32719/poule-196242/rencontre-2719298/"
   }

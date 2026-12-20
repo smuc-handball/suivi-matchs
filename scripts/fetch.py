@@ -114,6 +114,7 @@ def build_team(cfg, team, comp_data, venues):
         else:
             continue
         s_us, s_them = to_int(r[f"equipe{us}Score"]), to_int(r[f"equipe{them}Score"])
+        ht_us, ht_them = to_int(r.get(f"equipe{us}ScoreMT")), to_int(r.get(f"equipe{them}ScoreMT"))
         result = None
         if s_us is not None and s_them is not None:
             result = "V" if s_us > s_them else "D" if s_us < s_them else "N"
@@ -131,6 +132,8 @@ def build_team(cfg, team, comp_data, venues):
             "score_us": s_us,
             "score_them": s_them,
             "result": result,
+            "ht_us": ht_us,
+            "ht_them": ht_them,
             "venue": r.get("equipementId"),
             "url": f"{BASE}{cfg['season_path']}/{comp['slug']}/poule-{poule.get('ext')}/rencontre-{r['ext_rencontreId']}/",
             "_poule_ext": poule.get("ext"),
@@ -155,6 +158,30 @@ def build_team(cfg, team, comp_data, venues):
     for m in matches:
         m.pop("_poule_ext", None)
 
+    def poule_round(rl):
+        return [{"journee": to_int(r["journeeNumero"]), "date": r["date"],
+                 "home": r["equipe1Libelle"], "away": r["equipe2Libelle"],
+                 "home_logo": logo(r.get("structure1Logo"), r.get("equipe1ShowLogo", "1")),
+                 "away_logo": logo(r.get("structure2Logo"), r.get("equipe2ShowLogo", "1")),
+                 "score_home": to_int(r["equipe1Score"]), "score_away": to_int(r["equipe2Score"])}
+                for r in rl.get("rencontres") or []]
+
+    rl = c.get("competitions---rencontre-list") or {}
+    rounds = {}
+    cur = to_int(rl.get("selected_numero_journee"))
+    if cur:
+        rounds[cur] = poule_round(rl)
+        # Journée précédente : seulement si elle s'est jouée il y a moins de 4 jours (scores du week-end)
+        prev_dates = [m["date"] for m in matches if m["main"] and m["journee"] == cur - 1 and m["date"]]
+        if prev_dates:
+            age = datetime.now(timezone.utc) - datetime.fromisoformat(max(prev_dates))
+            if age.days < 4:
+                try:
+                    pc = get_components(f"{cfg['season_path']}/{comp['slug']}/poule-{team['poule']}/journee-{cur - 1}/")
+                    rounds[cur - 1] = poule_round(pc.get("competitions---rencontre-list") or {})
+                except Exception as err:  # noqa: BLE001
+                    print(f"  journée {cur - 1} non récupérée : {err}", file=sys.stderr)
+
     standings = []
     for row in c["competitions---mini-classement-or-ads"].get("classements") or []:
         standings.append({
@@ -173,6 +200,7 @@ def build_team(cfg, team, comp_data, venues):
         "phase": poules[final_poule]["phase"], "poule": poules[final_poule]["libelle"],
         "poule_url": f"{BASE}{cfg['season_path']}/{comp['slug']}/poule-{team['poule']}/",
         "standings": standings,
+        "rounds": {str(k): v for k, v in sorted(rounds.items())},
         "matches": matches,
     }
 

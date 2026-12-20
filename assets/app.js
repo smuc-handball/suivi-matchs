@@ -41,6 +41,10 @@
     if (li.dataset.ts && +li.dataset.ts + GRACE < now && li.querySelector(".score-tbd")) li.classList.add("is-past");
   });
 
+  // 2b. Dernier match mis en avant pendant 2 jours et demi après le coup d'envoi
+  var last = document.querySelector("section.last[data-ts]");
+  if (last && now - +last.dataset.ts < 60 * 3600 && now > +last.dataset.ts) last.hidden = false;
+
   // 3. Compte à rebours lisible
   document.querySelectorAll("[data-countdown]").forEach(function (el) {
     var s = +el.dataset.countdown - now;
@@ -81,6 +85,41 @@
     var text = b.dataset.share;
     if (navigator.share) navigator.share({ text: text }).catch(function () {});
     else window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener");
+  });
+
+  // 6b. Partager le score en image (dessinée dans le navigateur)
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest("[data-share-score]");
+    if (!b) return;
+    var d = JSON.parse(b.dataset.shareScore);
+    var logo = new Image();
+    logo.onload = logo.onerror = function () {
+      var c = document.createElement("canvas"); c.width = 1080; c.height = 1080;
+      var x = c.getContext("2d");
+      x.fillStyle = "#000"; x.fillRect(0, 0, 1080, 1080);
+      for (var i = 410; i < 670; i += 18) { x.fillStyle = "#2a2a28"; x.fillRect(i, 0, 6, 1080); }
+      if (logo.naturalWidth) { x.fillStyle = "#fff"; x.fillRect(440, 70, 200, 200); x.drawImage(logo, 450, 80, 180, 180); }
+      x.fillStyle = "#fff"; x.textAlign = "center";
+      x.font = "400 52px Graduate, serif"; x.fillText(d.team, 540, 360);
+      x.font = "600 40px Barlow, sans-serif"; x.fillStyle = "#cfcfca"; x.fillText(d.date, 540, 425);
+      x.fillStyle = "#fff"; x.font = "800 260px 'Barlow Condensed', sans-serif";
+      x.fillText(d.us + "–" + d.them, 540, 700);
+      x.font = "700 56px 'Barlow Condensed', sans-serif";
+      x.fillText((d.home ? "contre " : "chez ") + d.opp, 540, 800);
+      x.font = "600 40px Barlow, sans-serif"; x.fillStyle = "#cfcfca";
+      x.fillText(d.verdict + (d.ht ? ", mi-temps " + d.ht : ""), 540, 870);
+      x.font = "500 30px Barlow, sans-serif"; x.fillText(d.url.replace("https://", ""), 540, 1010);
+      c.toBlob(function (blob) {
+        var file = new File([blob], "smuc-score.png", { type: "image/png" });
+        var text = d.team + " : " + d.us + "-" + d.them + (d.home ? " contre " : " chez ") + d.opp + "\n" + d.url;
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          navigator.share({ files: [file], text: text }).catch(function () {});
+        } else {
+          var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "smuc-score.png"; a.click();
+        }
+      }, "image/png");
+    };
+    logo.src = new URL("../logo.jpg", location.href).href;
   });
 
   // 7. Copier le lien d'abonnement au calendrier

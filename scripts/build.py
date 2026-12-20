@@ -189,6 +189,71 @@ def share_text(m, v, team):
     return "\n".join(lines)
 
 
+def half_time(m):
+    if m.get("ht_us") is None or m.get("ht_them") is None:
+        return ""
+    return f'<span class="ht">mi-temps {m["ht_us"]}-{m["ht_them"]}</span>'
+
+
+def last_card(m, team):
+    d = dt(m["date"])
+    verdict = {"V": "Victoire", "N": "Match nul", "D": "Défaite"}[m["result"]]
+    share = {"team": f"SMUC {team['name']}", "us": m["score_us"], "them": m["score_them"],
+             "opp": court(m["opponent"]), "home": m["home"], "date": cap1(date_longue(d)),
+             "ht": f"{m['ht_us']}-{m['ht_them']}" if m.get("ht_us") is not None else "",
+             "verdict": verdict, "url": f"{SITE_URL}{team['slug']}/"}
+    return f"""
+<section class="last" hidden data-ts="{ts(m['date'])}" aria-labelledby="last-title">
+  <h2 id="last-title" class="last-kicker">Dernier match <span>{e(cap1(date_longue(d)))}</span></h2>
+  <div class="last-score last-{m['result']}">
+    <div class="last-side"><span class="last-name">SMUC</span><b>{m['score_us']}</b></div>
+    <span class="last-sep">–</span>
+    <div class="last-side"><b>{m['score_them']}</b><span class="last-name">{e(court(m['opponent']))}</span></div>
+  </div>
+  <p class="last-meta">{verdict} {'à domicile' if m['home'] else 'à l\'extérieur'}{(', mi-temps ' + str(m['ht_us']) + '-' + str(m['ht_them'])) if m.get('ht_us') is not None else ''}</p>
+  <button class="btn" type="button" data-share-score="{e(json.dumps(share, ensure_ascii=False))}">Partager le score</button>
+</section>"""
+
+
+def neighbours(team):
+    me = next((x for x in team["standings"] if x["me"]), None)
+    rounds = team.get("rounds") or {}
+    if not me or not rounds:
+        return ""
+    near = [x for x in team["standings"] if x["rank"] in (me["rank"] - 1, me["rank"] + 1)]
+    if not near:
+        return ""
+    now = datetime.now(timezone.utc)
+
+    def dist(item):
+        ds = [abs((dt(r["date"]) - now).total_seconds()) for r in item[1] if r["date"]]
+        return min(ds) if ds else 1e12
+    num, games = min(rounds.items(), key=dist)
+    rows = []
+    for n in sorted(near, key=lambda x: x["rank"]):
+        g = next((r for r in games if n["team"] in (r["home"], r["away"])), None)
+        label = "Juste devant" if n["rank"] < me["rank"] else "Juste derrière"
+        if not g:
+            info = "Exempt cette journée"
+        else:
+            other = g["away"] if g["home"] == n["team"] else g["home"]
+            if g["score_home"] is not None:
+                sn, so = (g["score_home"], g["score_away"]) if g["home"] == n["team"] else (g["score_away"], g["score_home"])
+                res = "V" if sn > so else "D" if sn < so else "N"
+                word = {"V": "a battu", "D": "a perdu contre", "N": "a fait match nul contre"}[res]
+                info = f"{word} {e(court(other))}, <b>{sn}-{so}</b>"
+            else:
+                d = dt(g["date"])
+                info = f"{'reçoit' if g['home'] == n['team'] else 'va chez'} {e(court(other))}"
+                if d:
+                    info += f", {e(date_courte(d))} {heure(d)}"
+        rows.append(f'<li><span class="nb-rank">{ordinal(n["rank"])}</span>'
+                    f'<span class="nb-txt"><span class="nb-name">{e(court(n["team"]))} <i>{label}</i></span>'
+                    f'<span class="nb-info">{info}</span></span></li>')
+    return (f'<section class="block"><h2>Nos voisins au classement</h2>'
+            f'<p class="note nb-note">Journée {num}</p><ul class="nb">{"".join(rows)}</ul></section>')
+
+
 def ordinal(n):
     return f"{n}<sup>{'er' if n == 1 else 'e'}</sup>"
 
@@ -263,9 +328,9 @@ def match_row(m, venues, team=None):
             if me and me["rank"] and abs(o["rank"] - me["rank"]) == 1:
                 extra += ' <b class="key">match clé</b>'
     if m["result"]:
-        score = (f'<a class="score score-{m["result"]}" href="{e(m["url"])}" target="_blank" rel="noopener" '
+        score = (f'<span class="score-wrap"><a class="score score-{m["result"]}" href="{e(m["url"])}" target="_blank" rel="noopener" '
                  f'aria-label="Score {m["score_us"]} à {m["score_them"]}">'
-                 f'<b>{m["score_us"]}</b><span>{m["score_them"]}</span></a>')
+                 f'<b>{m["score_us"]}</b><span>{m["score_them"]}</span></a>{half_time(m)}</span>')
     else:
         score = '<span class="score-tbd"></span>'
     return (f'<li class="match" data-ts="{ts(m["date"]) or ""}">'
@@ -321,6 +386,7 @@ def build_team(team, teams, venues, meta, out):
     # Les matchs suivants servent de relais si le prochain est passé entre deux mises à jour
     relay = "".join(f"<template data-next>{next_card(m, venues, team)}</template>" for m in upcoming[1:4])
 
+    last_html = last_card(played[-1], team) if played else ""
     summary = ""
     if me:
         summary = f"""
@@ -361,8 +427,10 @@ def build_team(team, teams, venues, meta, out):
 </header>
 <main>
   <h1 class="team-title">{e(team['name'])}</h1>
+  {last_html}
   {hero}{relay}
   {summary}
+  {neighbours(team)}
   {block('À venir', upcoming[1:] + unscheduled)}
   {block('Résultats', list(reversed(played)))}
   <section class="block"><h2>Classement</h2>{standings_table(team)}

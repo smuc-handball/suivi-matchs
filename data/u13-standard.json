@@ -92,6 +92,70 @@
    "me": true
   }
  ],
+ "rounds": {
+  "6": [
+   {
+    "journee": 6,
+    "date": "2026-12-06T09:30:00+01:00",
+    "home": "SMUC HANDBALL 2",
+    "away": "CAUZ HANDBALL",
+    "home_logo": "https://media-logos-clubs.ffhandball.fr/128/2022-05-24-311de510-b497-41dd-becc-c8f21a465086.webp",
+    "away_logo": "https://media-logos-clubs.ffhandball.fr/128/2026-09-24-161e24e6-c7f1-400f-9af1-7ef8c6e1e227.webp",
+    "score_home": 15,
+    "score_away": 19
+   },
+   {
+    "journee": 6,
+    "date": "2026-12-06T09:30:00+01:00",
+    "home": "CAUZ HANDBALL",
+    "away": "ATHLETIC CLUB LA CIOTAT 2",
+    "home_logo": "https://media-logos-clubs.ffhandball.fr/128/2026-09-24-161e24e6-c7f1-400f-9af1-7ef8c6e1e227.webp",
+    "away_logo": "https://media-logos-clubs.ffhandball.fr/128/2015-06-27-8cdd5de6-8f85-40b5-b70b-f5e38da711cb.webp",
+    "score_home": 11,
+    "score_away": 21
+   },
+   {
+    "journee": 6,
+    "date": "2026-12-06T09:30:00+01:00",
+    "home": "SMUC HANDBALL 2",
+    "away": "ATHLETIC CLUB LA CIOTAT 2",
+    "home_logo": "https://media-logos-clubs.ffhandball.fr/128/2022-05-24-311de510-b497-41dd-becc-c8f21a465086.webp",
+    "away_logo": "https://media-logos-clubs.ffhandball.fr/128/2015-06-27-8cdd5de6-8f85-40b5-b70b-f5e38da711cb.webp",
+    "score_home": 9,
+    "score_away": 18
+   },
+   {
+    "journee": 6,
+    "date": "2026-12-05T14:00:00+01:00",
+    "home": "SUD ACTION MARSEILLE",
+    "away": "ASPTT MARSEILLE",
+    "home_logo": "https://media-logos-clubs.ffhandball.fr/128/2025-06-24-48036670-a871-432f-af22-68339f44ddb3.webp",
+    "away_logo": "https://media-logos-clubs.ffhandball.fr/128/2021-03-20-d382d265-7c59-4423-9a53-dbf524987530.webp",
+    "score_home": 24,
+    "score_away": 15
+   },
+   {
+    "journee": 6,
+    "date": "2026-12-05T14:00:00+01:00",
+    "home": "ASPTT MARSEILLE",
+    "away": "MARSEILLE NORD HANDBALL",
+    "home_logo": "https://media-logos-clubs.ffhandball.fr/128/2021-03-20-d382d265-7c59-4423-9a53-dbf524987530.webp",
+    "away_logo": "https://media-logos-clubs.ffhandball.fr/128/2025-08-26-b4855da2-5487-46d7-8a0f-1da8d85032e7.webp",
+    "score_home": 18,
+    "score_away": 25
+   },
+   {
+    "journee": 6,
+    "date": "2026-12-05T14:00:00+01:00",
+    "home": "SUD ACTION MARSEILLE",
+    "away": "MARSEILLE NORD HANDBALL",
+    "home_logo": "https://media-logos-clubs.ffhandball.fr/128/2025-06-24-48036670-a871-432f-af22-68339f44ddb3.webp",
+    "away_logo": "https://media-logos-clubs.ffhandball.fr/128/2025-08-26-b4855da2-5487-46d7-8a0f-1da8d85032e7.webp",
+    "score_home": 22,
+    "score_away": 18
+   }
+  ]
+ },
  "matches": [
   {
    "id": "2720865",
@@ -106,6 +170,8 @@
    "score_us": 16,
    "score_them": 12,
    "result": "V",
+   "ht_us": 8,
+   "ht_them": 8,
    "venue": "6945",
    "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u13-masculins-departementale-32744/poule-196386/rencontre-2720865/"
   },
@@ -122,6 +188,8 @@
    "score_us": 11,
    "score_them": 14,
    "result": "D",
+   "ht_us": 8,
+   "ht_them": 8,
    "venue": "6945",
    "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u13-masculins-departementale-32744/poule-196386/rencontre-2720866/"
   },
@@ -138,6 +206,8 @@
    "score_us": 16,
    "score_them": 23,
    "result": "D",
+   "ht_us": 8,
+   "ht_them": 16,
    "venue": "2708",
    "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u13-masculins-departementale-32744/poule-196386/rencontre-2720871/"
   },
@@ -154,6 +224,8 @@
    "score_us": 9,
    "score_them": 18,
    "result": "D",
+   "ht_us": 5,
+   "ht_them": 11,
    "venue": "4755",
    "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u13-masculins-departementale-32744/poule-196386/rencontre-2720875/"
   },
@@ -170,6 +242,8 @@
    "score_us": 10,
    "score_them": 24,
    "result": "D",
+   "ht_us": 5,
+   "ht_them": 15,
    "venue": "4755",
    "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u13-masculins-departementale-32744/poule-196386/rencontre-2720876/"
   },
@@ -186,6 +260,8 @@
    "score_us": 11,
    "score_them": 23,
    "result": "D",
+   "ht_us": 8,
+   "ht_them": 15,
    "venue": "6945",
    "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u13-masculins-departementale-32744/poule-196386/rencontre-2720883/"
   },
@@ -202,6 +278,8 @@
    "score_us": 6,
    "score_them": 24,
    "result": "D",
+   "ht_us": 3,
+   "ht_them": 12,
    "venue": "6945",
    "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u13-masculins-departementale-32744/poule-196386/rencontre-2720884/"
   },
@@ -218,6 +296,8 @@
    "score_us": 12,
    "score_them": 32,
    "result": "D",
+   "ht_us": 8,
+   "ht_them": 19,
    "venue": "2708",
    "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u13-masculins-departementale-32744/poule-196386/rencontre-2720886/"
   },
@@ -234,6 +314,8 @@
    "score_us": 15,
    "score_them": 19,
    "result": "D",
+   "ht_us": 9,
+   "ht_them": 12,
    "venue": "3394",
    "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u13-masculins-departementale-32744/poule-196386/rencontre-2720889/"
   },
@@ -250,6 +332,8 @@
    "score_us": 9,
    "score_them": 18,
    "result": "D",
+   "ht_us": 6,
+   "ht_them": 10,
    "venue": "3394",
    "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u13-masculins-departementale-32744/poule-196386/rencontre-2720891/"
   }

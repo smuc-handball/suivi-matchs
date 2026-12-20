@@ -81,6 +81,30 @@ main { padding: 0 16px; }
 .btn-ghost { background: transparent; color: inherit; border-color: currentColor; }
 .next-empty .next-when { font: 500 17px var(--body); }
 
+/* ---------- dernier match ---------- */
+.last { border: 3px solid var(--ink); border-radius: 6px 6px 28px 28px; padding: 16px 18px 18px; margin-bottom: 12px; }
+.last[hidden] { display: none; }
+.last-kicker { margin: 0; display: flex; justify-content: space-between; gap: 8px; font: 600 15px var(--body); color: var(--muted); }
+.last-score { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; margin: 12px 0 6px; }
+.last-side { display: flex; align-items: center; gap: 10px; }
+.last-side:first-child { justify-content: flex-end; }
+.last-side b { font: 800 64px/1 var(--cond); }
+.last-name { font: 700 18px/1.1 var(--cond); max-width: 9ch; }
+.last-sep { font: 700 40px var(--cond); color: var(--muted); }
+.last-V .last-side:first-child b, .last-D .last-side:last-child b { text-decoration: underline; text-decoration-thickness: 6px; text-underline-offset: 8px; }
+.last-meta { margin: 6px 0 14px; text-align: center; font-weight: 600; }
+.last .btn { width: 100%; background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+/* ---------- voisins ---------- */
+.nb { list-style: none; margin: 0; padding: 0; }
+.nb li { display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--chalk); }
+.nb-rank { font: 800 22px/1.1 var(--cond); min-width: 34px; }
+.nb-txt { display: flex; flex-direction: column; gap: 2px; }
+.nb-name { font-weight: 700; }
+.nb-name i { font-style: normal; font-weight: 500; color: var(--muted); font-size: 14px; margin-left: 4px; }
+.nb-info { font-size: 15px; }
+.nb-note { margin: -4px 0 4px; }
+
 /* ---------- bilan ---------- */
 .summary { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 22px; padding: 18px 2px; border-bottom: 1px solid var(--chalk); }
 .rank { margin: 0; display: flex; align-items: baseline; gap: 6px; }
@@ -134,6 +158,8 @@ main { padding: 0 16px; }
 .score-inline { min-width: 58px; font-size: 15px; vertical-align: middle; }
 .score-inline b, .score-inline span { padding: 3px 0; }
 .match.is-past { opacity: .5; }
+.score-wrap { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+.ht { font-size: 13px; color: var(--muted); white-space: nowrap; }
 
 /* ---------- classement ---------- */
 .table { width: 100%; border-collapse: collapse; font-size: 15px; }

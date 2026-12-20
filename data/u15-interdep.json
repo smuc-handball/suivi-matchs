@@ -120,6 +120,50 @@
    "me": true
   }
  ],
+ "rounds": {
+  "8": [
+   {
+    "journee": 8,
+    "date": "2027-01-10T09:00:00+01:00",
+    "home": "SMUC HANDBALL 2",
+    "away": "HANDBALL COTE BLEUE",
+    "home_logo": "https://media-logos-clubs.ffhandball.fr/128/2022-05-24-311de510-b497-41dd-becc-c8f21a465086.webp",
+    "away_logo": "https://media-logos-clubs.ffhandball.fr/128/2017-07-01-5b65bd2e-08d4-4c71-b102-8f80725da967.webp",
+    "score_home": null,
+    "score_away": null
+   },
+   {
+    "journee": 8,
+    "date": "2027-01-10T17:00:00+01:00",
+    "home": "CS MARSEILLE PROVENCE HB",
+    "away": "VITROLLES HANDBALL",
+    "home_logo": "https://media-logos-clubs.ffhandball.fr/128/2023-08-06-90c9d30d-eb42-4168-8620-c92c23384aeb.webp",
+    "away_logo": "https://media-logos-clubs.ffhandball.fr/128/2017-03-28-ce88018b-15df-49e6-b5cd-8df5f4b74c84.webp",
+    "score_home": null,
+    "score_away": null
+   },
+   {
+    "journee": 8,
+    "date": "2027-01-10T17:00:00+01:00",
+    "home": "ATHLETIC CLUB LA CIOTAT",
+    "away": "HANDBALL CLUB ARLESIEN",
+    "home_logo": "https://media-logos-clubs.ffhandball.fr/128/2015-06-27-8cdd5de6-8f85-40b5-b70b-f5e38da711cb.webp",
+    "away_logo": "https://media-logos-clubs.ffhandball.fr/128/2022-07-30-89ecfee5-e3b7-4078-a0f0-5177ae2b82c8.webp",
+    "score_home": null,
+    "score_away": null
+   },
+   {
+    "journee": 8,
+    "date": "2027-01-09T16:00:00+01:00",
+    "home": "MARSEILLE NORD HANDBALL",
+    "away": "ALLAUCH HANDBALL",
+    "home_logo": "https://media-logos-clubs.ffhandball.fr/128/2025-08-26-b4855da2-5487-46d7-8a0f-1da8d85032e7.webp",
+    "away_logo": "https://media-logos-clubs.ffhandball.fr/128/2022-08-03-1de7979c-d109-4ba0-9768-68d5c5c9ff22.webp",
+    "score_home": null,
+    "score_away": null
+   }
+  ]
+ },
  "matches": [
   {
    "id": "2719728",
@@ -134,6 +178,8 @@
    "score_us": 24,
    "score_them": 28,
    "result": "D",
+   "ht_us": 12,
+   "ht_them": 14,
    "venue": "2713",
    "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u15-masculins-departementale-32727/poule-196343/rencontre-2719728/"
   },
@@ -150,6 +196,8 @@
    "score_us": 25,
    "score_them": 29,
    "result": "D",
+   "ht_us": 15,
+   "ht_them": 18,
    "venue": "3394",
    "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u15-masculins-departementale-32727/poule-196343/rencontre-2719732/"
   },
@@ -166,6 +214,8 @@
    "score_us": 10,
    "score_them": 31,
    "result": "D",
+   "ht_us": 4,
+   "ht_them": 18,
    "venue": "3394",
    "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u15-masculins-departementale-32727/poule-196343/rencontre-2719736/"
   },
@@ -182,6 +232,8 @@
    "score_us": 23,
    "score_them": 30,
    "result": "D",
+   "ht_us": 13,
+   "ht_them": 14,
    "venue": "2688",
    "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u15-masculins-departementale-32727/poule-196343/rencontre-2719740/"
   },
@@ -198,6 +250,8 @@
    "score_us": 25,
    "score_them": 27,
    "result": "D",
+   "ht_us": 12,
+   "ht_them": 12,
    "venue": "5591",
    "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u15-masculins-departementale-32727/poule-196343/rencontre-2719744/"
   },
@@ -214,6 +268,8 @@
    "score_us": 13,
    "score_them": 28,
    "result": "D",
+   "ht_us": 5,
+   "ht_them": 14,
    "venue": "2665",
    "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u15-masculins-departementale-32727/poule-196343/rencontre-2719748/"
   },
@@ -230,6 +286,8 @@
    "score_us": 25,
    "score_them": 15,
    "result": "V",
+   "ht_us": 14,
+   "ht_them": 8,
    "venue": "3394",
    "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u15-masculins-departementale-32727/poule-196343/rencontre-2719752/"
   },
@@ -246,6 +304,8 @@
    "score_us": null,
    "score_them": null,
    "result": null,
+   "ht_us": null,
+   "ht_them": null,
    "venue": "2687",
    "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u15-masculins-departementale-32727/poule-196343/rencontre-2719756/"
   },
@@ -262,6 +322,8 @@
    "score_us": null,
    "score_them": null,
    "result": null,
+   "ht_us": null,
+   "ht_them": null,
    "venue": "2687",
    "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u15-masculins-departementale-32727/poule-196343/rencontre-2719768/"
   },
@@ -278,6 +340,8 @@
    "score_us": null,
    "score_them": null,
    "result": null,
+   "ht_us": null,
+   "ht_them": null,
    "venue": null,
    "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u15-masculins-departementale-32727/poule-196343/rencontre-2719760/"
   },
@@ -294,6 +358,8 @@
    "score_us": null,
    "score_them": null,
    "result": null,
+   "ht_us": null,
+   "ht_them": null,
    "venue": null,
    "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u15-masculins-departementale-32727/poule-196343/rencontre-2719764/"
   },
@@ -310,6 +376,8 @@
    "score_us": null,
    "score_them": null,
    "result": null,
+   "ht_us": null,
+   "ht_them": null,
    "venue": "2687",
    "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u15-masculins-departementale-32727/poule-196343/rencontre-2719772/"
   },
@@ -326,6 +394,8 @@
    "score_us": null,
    "score_them": null,
    "result": null,
+   "ht_us": null,
+   "ht_them": null,
    "venue": null,
    "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u15-masculins-departementale-32727/poule-196343/rencontre-2719776/"
   },
@@ -342,6 +412,8 @@
    "score_us": null,
    "score_them": null,
    "result": null,
+   "ht_us": null,
+   "ht_them": null,
    "venue": null,
    "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u15-masculins-departementale-32727/poule-196343/rencontre-2719780/"
   }
