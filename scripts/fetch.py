@@ -211,7 +211,12 @@ def main():
     venues = load_json(DATA / "venues.json", {})
     errors = []
     comp_cache = {}
+    only = None
+    if "--only" in sys.argv:
+        only = set(sys.argv[sys.argv.index("--only") + 1].split(","))
     for team in cfg["teams"]:
+        if only and team["slug"] not in only:
+            continue
         try:
             key = team["competition"]
             if key not in comp_cache:
