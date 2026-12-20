@@ -371,8 +371,10 @@ def build_team(team, teams, venues, meta, out):
   <section class="block subscribe">
     <h2>Tous les matchs dans ton agenda</h2>
     <p>Abonne-toi au calendrier de l'équipe : les horaires se mettent à jour tout seuls.</p>
-    <a class="btn btn-ghost" href="calendrier.ics">Télécharger le calendrier</a>
-    <button class="btn btn-ghost" type="button" data-copy="{SITE_URL}{team['slug']}/calendrier.ics">Copier le lien d'abonnement</button>
+    <div class="sub-actions">
+      <a class="btn btn-ghost" href="calendrier.ics">Télécharger le calendrier</a>
+      <button class="btn btn-ghost" type="button" data-copy="{SITE_URL}{team['slug']}/calendrier.ics">Copier le lien d'abonnement</button>
+    </div>
   </section>
 </main>
 <footer class="foot"><p>{updated_line(meta)}. Source : <a href="{e(team['poule_url'])}" target="_blank" rel="noopener">FFHandball</a>.</p></footer>"""

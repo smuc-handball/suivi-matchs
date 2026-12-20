@@ -156,7 +156,9 @@ main { padding: 0 16px; }
 .quals[open] summary::after { content: "−"; }
 
 .subscribe p { margin: 0 0 12px; color: var(--muted); font-size: 15px; }
-.subscribe .btn { margin: 0 8px 8px 0; color: var(--ink); }
+.sub-actions { display: grid; grid-template-columns: 1fr; gap: 8px; }
+@media (min-width: 560px) { .sub-actions { grid-template-columns: 1fr 1fr; } }
+.subscribe .btn { width: 100%; color: var(--ink); }
 
 .foot { padding: 28px 16px 36px; color: var(--muted); font-size: 14px; }
 .foot p { margin: 0; }
