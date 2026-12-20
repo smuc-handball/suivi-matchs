@@ -189,10 +189,79 @@ def share_text(m, v, team):
     return "\n".join(lines)
 
 
-def match_row(m, venues):
+def ordinal(n):
+    return f"{n}<sup>{'er' if n == 1 else 'e'}</sup>"
+
+
+def badges(team):
+    """Toujours quelque chose de positif à dire sur l'équipe (3 max)."""
+    main = [m for m in team["matches"] if m["main"] and m["result"]]
+    st = [s for s in team["standings"] if s["played"]]
+    me = next((s for s in st if s["me"]), None)
+    out = []
+    # série de victoires en cours
+    streak = 0
+    for m in reversed(main):
+        if m["result"] != "V":
+            break
+        streak += 1
+    if streak >= 2:
+        out.append(f"{streak} victoires d'affilée")
+    unbeaten = 0
+    for m in reversed(main):
+        if m["result"] == "D":
+            break
+        unbeaten += 1
+    if unbeaten >= 3 and unbeaten > streak:
+        out.append(f"Invaincus depuis {unbeaten} matchs")
+    for home, label in ((True, "à domicile"), (False, "à l'extérieur")):
+        ms = [m for m in main if m["home"] is home]
+        if len(ms) >= 2 and all(m["result"] != "D" for m in ms):
+            out.append(f"Invaincus {label}")
+    if me and len(st) >= 4:
+        att = sorted(st, key=lambda s: -(s["gf"] / s["played"]))
+        dfn = sorted(st, key=lambda s: s["ga"] / s["played"])
+        ra, rd = att.index(me) + 1, dfn.index(me) + 1
+        if ra == 1:
+            out.append("Meilleure attaque de la poule")
+        elif ra <= 3:
+            out.append(f"{ra}<sup>e</sup> attaque de la poule")
+        if rd == 1:
+            out.append("Meilleure défense de la poule")
+        elif rd <= 3:
+            out.append(f"{rd}<sup>e</sup> défense de la poule")
+        if me["rank"] == 1:
+            out.insert(0, "Leader de la poule")
+        elif me["rank"] in (2, 3):
+            out.append("Sur le podium")
+    wins = [m for m in main if m["result"] == "V"]
+    if wins:
+        big = max(wins, key=lambda m: m["score_us"] - m["score_them"])
+        out.append(f"Plus large victoire : +{big['score_us'] - big['score_them']} contre {e(court(big['opponent']))}")
+    if not out and main:
+        goals = sum(m["score_us"] for m in main)
+        out.append(f"{goals} buts marqués cette saison")
+    return out[:3]
+
+
+def opp_rank(team, opponent):
+    for s in team["standings"]:
+        if s["team"] == opponent:
+            return s
+    return None
+
+
+def match_row(m, venues, team=None):
     d = dt(m["date"])
     when = f"{date_courte(d)} <span class='h'>{heure(d)}</span>" if d else "Date à fixer"
     side = "Domicile" if m["home"] else "Extérieur"
+    extra = ""
+    if team and not m["result"]:
+        o, me = opp_rank(team, m["opponent"]), next((x for x in team["standings"] if x["me"]), None)
+        if o and o["rank"]:
+            extra = f", {ordinal(o['rank'])} au classement"
+            if me and me["rank"] and abs(o["rank"] - me["rank"]) == 1:
+                extra += ' <b class="key">match clé</b>'
     if m["result"]:
         score = (f'<a class="score score-{m["result"]}" href="{e(m["url"])}" target="_blank" rel="noopener" '
                  f'aria-label="Score {m["score_us"]} à {m["score_them"]}">'
@@ -202,7 +271,7 @@ def match_row(m, venues):
     return (f'<li class="match" data-ts="{ts(m["date"]) or ""}">'
             f'<span class="m-when">{when}</span>'
             f'<span class="m-opp">{crest(m["opponent_logo"], m["opponent"], "crest crest-sm")}'
-            f'<span class="m-txt"><span class="m-name">{e(court(m["opponent"]))}</span><span class="m-side">{side}</span></span></span>'
+            f'<span class="m-txt"><span class="m-name">{e(court(m["opponent"]))}</span><span class="m-side">{side}{extra}</span></span></span>'
             f'{score}</li>')
 
 
@@ -262,12 +331,13 @@ def build_team(team, teams, venues, meta, out):
     <div><dt>V-N-D</dt><dd>{me['w']}-{me['d']}-{me['l']}</dd></div>
     <div><dt>Diff.</dt><dd>{me['diff']:+d}</dd></div>
   </dl>
+  {('<p class="badges">' + ''.join(f'<span class="badge"><span>{b}</span></span>' for b in badges(team)) + '</p>') if badges(team) else ''}
 </section>"""
 
     def block(title, items, open_=True, cls=""):
         if not items:
             return ""
-        li = "".join(match_row(m, venues) for m in items)
+        li = "".join(match_row(m, venues, team) for m in items)
         return (f'<section class="block {cls}"><h2>{title}</h2><ol class="matches">{li}</ol></section>')
 
     qual_html = ""

@@ -91,6 +91,14 @@ main { padding: 0 16px; }
 .stats dt { font-size: 14px; color: var(--muted); }
 .stats dd { margin: 0; font: 700 22px/1.1 var(--cond); }
 
+.badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 0; width: 100%; }
+.badge {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px 5px 8px; border-radius: 999px;
+  background: var(--soft); border: 1.5px solid var(--ink); font: 700 15px var(--cond); letter-spacing: .01em;
+}
+.badge::before { content: "★"; font-size: 13px; }
+.key { white-space: nowrap; display: inline-block; font: 700 13px var(--cond); background: var(--ink); color: var(--paper); padding: 1px 6px; border-radius: 4px; margin-left: 4px; }
+
 /* ---------- listes de matchs ---------- */
 .block { padding: 22px 0 6px; }
 .block h2, .quals summary { font: 400 19px var(--display); margin: 0 0 8px; }
