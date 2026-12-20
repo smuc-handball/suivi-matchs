@@ -23,6 +23,17 @@ DATA = ROOT / "data"
 TPL = ROOT / "templates"
 SITE_URL = "https://smuc-handball.github.io/suivi-matchs/"
 
+
+def _asset_version():
+    import hashlib
+    h = hashlib.sha1()
+    for f in ("assets/style.css", "assets/app.js"):
+        h.update((ROOT / f).read_bytes())
+    return h.hexdigest()[:8]
+
+
+ASSET_VERSION = _asset_version()
+
 JOURS = ["lun.", "mar.", "mer.", "jeu.", "ven.", "sam.", "dim."]
 JOURS_LONG = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
 MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."]
@@ -250,13 +261,14 @@ def build_match_pages(team, venues, meta, out):
     <div class="last-side"><b>{m['score_them']}</b><span class="last-name">{e(opp)}</span></div>
   </div>
   {ht}
-  <section class="block"><h2>Le fil du score</h2><p class="note g-help">Le score des deux équipes, minute par minute. Plus l\'espace entre les deux lignes est grand, plus l\'écart est important.</p>{recit.score_svg(sh, m, opp)}</section>
+  <section class="block"><h2>Le fil du score</h2><p class="note g-help">Le score des deux équipes, minute par minute.</p>{recit.score_svg(sh, m, opp)}</section>
   <section class="block"><h2>Le récit</h2>{story_html}</section>
   <section class="block"><h2>Les chiffres</h2>
-    <table class="table vs"><thead><tr><th class="n">SMUC</th><th></th><th class="n">{e(opp)}</th></tr></thead><tbody>{stat_rows(sh)}</tbody></table>
+    <table class="table vs"><colgroup><col class="vs-side"><col><col class="vs-side"></colgroup>
+    <thead><tr><th scope="col">SMUC</th><th scope="col"><span class="sr">Statistique</span></th><th scope="col">{e(opp)}</th></tr></thead><tbody>{stat_rows(sh)}</tbody></table>
   </section>
   {replay}
-  <p class="note auto">Récit et chiffres générés automatiquement à partir de la feuille de match officielle. <a href="{e(m['url'])}" target="_blank" rel="noopener">Fiche FFHandball</a>.</p>
+  <p class="note auto">Généré automatiquement à partir de la feuille de match officielle. <a href="{e(m['url'])}" target="_blank" rel="noopener">Fiche FFHandball</a>.</p>
 </main>"""
         pd = root / m["id"]
         pd.mkdir(parents=True, exist_ok=True)
@@ -273,7 +285,7 @@ def build_match_pages(team, venues, meta, out):
     body = f"""
 <header class="top"><a class="back" href="../">{e(team['name'])}</a></header>
 <main><h1 class="team-title">Tous les récits</h1><ul class="archive">{items}</ul>
-<p class="note auto">Récits générés automatiquement à partir des feuilles de match officielles.</p></main>"""
+<p class="note auto">Généré automatiquement à partir des feuilles de match officielles.</p></main>"""
     (root / "index.html").write_text(page(f"SMUC {team['name']} : tous les récits", body, 2,
                                           f"Récits des matchs SMUC {team['name']}"), encoding="utf-8")
     return {m["id"] for m in done}
@@ -498,7 +510,7 @@ def page(title, body, depth, desc, extra_head="", team=""):
     tpl = (TPL / "base.html").read_text(encoding="utf-8")
     return (tpl.replace("{{TITLE}}", e(title)).replace("{{DESC}}", e(desc))
             .replace("{{PRE}}", pre).replace("{{HEAD}}", extra_head).replace("{{BODY}}", body)
-            .replace("{{TEAM}}", e(team)))
+            .replace("{{TEAM}}", e(team)).replace("{{V}}", ASSET_VERSION))
 
 
 def updated_line(meta):

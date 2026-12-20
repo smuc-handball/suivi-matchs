@@ -267,8 +267,10 @@ body:has(.coach) { max-width: 960px; }
 .story { margin: 0; padding-left: 18px; }
 .story li { margin: 0 0 6px; line-height: 1.45; }
 .vs th { text-align: center; font: 500 15px var(--body); color: var(--muted); border-bottom: 1px solid var(--chalk); }
-.vs thead th { border-bottom: 2px solid var(--ink); color: var(--ink); font-weight: 700; }
-.vs td.n { width: 25%; text-align: center; font: 700 18px var(--cond); color: var(--ink); }
+.vs { table-layout: fixed; }
+.vs-side { width: 30%; }
+.vs thead th { border-bottom: 2px solid var(--ink); color: var(--ink); font: 700 16px/1.2 var(--cond); text-align: center; vertical-align: bottom; padding-bottom: 8px; }
+.vs td.n { text-align: center; font: 700 18px var(--cond); color: var(--ink); }
 .replay { display: flex; flex-direction: column; gap: 6px; margin: 20px 0 0; }
 .replay span { font-size: 14px; color: var(--muted); }
 .replay .btn { color: var(--ink); }

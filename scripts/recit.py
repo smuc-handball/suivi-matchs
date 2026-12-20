@@ -44,9 +44,9 @@ def _half(goals, start, opp, label, final=False, result=None, total=None):
     run_first = bool(run and run[0] >= 3 and run[2] <= early[-1][0])
     def run_sentence():
         who = "le SMUC" if run[1] == "us" else opp
-        when = (f"à la {_mn(run[2])} minute" if int(run[2]) == int(run[3])
+        when = (f"autour de la {_mn(run[2])} minute" if int(run[3]) - int(run[2]) <= 1
                 else f"entre la {_mn(run[2])} et la {_mn(run[3])} minute")
-        return f"Temps fort pour {who} avec une série de {run[0]}-0 {when}."
+        return f"Temps fort : {who} enchaîne {run[0]} buts d'affilée {when}."
 
     if run_first:
         lines.append(run_sentence())
@@ -129,7 +129,8 @@ def story(sheet, m, opp):
 def score_svg(sheet, m, opp="Adversaire", width=600, height=230):
     """Deux courbes : le score du SMUC et celui de l'adversaire, minute par minute."""
     tl = sheet["timeline"]
-    end = max(round(tl[-1][0]), 1)
+    last = tl[-1][0]
+    end = next((d for d in (40, 50, 60) if last <= d + 0.5), round(last))  # durée réglementaire : 2×20, 2×25 ou 2×30
     top = max(tl[-1][1], tl[-1][2], 1)
     L, R, T, B = 34, 104, 12, 26
     W, H = width - L - R, height - T - B
