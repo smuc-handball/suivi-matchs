@@ -721,6 +721,136 @@ def build_team(team, teams, venues, meta, out):
             (d / "ics" / f"{m['id']}.ics").write_text(ics(team, [m], venues), encoding="utf-8")
 
 
+# ---------- plateaux (U9, U11 sans classement) ----------
+def plateaux_of(team):
+    """Regroupe les rencontres par plateau : même jour, même salle."""
+    groups = {}
+    for m in team["matches"]:
+        d = dt(m["date"])
+        if not d:
+            continue
+        key = (d.astimezone(PARIS).date().isoformat(), m["venue"] or "")
+        groups.setdefault(key, []).append(m)
+    return [groups[k] for k in sorted(groups)]
+
+
+def plateau_ics(team, groups, venues):
+    lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//SMUC Handball//suivi-matchs//FR",
+             f"X-WR-CALNAME:SMUC {ics_escape(team['name'])}", "X-WR-TIMEZONE:Europe/Paris",
+             "REFRESH-INTERVAL;VALUE=DURATION:PT12H"]
+    now = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    for g in groups:
+        start = min(dt(m["date"]) for m in g).astimezone(timezone.utc)
+        end = max(dt(m["date"]) for m in g).astimezone(timezone.utc) + timedelta(hours=2)
+        v = venues.get(g[0]["venue"] or "")
+        loc = f"{v['name']}, {v['street']}, {v['zip']} {v['city']}" if v else ""
+        opps = ", ".join(court(m["opponent"]) for m in g)
+        lines += ["BEGIN:VEVENT", f"UID:smuc-plateau-{g[0]['id']}@suivi-matchs", f"DTSTAMP:{now}",
+                  f"DTSTART:{start:%Y%m%dT%H%M%SZ}", f"DTEND:{end:%Y%m%dT%H%M%SZ}",
+                  f"SUMMARY:{ics_escape('SMUC ' + team['short'] + ', plateau')}",
+                  f"DESCRIPTION:{ics_escape('Contre ' + opps)}",
+                  f"LOCATION:{ics_escape(loc)}", f"URL:{g[0]['url']}", "END:VEVENT"]
+    lines.append("END:VCALENDAR")
+    return "\r\n".join(lines) + "\r\n"
+
+
+def plateau_lines(g, with_scores):
+    def txt(m):  # ordre officiel, comme le score : l'équipe qui reçoit d'abord
+        o = e(court(m["opponent"]))
+        return f"SMUC – {o}" if m["home"] else f"{o} – SMUC"
+    li = []
+    for m in g:
+        who = f'<span class="pl-team">{e(m["smuc"])}</span>' if m.get("smuc") else ""
+        sc = chip(m, "score-inline") if (with_scores and m["result"]) else ""
+        li.append(f'<li>{crest(m["opponent_logo"], m["opponent"], "crest crest-sm")}'
+                  f'<span class="pl-opp">{who}{txt(m) if sc else "contre " + e(court(m["opponent"]))} <span class="h">{heure(dt(m["date"]))}</span></span>{sc}</li>')
+    return f'<ul class="pl-list">{"".join(li)}</ul>'
+
+
+def build_plateau_team(team, venues, meta, out):
+    now = datetime.now(timezone.utc)
+    groups = plateaux_of(team)
+    upcoming = [g for g in groups if max(dt(m["date"]) for m in g) + timedelta(hours=3) > now]
+    past = [g for g in groups if g not in upcoming]
+    d = out / team["slug"]
+    shutil.rmtree(d / "ics", ignore_errors=True)
+    (d / "ics").mkdir(parents=True, exist_ok=True)
+
+    def card(g, relay=False):
+        start = min(dt(m["date"]) for m in g)
+        v = venues.get(g[0]["venue"] or "")
+        venue_html = (f'<p class="venue"><strong>{e(nom(v["name"]))}</strong><br>'
+                      f'{e(clean_street(v["street"]))}, {e(v["zip"] or "")} {e(nom(v["city"] or ""))}</p>') if v else ""
+        fid = g[0]["id"]
+        share = (f"SMUC {team['name']} : plateau {date_longue(start)}, {heure(start)}"
+                 + (f", {nom(v['name'])}, {nom(v['city'] or '')}" if v else "")
+                 + f"\n{SITE_URL}{team['slug']}/")
+        actions = []
+        if v:
+            actions.append(f'<a class="btn" href="{e(maps_url(v))}" target="_blank" rel="noopener">{ico("route")}Itinéraire</a>')
+        actions.append(f'<a class="btn btn-ghost" href="ics/{e(fid)}.ics">{ico("calendar")}Agenda</a>')
+        actions.append(f'<button class="btn btn-ghost" type="button" data-share="{e(share)}">{ico("share")}Partager</button>')
+        end_ts = ts(max(m["date"] for m in g)) + 3 * 3600
+        return f"""
+<section class="next" aria-labelledby="next-title" data-ts="{end_ts - 2 * 3600}">
+  <h2 id="next-title" class="next-kicker">Prochain plateau <span class="countdown" data-countdown="{ts(min(m['date'] for m in g))}"></span></h2>
+  <p class="next-when"><span class="next-day">{e(cap1(date_longue(start)))}</span> <span class="next-hour">{heure(start)}</span></p>
+  {venue_html}
+  {plateau_lines(g, False)}
+  <div class="actions">{''.join(actions)}</div>
+</section>"""
+
+    if upcoming:
+        hero = card(upcoming[0])
+        relay = "".join(f"<template data-next>{card(g)}</template>" for g in upcoming[1:4])
+    else:
+        hero = ('<section class="next next-empty"><h2 class="next-kicker">Prochain plateau</h2>'
+                '<p class="next-when">Pas encore de plateau programmé.</p>'
+                '<p class="note">Le comité publie les plateaux au fil de la saison : la date apparaîtra ici dès qu\'elle sera connue.</p></section>')
+        relay = ""
+    rest = ""
+    if upcoming[1:]:
+        rest = '<section class="block"><h2>Plateaux suivants</h2>' + "".join(plateau_block(g, venues, False) for g in upcoming[1:]) + "</section>"
+    hist = ""
+    if past:
+        hist = ('<section class="block"><h2>Plateaux passés</h2>'
+                + "".join(plateau_block(g, venues, team.get("scores", True)) for g in reversed(past)) + "</section>")
+    body = f"""
+<header class="top">
+  <a class="back" href="../?choisir">Équipes</a>
+  {fav_button(team['slug'], team['name'])}
+</header>
+<main>
+  <h1 class="team-title">{e(team['name'])}</h1>
+  <p class="pl-intro">Des plateaux pour jouer et progresser : plusieurs matchs courts dans la même journée, sans classement.</p>
+  {hero}{relay}
+  {rest}
+  {hist}
+  <section class="block subscribe">
+    <h2>Tous les plateaux dans ton agenda</h2>
+    <p>Abonne-toi au calendrier : les nouveaux plateaux s'ajoutent tout seuls dès leur publication.</p>
+    <div class="sub-actions">
+      <a class="btn btn-ghost" href="calendrier.ics">{ico("download")}Télécharger le calendrier</a>
+      <button class="btn btn-ghost" type="button" data-copy="{SITE_URL}{team['slug']}/calendrier.ics">{ico("link")}<span>Copier le lien d'abonnement</span></button>
+    </div>
+  </section>
+</main>
+<footer class="foot"><p>{updated_line(meta)}. Source : <a href="{e(team['poule_url'])}" target="_blank" rel="noopener">FFHandball</a>.</p></footer>"""
+    desc = f"SMUC Handball {team['name']} : dates et lieux des plateaux."
+    (d / "index.html").write_text(page(f"SMUC {team['name']}", body, 1, desc, team=team["slug"]), encoding="utf-8")
+    (d / "calendrier.ics").write_text(plateau_ics(team, groups, venues), encoding="utf-8")
+    for g in upcoming:
+        (d / "ics" / f"{g[0]['id']}.ics").write_text(plateau_ics(team, [g], venues), encoding="utf-8")
+
+
+def plateau_block(g, venues, with_scores):
+    start = min(dt(m["date"]) for m in g)
+    v = venues.get(g[0]["venue"] or "")
+    where = f", {e(nom(v['city'] or ''))}" if v else ""
+    return (f'<div class="pl"><p class="pl-when"><b>{e(cap1(date_longue(start)))}</b>{where}</p>'
+            f'{plateau_lines(g, with_scores)}</div>')
+
+
 def build_hub(teams_data, venues, meta, out):
     """Accueil : un en-tête au blason, puis une tuile par équipe, rangées par catégorie."""
     now = datetime.now(timezone.utc)
@@ -741,6 +871,18 @@ def build_hub(teams_data, venues, meta, out):
     for cat, items in groups.items():
         tiles.append(f'<h2 class="hub-cat">{e(cat)}</h2><ul class="tiles">')
         for t, lvl in items:
+            if t.get("mode") == "plateau":
+                up = [g for g in plateaux_of(t) if max(dt(m["date"]) for m in g) + timedelta(hours=3) > now]
+                if up:
+                    g = up[0]; d = min(dt(m["date"]) for m in g); v = venues.get(g[0]["venue"] or "")
+                    nx = (f'<span class="t-next"><span class="t-lbl">Prochain plateau</span><b>{e(cap1(date_courte(d)))} {heure(d)}</b>'
+                          f'{e(nom(v["city"])) if v and v.get("city") else ""}</span>')
+                else:
+                    nx = '<span class="t-next"><b>Pas encore de plateau programmé</b></span>'
+                tiles.append(f'<li class="tile pick-row"><a class="pick" href="{t["slug"]}/" data-pick="{t["slug"]}">'
+                             f'<span class="t-head"><span class="t-lvl">{e(lvl)}</span></span>{nx}</a>'
+                             f'{fav_button(t["slug"], t["name"])}</li>')
+                continue
             nxt = next((m for m in t["matches"] if m["main"] and not m["result"] and m["date"] and dt(m["date"]) > now), None)
             last = next((m for m in reversed(t["matches"]) if m["main"] and m["result"]), None)
             me = next((x for x in t["standings"] if x["me"]), None)
@@ -858,6 +1000,8 @@ def build_coach(all_data, venues, meta, out):
 
     cards = []
     for t in all_data:
+        if t.get("mode") == "plateau":
+            continue
         k = team_stats(t)
         me = k["me"]
         if not me:
@@ -916,6 +1060,9 @@ def main():
     for td in teams_data:
         td["twitch"] = cfg_by_slug.get(td["slug"], {}).get("twitch")
         shutil.rmtree(out / td["slug"] / "ics", ignore_errors=True)
+        if td.get("mode") == "plateau":
+            build_plateau_team(td, venues, meta, out)
+            continue
         build_match_pages(td, venues, meta, out)
         build_team(td, teams, venues, meta, out)
     build_hub(teams_data, venues, meta, out)

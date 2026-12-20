@@ -364,3 +364,16 @@ body:has(.coach) { max-width: 960px; }
 .t-last { margin-top: auto; font-size: 13px; line-height: 1.2; color: var(--muted); display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
 .tile .pick:hover, .tile .pick:active { background: var(--soft); }
 .tile:has(.fav-btn[aria-pressed="true"]) .pick { border-width: 3px; background: var(--fav-bg); }
+
+/* plateaux */
+.pl-intro { margin: -4px 0 14px; color: var(--muted); }
+.pl-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
+.pl-list li { display: flex; align-items: center; gap: 10px; }
+.pl-opp { flex: 1; font-weight: 600; }
+.pl-opp .h { color: var(--muted); font-weight: 500; }
+.pl-team { display: inline-block; margin-right: 6px; padding: 1px 6px; border: 1.5px solid var(--ink); border-radius: 4px; font: 700 13px var(--cond); }
+.pl { padding: 12px 0; border-bottom: 1px solid var(--chalk); }
+.pl:last-child { border-bottom: 0; }
+.pl-when { margin: 0; }
+.t-lbl { display: block; font-size: 13px; color: var(--muted); font-weight: 500; }
+.next .note { color: #cfcfca; }

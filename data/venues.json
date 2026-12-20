@@ -7,6 +7,14 @@
   "lat": "44.56788",
   "lng": "6.08324"
  },
+ "2530": {
+  "name": "LEO LAGRANGE",
+  "street": "AVENUE LEO LAGRANGE",
+  "zip": "13120",
+  "city": "GARDANNE",
+  "lat": "43.45647",
+  "lng": "5.47372"
+ },
  "2665": {
   "name": "LOUIS BRUN",
   "street": "Avenue Louis vissac",
@@ -22,6 +30,14 @@
   "city": "MARSEILLE 8e",
   "lat": "43.25861",
   "lng": "5.38403"
+ },
+ "2695": {
+  "name": "LES MATAGOTS",
+  "street": "1222 AVENUE GUILLAUME DULAC",
+  "zip": "13600",
+  "city": "LA CIOTAT",
+  "lat": "43.19496",
+  "lng": "5.61418"
  },
  "2706": {
   "name": "RAYMOND LIEUTAUD",
@@ -79,6 +95,30 @@
   "lat": "43.82003",
   "lng": "7.19279"
  },
+ "5465": {
+  "name": "LA GARDI",
+  "street": "AVENUE MARIUS JOLY",
+  "zip": "13530",
+  "city": "TRETS",
+  "lat": "43.4461",
+  "lng": "5.70093"
+ },
+ "5805": {
+  "name": "JEROME FERNANDEZ",
+  "street": "QUARTIER DE LA GUEIRARDE",
+  "zip": "13580",
+  "city": "LA FARE LES OLIVIERS",
+  "lat": "43.55137",
+  "lng": "5.2079"
+ },
+ "6950": {
+  "name": "BOCAGE",
+  "street": "ALLEE PIERRE DE COUBERTIN",
+  "zip": "13380",
+  "city": "PLAN DE CUQUES",
+  "lat": "43.33866",
+  "lng": "5.45998"
+ },
  "6952": {
   "name": "GYMNASE MUNICIPAL GRAND JAS",
   "street": "RUE DU GRAND JAS",
@@ -86,5 +126,13 @@
   "city": "CHATEAUNEUF LES MARTIGUES",
   "lat": "43.38139",
   "lng": "5.16667"
+ },
+ "6957": {
+  "name": "SERGE MESONES",
+  "street": "TRAVERSE DE LA VALLEE",
+  "zip": "13400",
+  "city": "AUBAGNE",
+  "lat": "43.2925",
+  "lng": "5.56194"
  }
 }

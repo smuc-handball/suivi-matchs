@@ -1,5 +1,10 @@
 # Historique
 
+## V2.2 (20 déc. 2026)
+- Accueil : titre « Carnet de saison », en-tête compact, favori sur fond clair.
+- Scores dans l'ordre officiel partout (l'équipe qui reçoit d'abord), gagnant en noir ou souligné.
+- Nouvelles équipes : U11 Standard (championnat classé), U11 Confirmés, U11 Débutants et U9 (plateaux : date, lieu, adversaires, scores quand ils sont publiés).
+
 ## V2.1 (20 décembre 2026, après-midi)
 
 - « Mon équipe » : cœur cliquable/décliquable sur chaque équipe (accueil et page équipe), choix explicite.

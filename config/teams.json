@@ -31,9 +31,69 @@
       "slug": "1ere-division-masculine-territoriale-32514",
       "any_equipe": "2122121",
       "type": "departemental"
+    },
+    "u11": {
+      "slug": "u11-masculins-departemental-33245",
+      "any_equipe": "2182842",
+      "type": "departemental"
+    },
+    "u11c": {
+      "slug": "u11-mixtes-confirmes-33379",
+      "any_equipe": "2234938",
+      "type": "departemental"
+    },
+    "u11d": {
+      "slug": "u11-mixtes-debutant-33377",
+      "any_equipe": "2234906",
+      "type": "departemental"
+    },
+    "u9": {
+      "slug": "plateau-u9-mixtes-33461",
+      "any_equipe": "2235158",
+      "type": "departemental"
     }
   },
   "teams": [
+    {
+      "slug": "u9-plateaux",
+      "short": "U9",
+      "name": "U9 Plateaux",
+      "competition": "u9",
+      "mode": "plateau",
+      "libelles": {
+        "SMUC HANDBALL": "Équipe 1",
+        "SMUC HANDBALL 2": "Équipe 2"
+      },
+      "scores": false
+    },
+    {
+      "slug": "u11-standard",
+      "short": "U11 Std",
+      "name": "U11 Standard",
+      "competition": "u11",
+      "poule": "196390",
+      "equipe": "2182842"
+    },
+    {
+      "slug": "u11-confirmes",
+      "short": "U11 Conf.",
+      "name": "U11 Confirmés",
+      "competition": "u11c",
+      "mode": "plateau",
+      "libelles": {
+        "SMUC HANDBALL": ""
+      }
+    },
+    {
+      "slug": "u11-debutants",
+      "short": "U11 Déb.",
+      "name": "U11 Débutants",
+      "competition": "u11d",
+      "mode": "plateau",
+      "libelles": {
+        "SMUC HANDBALL": ""
+      }
+    },
     {
       "slug": "u13-preexcellence",
       "short": "U13 PE",

@@ -145,19 +145,7 @@ def build_team(cfg, team, comp_data, venues):
     if not [m for m in matches if m["main"]]:
         raise RuntimeError(f"aucun match trouvé pour {team['slug']}")
 
-    # Salles : une requête par nouvelle salle d'un match à venir, puis cache
-    now = datetime.now(timezone.utc).isoformat()
-    for m in matches:
-        vid = m["venue"]
-        if vid and vid not in venues and m["result"] is None and (m["date"] or "") >= now[:10]:
-            try:
-                rc = get_components(f"{cfg['season_root']}/{comp['type']}/{comp['slug']}/poule-{m['_poule_ext']}/rencontre-{m['id']}/")
-                e = rc["competitions---rencontre-salle"]["equipement"]
-                venues[vid] = {"name": e["libelle"].strip(), "street": (e.get("rue") or "").strip(" ,"),
-                               "zip": e.get("codePostal"), "city": e.get("ville"),
-                               "lat": e.get("latitude"), "lng": e.get("longitude")}
-            except Exception as err:  # noqa: BLE001 — une salle manquante ne bloque rien
-                print(f"  salle {vid} non récupérée : {err}", file=sys.stderr)
+    fetch_venues(cfg, comp, matches, venues)
     for m in matches:
         m.pop("_poule_ext", None)
 
@@ -205,6 +193,67 @@ def build_team(cfg, team, comp_data, venues):
     }
 
 
+def fetch_venues(cfg, comp, matches, venues, past=False):
+    """Salles : une requête par nouvelle salle d'un match à venir, puis cache."""
+    now = datetime.now(timezone.utc).isoformat()
+    for m in matches:
+        vid = m["venue"]
+        if vid and vid not in venues and (past or (m["result"] is None and (m["date"] or "") >= now[:10])):
+            try:
+                rc = get_components(f"{cfg['season_root']}/{comp['type']}/{comp['slug']}/poule-{m['_poule_ext']}/rencontre-{m['id']}/")
+                e = rc["competitions---rencontre-salle"]["equipement"]
+                venues[vid] = {"name": e["libelle"].strip(), "street": (e.get("rue") or "").strip(" ,"),
+                               "zip": e.get("codePostal"), "city": e.get("ville"),
+                               "lat": e.get("latitude"), "lng": e.get("longitude")}
+            except Exception as err:  # noqa: BLE001 — une salle manquante ne bloque rien
+                print(f"  salle {vid} non récupérée : {err}", file=sys.stderr)
+
+
+def build_plateau(cfg, team, comp_data, venues):
+    """Plateaux (U9, U11 non classés) : une poule par plateau, pas de classement."""
+    comp = cfg["competitions"][team["competition"]]
+    labels = team["libelles"]
+    poules = comp_data["poules"]
+    matches = []
+    for r in comp_data["rencontres"]:
+        l1, l2 = r["equipe1Libelle"], r["equipe2Libelle"]
+        if l1 in labels:
+            home, us, them = True, "1", "2"
+        elif l2 in labels:
+            home, us, them = False, "2", "1"
+        else:
+            continue
+        s_us, s_them = to_int(r[f"equipe{us}Score"]), to_int(r[f"equipe{them}Score"])
+        if not team.get("scores", True):
+            s_us = s_them = None
+        result = None
+        if s_us is not None and s_them is not None:
+            result = "V" if s_us > s_them else "D" if s_us < s_them else "N"
+        poule = poules.get(r["pouleId"], {})
+        matches.append({
+            "id": r["ext_rencontreId"], "date": r["date"],
+            "plateau": poule.get("phase", ""), "main": True, "home": home,
+            "smuc": labels[r[f"equipe{us}Libelle"]],
+            "opponent": r[f"equipe{them}Libelle"],
+            "opponent_logo": logo(r.get(f"structure{them}Logo"), r.get(f"equipe{them}ShowLogo", "1")),
+            "score_us": s_us, "score_them": s_them, "result": result,
+            "ht_us": None, "ht_them": None,
+            "venue": r.get("equipementId"),
+            "url": f"{BASE}{cfg['season_root']}/{comp['type']}/{comp['slug']}/poule-{poule.get('ext')}/rencontre-{r['ext_rencontreId']}/",
+            "_poule_ext": poule.get("ext"),
+        })
+    matches.sort(key=lambda m: (m["date"] or "9999", m["smuc"]))
+    if not matches:
+        raise RuntimeError(f"aucun plateau trouvé pour {team['slug']}")
+    fetch_venues(cfg, comp, matches, venues, past=True)
+    for m in matches:
+        m.pop("_poule_ext", None)
+    return {"slug": team["slug"], "name": team["name"], "short": team["short"], "mode": "plateau",
+            "scores": team.get("scores", True),
+            "poule_url": f"{BASE}{cfg['season_root']}/{comp['type']}/{comp['slug']}/equipe-{comp['any_equipe']}/",
+            "standings": [], "rounds": {}, "matches": matches}
+
+
 def fetch_match_sheets(data):
     """Feuilles de match : une seule fois par match joué, mises en cache (données d'équipe, sans noms)."""
     try:
@@ -246,9 +295,13 @@ def main():
             key = team["competition"]
             if key not in comp_cache:
                 comp_cache[key] = fetch_competition(cfg, cfg["competitions"][key])
-            data = build_team(cfg, team, comp_cache[key], venues)
+            if team.get("mode") == "plateau":
+                data = build_plateau(cfg, team, comp_cache[key], venues)
+            else:
+                data = build_team(cfg, team, comp_cache[key], venues)
             write_json(DATA / f"{team['slug']}.json", data)
-            fetch_match_sheets(data)
+            if team.get("mode") != "plateau":
+                fetch_match_sheets(data)
             print(f"OK  {team['slug']}: {len(data['matches'])} matchs, {len(data['standings'])} équipes au classement")
         except Exception as e:  # noqa: BLE001
             errors.append(f"{team['slug']}: {e}")

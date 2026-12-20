@@ -17,7 +17,10 @@ for t in cfg["teams"]:
     p = ROOT / "data" / f"{t['slug']}.json"
     if not p.exists():
         continue
-    for m in json.loads(p.read_text(encoding="utf-8"))["matches"]:
+    d = json.loads(p.read_text(encoding="utf-8"))
+    if d.get("scores") is False:  # plateaux U9 : pas de score publié, inutile d'attendre
+        continue
+    for m in d["matches"]:
         if m["result"] or not m["date"]:
             continue
         start = datetime.fromisoformat(m["date"])

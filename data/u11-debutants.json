@@ -1,0 +1,46 @@
+{
+ "slug": "u11-debutants",
+ "name": "U11 Débutants",
+ "short": "U11 Déb.",
+ "mode": "plateau",
+ "scores": true,
+ "poule_url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u11-mixtes-debutant-33377/equipe-2234906/",
+ "standings": [],
+ "rounds": {},
+ "matches": [
+  {
+   "id": "2739255",
+   "date": "2026-10-03T14:00:00+02:00",
+   "plateau": "U11 MIXTES DEBUTANT PLATEAU N°1",
+   "main": true,
+   "home": false,
+   "smuc": "",
+   "opponent": "PAYS AUBAGNE HANDBALL AGGLOMERATION 2",
+   "opponent_logo": "https://media-logos-clubs.ffhandball.fr/128/2025-07-03-e12be4af-13d8-4ac1-9044-977648d7e24d.webp",
+   "score_us": 29,
+   "score_them": 1,
+   "result": "V",
+   "ht_us": null,
+   "ht_them": null,
+   "venue": "6957",
+   "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u11-mixtes-debutant-33377/poule-197841/rencontre-2739255/"
+  },
+  {
+   "id": "2739257",
+   "date": "2026-10-03T14:00:00+02:00",
+   "plateau": "U11 MIXTES DEBUTANT PLATEAU N°1",
+   "main": true,
+   "home": true,
+   "smuc": "",
+   "opponent": "CS MARSEILLE PROVENCE HB",
+   "opponent_logo": "https://media-logos-clubs.ffhandball.fr/128/2023-08-06-90c9d30d-eb42-4168-8620-c92c23384aeb.webp",
+   "score_us": 1,
+   "score_them": 32,
+   "result": "D",
+   "ht_us": null,
+   "ht_them": null,
+   "venue": "6957",
+   "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u11-mixtes-debutant-33377/poule-197841/rencontre-2739257/"
+  }
+ ]
+}
