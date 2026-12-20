@@ -387,3 +387,8 @@ body:has(.coach) { max-width: 960px; }
 .pr-t { font-weight: 600; }
 .pr-a { text-align: right; }
 .pr-s { font: 800 17px var(--cond); white-space: nowrap; }
+.tiles { grid-auto-rows: minmax(184px, 1fr); }
+.tile { min-width: 0; }
+.tile .t-lvl, .tile .t-next { overflow-wrap: anywhere; hyphens: auto; }
+.tile { display: flex; }
+.tile .pick { flex: 1; height: 100%; }

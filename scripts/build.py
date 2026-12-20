@@ -906,8 +906,7 @@ def build_hub(teams_data, venues, meta, out):
             nxt = next((m for m in t["matches"] if m["main"] and not m["result"] and m["date"] and dt(m["date"]) > now), None)
             last = next((m for m in reversed(t["matches"]) if m["main"] and m["result"]), None)
             me = next((x for x in t["standings"] if x["me"]), None)
-            pos = [x for x in badges(t) if not x.startswith(("Plus large", )) and "buts marqués" not in x]
-            rank = f'<span class="t-badge">{pos[0]}</span>' if pos else ""
+            rank = ""  # atouts et rang : seulement sur la page équipe
             if nxt:
                 d = dt(nxt["date"])
                 nx = (f'<span class="t-next"><b>{e(cap1(date_courte(d)))} {heure(d)}</b>'
@@ -916,7 +915,7 @@ def build_hub(teams_data, venues, meta, out):
                 nx = '<span class="t-next"><b>Pas de match programmé</b></span>'
             ls = ""
             if last:
-                ls = f'<span class="t-last"><span>Dernier match, {"à domicile" if last["home"] else "à l\'extérieur"}</span>{chip(last, "score-inline")}</span>'
+                ls = f'<span class="t-last"><span>Dernier, {"à domicile" if last["home"] else "à l\'extérieur"}</span>{chip(last, "score-inline")}</span>'
             tiles.append(f'<li class="tile pick-row"><a class="pick" href="{t["slug"]}/" data-pick="{t["slug"]}">'
                          f'<span class="t-head"><span class="t-lvl">{e(lvl)}</span>{rank}</span>{nx}{ls}</a>'
                          f'{fav_button(t["slug"], t["name"])}</li>')
