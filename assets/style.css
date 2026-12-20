@@ -1,6 +1,6 @@
 /* SMUC Handball — identité tirée du blason : noir franc, blanc, bande grise centrale. */
 :root {
-  --best-a: #e3f4e6; --best-b: #d3edd8; --band-a: #efefeb; --band-b: #e4e4df;
+  --best-a: #e3f4e6; --best-b: #d3edd8; --band-a: #efefeb; --band-b: #e4e4df; --fav-bg: #fdf1f1;
   --ink: #000;
   --paper: #fff;
   --chalk: #e4e4df;      /* ligne de terrain */
@@ -14,7 +14,7 @@
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --best-a: #12301a; --best-b: #183b21; --band-a: #1c1c1b; --band-b: #262624; --ink: #fff; --paper: #000; --chalk: #2a2a28; --band: #6e6e6a; --muted: #a8a8a2; --soft: #141413; }
+  :root { --best-a: #12301a; --best-b: #183b21; --band-a: #1c1c1b; --band-b: #262624; --fav-bg: #2a1416; --ink: #fff; --paper: #000; --chalk: #2a2a28; --band: #6e6e6a; --muted: #a8a8a2; --soft: #141413; }
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -332,15 +332,15 @@ body:has(.coach) { max-width: 960px; }
 
 /* ---------- accueil v2 ---------- */
 .hub-hero {
-  position: relative; overflow: hidden; isolation: isolate; text-align: center; color: #fff; background: #000;
-  padding: 26px 16px 22px; border-radius: 0 0 36px 36px;
+  position: relative; overflow: hidden; isolation: isolate; color: #fff; background: #000;
+  display: flex; align-items: center; gap: 14px; padding: 16px 16px 18px; border-radius: 0 0 28px 28px;
 }
-.hub-hero::before { content: ""; position: absolute; inset: 0 36%; z-index: -1;
+.hub-hero::before { content: ""; position: absolute; inset: 0 auto 0 34px; width: 72px; z-index: -1;
   background: repeating-linear-gradient(90deg, #3a3a38 0 3px, #262625 3px 9px); }
 @media (prefers-color-scheme: dark) { .hub-hero { box-shadow: inset 0 -2px 0 #fff; } }
-.hub-hero img { background: #fff; border-radius: 22px; padding: 6px; }
-.hub-hero h1 { font: 400 34px/1.05 var(--display); margin: 14px 0 4px; }
-.hub-hero p { margin: 0; color: #cfcfca; font-weight: 600; }
+.hub-hero img { background: #fff; border-radius: 16px; padding: 4px; flex: none; }
+.hub-hero h1 { font: 400 26px/1.05 var(--display); margin: 0 0 6px; }
+.hub-hero p { margin: 0; color: #d6d6d2; font-size: 15px; line-height: 1.4; }
 .hub-rdv { margin: 16px 0 0; padding: 10px 12px; border: 2px solid var(--ink); border-radius: 8px; font-weight: 600; }
 .hub-rdv b { display: inline-block; background: var(--ink); color: var(--paper); font: 700 14px var(--cond); padding: 1px 7px; border-radius: 4px; margin-right: 6px; }
 .hub-help { margin: 12px 0 0; color: var(--muted); font-size: 15px; }
@@ -363,4 +363,4 @@ body:has(.coach) { max-width: 960px; }
 .t-next b { font: 700 16px var(--cond); }
 .t-last { margin-top: auto; font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
 .tile .pick:hover, .tile .pick:active { background: var(--soft); }
-.tile:has(.fav-btn[aria-pressed="true"]) .pick { border-width: 3px; background: repeating-linear-gradient(135deg, var(--band-a) 0 6px, var(--paper) 6px 12px); }
+.tile:has(.fav-btn[aria-pressed="true"]) .pick { border-width: 3px; background: var(--fav-bg); }

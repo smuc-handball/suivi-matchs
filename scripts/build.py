@@ -737,12 +737,13 @@ def build_hub(teams_data, venues, meta, out):
         tiles.append("</ul>")
     body = f"""
 <header class="hub-hero">
-  <img src="logo.jpg" alt="SMUC Handball" width="110" height="110">
-  <h1>SMUC Handball</h1>
-  <p>Marseille, depuis 1923</p>
+  <img src="logo.jpg" alt="SMUC Handball" width="76" height="76">
+  <div>
+    <h1>Au bord du terrain</h1>
+    <p>Matchs, classements et récits de toutes les équipes du SMUC. Fait maison, par des supporters.</p>
+  </div>
 </header>
 <main>
-  {rdv}
   <p class="hub-help">Choisis ton équipe. Touche le cœur pour qu'elle s'ouvre directement à chaque visite.</p>
   <div class="picks">{''.join(tiles)}</div>
 </main>
