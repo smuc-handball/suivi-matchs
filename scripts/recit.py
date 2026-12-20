@@ -148,9 +148,13 @@ def headline(sheet, m, opp):
     best_t = next((t for t, u, h in settled if u - h == best), 0)
     half = (tl[-1][0] or 1) / 2
     if m["result"] == "V":
+        if worst <= -5:
+            return f"Remontada du SMUC face à {opp}"
         if worst <= -2:
             when = "en seconde période" if worst_t > half else "après un début difficile"
-            return f"Le SMUC renverse {opp} {when}"
+            return f"Le SMUC renverse la situation face à {opp} {when}"
+        if m.get("ht_us") is not None and m["ht_us"] < m["ht_them"]:
+            return f"Le SMUC fait la différence en deuxième période face à {opp}"
         if diff >= 10:
             return f"Large victoire du SMUC face à {opp}"
         if worst >= 0 and diff >= 5:
