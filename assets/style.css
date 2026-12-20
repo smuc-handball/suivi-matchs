@@ -115,7 +115,7 @@ main { padding: 0 16px; }
 /* ---------- bilan ---------- */
 .summary { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 22px; padding: 18px 2px; border-bottom: 1px solid var(--chalk); }
 .rank { margin: 0; display: flex; align-items: baseline; gap: 6px; }
-.rank b { font: 800 46px/1 var(--cond); }
+.rank b { font: 800 30px/1 var(--cond); }
 .rank span { color: var(--muted); font-size: 15px; }
 .stats { display: flex; gap: 18px; margin: 0; }
 .stats div { display: flex; flex-direction: column-reverse; }
@@ -377,3 +377,13 @@ body:has(.coach) { max-width: 960px; }
 .pl-when { margin: 0; }
 .t-lbl { display: block; font-size: 13px; color: var(--muted); font-weight: 500; }
 .next .note { color: #cfcfca; }
+
+.t-badge { display: block; margin-top: 4px; font: 600 14px/1.2 var(--body); color: var(--ink); }
+.t-head { flex-wrap: wrap; }
+/* résultats de la poule */
+.pr { list-style: none; margin: 8px 0 0; padding: 0; }
+.pr li { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--chalk); }
+.pr li:last-child { border-bottom: 0; }
+.pr-t { font-weight: 600; }
+.pr-a { text-align: right; }
+.pr-s { font: 800 17px var(--cond); white-space: nowrap; }

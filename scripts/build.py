@@ -440,10 +440,12 @@ def neighbours(team):
     rounds = team.get("rounds") or {}
     if not me or not rounds:
         return ""
+    games = sorted((g for r in rounds.values() for g in r), key=lambda g: g["date"] or "9999")
+    if me["rank"] > 4:
+        return poule_results(games)
     near = [x for x in team["standings"] if not x["me"] and abs(x["rank"] - me["rank"]) <= 2]
     if not near:
         return ""
-    games = sorted((g for r in rounds.values() for g in r), key=lambda g: g["date"] or "9999")
     now_iso = datetime.now(timezone.utc).isoformat()
     my_next = next((m for m in team["matches"] if m["main"] and not m["result"] and m["date"] and m["date"] > now_iso[:16]), None)
 
@@ -510,6 +512,24 @@ def neighbours(team):
     impact_html = f'<p class="impact">{" ".join(impact)}</p>' if impact else ""
     return (f'<section class="block"><h2>La course au classement</h2>{clash}{impact_html}'
             f'<ul class="nb">{"".join(rows)}</ul></section>')
+
+
+def poule_results(games):
+    """Hors top 4 : simplement les résultats des autres matchs de la dernière journée jouée."""
+    played = [g for g in games if g["score_home"] is not None and "SMUC" not in g["home"] + g["away"]]
+    if not played:
+        return ""
+    j = played[-1]["journee"]
+    last = [g for g in played if g["journee"] == j]
+    d = max(dt(g["date"]) for g in last if g["date"])
+    recent = d and datetime.now(timezone.utc) - d < timedelta(days=6)
+    title = "Ce week-end dans la poule" if recent else "La dernière journée dans la poule"
+    li = "".join(
+        f'<li><span class="pr-t">{e(court(g["home"]))}</span>'
+        f'<b class="pr-s">{g["score_home"]}-{g["score_away"]}</b>'
+        f'<span class="pr-t pr-a">{e(court(g["away"]))}</span></li>' for g in last)
+    return (f'<section class="block"><h2>{title}</h2>'
+            f'<p class="note">Journée {j}, {e(date_courte(d)) if d else ""}</p><ul class="pr">{li}</ul></section>')
 
 
 def ordinal(n):
@@ -886,7 +906,8 @@ def build_hub(teams_data, venues, meta, out):
             nxt = next((m for m in t["matches"] if m["main"] and not m["result"] and m["date"] and dt(m["date"]) > now), None)
             last = next((m for m in reversed(t["matches"]) if m["main"] and m["result"]), None)
             me = next((x for x in t["standings"] if x["me"]), None)
-            rank = f'<span class="t-rank">{ordinal(me["rank"])}<small>/{len(t["standings"])}</small></span>' if me else ""
+            pos = [x for x in badges(t) if not x.startswith(("Plus large", )) and "buts marqués" not in x]
+            rank = f'<span class="t-badge">{pos[0]}</span>' if pos else ""
             if nxt:
                 d = dt(nxt["date"])
                 nx = (f'<span class="t-next"><b>{e(cap1(date_courte(d)))} {heure(d)}</b>'
