@@ -163,6 +163,58 @@
   }
  ],
  "rounds": {
+  "11": [
+   {
+    "journee": 11,
+    "date": "2026-12-12T20:30:00+01:00",
+    "home": "H.B.C.BRIGNOLAIS",
+    "away": "SMUC HANDBALL",
+    "home_logo": "https://media-logos-clubs.ffhandball.fr/128/2023-09-23-bd212f1e-95c8-41bb-8e68-baac6d4cf197.webp",
+    "away_logo": "https://media-logos-clubs.ffhandball.fr/128/2022-05-24-311de510-b497-41dd-becc-c8f21a465086.webp",
+    "score_home": 37,
+    "score_away": 35
+   },
+   {
+    "journee": 11,
+    "date": "2026-12-12T18:30:00+01:00",
+    "home": "HANDBALL DES COLLINES",
+    "away": "ASPTT MARSEILLE",
+    "home_logo": "https://media-logos-clubs.ffhandball.fr/128/2015-04-24-fa8b7bbd-b3f6-4424-b2c8-afdd22cda655.webp",
+    "away_logo": "https://media-logos-clubs.ffhandball.fr/128/2021-03-20-d382d265-7c59-4423-9a53-dbf524987530.webp",
+    "score_home": 37,
+    "score_away": 34
+   },
+   {
+    "journee": 11,
+    "date": "2026-11-21T20:00:00+01:00",
+    "home": "HANDBALL CLUB TRETSOIS",
+    "away": "CARROS H.B.C.",
+    "home_logo": "https://media-logos-clubs.ffhandball.fr/128/2026-06-09-8fdd2841-f95e-418e-83e9-3b626826304c.webp",
+    "away_logo": "https://media-logos-clubs.ffhandball.fr/128/2023-10-01-338ea3cb-2a2d-48f1-9011-df96f1062489.webp",
+    "score_home": 29,
+    "score_away": 30
+   },
+   {
+    "journee": 11,
+    "date": "2026-12-12T19:00:00+01:00",
+    "home": "PAYS AUBAGNE HANDBALL AGGLOMERATION 2",
+    "away": "HBC CANTON DE FAYENCE",
+    "home_logo": "https://media-logos-clubs.ffhandball.fr/128/2025-07-03-e12be4af-13d8-4ac1-9044-977648d7e24d.webp",
+    "away_logo": "https://media-logos-clubs.ffhandball.fr/128/2023-06-26-158df3bb-e9cd-4094-8054-8c6d9eabc935.webp",
+    "score_home": 34,
+    "score_away": 25
+   },
+   {
+    "journee": 11,
+    "date": "2026-12-12T21:00:00+01:00",
+    "home": "ENTENTE CUERS PIERREFEU HANDBALL",
+    "away": "HANDBALL CLUB CADOLIVE BASSIN MINIER",
+    "home_logo": "https://media-logos-clubs.ffhandball.fr/128/2015-06-24-8e4d2a52-caa4-4e68-80c0-e6d40062a6e9.webp",
+    "away_logo": "https://media-logos-clubs.ffhandball.fr/128/2025-01-20-39ad1927-0c69-410a-b33c-793a2ab511b2.webp",
+    "score_home": 34,
+    "score_away": 40
+   }
+  ],
   "12": [
    {
     "journee": 12,

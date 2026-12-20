@@ -177,6 +177,68 @@
   }
  ],
  "rounds": {
+  "10": [
+   {
+    "journee": 10,
+    "date": "2026-12-12T20:45:00+01:00",
+    "home": "ASBTP NICE HANDBALL",
+    "away": "FRONTIGNAN THAU HANDBALL N3",
+    "home_logo": "https://media-logos-clubs.ffhandball.fr/128/2025-06-04-7ba627f8-3c8f-411d-9c8d-694d427c2005.webp",
+    "away_logo": "https://media-logos-clubs.ffhandball.fr/128/2024-01-09-f64334ac-d79f-4adc-bb2a-a28e09e6eaa6.webp",
+    "score_home": 36,
+    "score_away": 35
+   },
+   {
+    "journee": 10,
+    "date": "2026-12-12T20:15:00+01:00",
+    "home": "CHATEAUNEUF HANDBALL",
+    "away": "JACOU CLAPIERS LE CRES HANDBALL",
+    "home_logo": "https://media-logos-clubs.ffhandball.fr/128/2018-06-05-7cf15d04-61ab-41b3-8f2e-b7ebc431ebd1.webp",
+    "away_logo": "https://media-logos-clubs.ffhandball.fr/128/2026-06-25-f2c06f49-fb88-49b3-ab7e-b2c56c893090.webp",
+    "score_home": 29,
+    "score_away": 35
+   },
+   {
+    "journee": 10,
+    "date": "2026-12-12T20:00:00+01:00",
+    "home": "SUD ACTION MARSEILLE",
+    "away": "HYERES OLYMPIQUE SPORT HANDBALL",
+    "home_logo": "https://media-logos-clubs.ffhandball.fr/128/2025-06-24-48036670-a871-432f-af22-68339f44ddb3.webp",
+    "away_logo": "https://media-logos-clubs.ffhandball.fr/128/2025-09-02-68ce087c-92f8-4578-8a58-67988823b23e.webp",
+    "score_home": 28,
+    "score_away": 35
+   },
+   {
+    "journee": 10,
+    "date": "2026-12-12T19:00:00+01:00",
+    "home": "MARTIGUES HANDBALL",
+    "away": "SMUC HANDBALL",
+    "home_logo": "https://media-logos-clubs.ffhandball.fr/128/2026-09-07-758c1703-61c8-437d-837e-4e543a8114ed.webp",
+    "away_logo": "https://media-logos-clubs.ffhandball.fr/128/2022-05-24-311de510-b497-41dd-becc-c8f21a465086.webp",
+    "score_home": 28,
+    "score_away": 40
+   },
+   {
+    "journee": 10,
+    "date": "2026-12-12T20:00:00+01:00",
+    "home": "DRAGUIGNAN VAR HANDBALL",
+    "away": "AVIGNON HANDBALL",
+    "home_logo": "https://media-logos-clubs.ffhandball.fr/128/2018-06-12-f385ac80-b36d-4e2e-97cb-817a2b0e42a7.webp",
+    "away_logo": "https://media-logos-clubs.ffhandball.fr/128/2025-09-28-a2ce05d2-5259-4b2e-a439-478db609cf47.webp",
+    "score_home": 34,
+    "score_away": 33
+   },
+   {
+    "journee": 10,
+    "date": "2026-12-12T20:30:00+01:00",
+    "home": "NARBONNE HANDBALL",
+    "away": "GAP HANDBALL",
+    "home_logo": "https://media-logos-clubs.ffhandball.fr/128/2020-09-07-ced4e4ca-8594-4b25-82d9-ff06d1410e37.webp",
+    "away_logo": "https://media-logos-clubs.ffhandball.fr/128/2021-06-07-c97947cf-df4c-4b6f-ab43-0881a88eb9c7.webp",
+    "score_home": 26,
+    "score_away": 34
+   }
+  ],
   "11": [
    {
     "journee": 11,

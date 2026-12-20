@@ -121,6 +121,48 @@
   }
  ],
  "rounds": {
+  "7": [
+   {
+    "journee": 7,
+    "date": "2026-12-12T18:00:00+01:00",
+    "home": "SMUC HANDBALL 2",
+    "away": "CS MARSEILLE PROVENCE HB",
+    "home_logo": "https://media-logos-clubs.ffhandball.fr/128/2022-05-24-311de510-b497-41dd-becc-c8f21a465086.webp",
+    "away_logo": "https://media-logos-clubs.ffhandball.fr/128/2023-08-06-90c9d30d-eb42-4168-8620-c92c23384aeb.webp",
+    "score_home": 25,
+    "score_away": 15
+   },
+   {
+    "journee": 7,
+    "date": "2026-12-12T16:15:00+01:00",
+    "home": "HANDBALL COTE BLEUE",
+    "away": "HANDBALL CLUB ARLESIEN",
+    "home_logo": "https://media-logos-clubs.ffhandball.fr/128/2017-07-01-5b65bd2e-08d4-4c71-b102-8f80725da967.webp",
+    "away_logo": "https://media-logos-clubs.ffhandball.fr/128/2022-07-30-89ecfee5-e3b7-4078-a0f0-5177ae2b82c8.webp",
+    "score_home": 34,
+    "score_away": 24
+   },
+   {
+    "journee": 7,
+    "date": "2026-12-12T16:00:00+01:00",
+    "home": "MARSEILLE NORD HANDBALL",
+    "away": "VITROLLES HANDBALL",
+    "home_logo": "https://media-logos-clubs.ffhandball.fr/128/2025-08-26-b4855da2-5487-46d7-8a0f-1da8d85032e7.webp",
+    "away_logo": "https://media-logos-clubs.ffhandball.fr/128/2017-03-28-ce88018b-15df-49e6-b5cd-8df5f4b74c84.webp",
+    "score_home": 20,
+    "score_away": 20
+   },
+   {
+    "journee": 7,
+    "date": "2026-12-12T13:30:00+01:00",
+    "home": "ATHLETIC CLUB LA CIOTAT",
+    "away": "ALLAUCH HANDBALL",
+    "home_logo": "https://media-logos-clubs.ffhandball.fr/128/2015-06-27-8cdd5de6-8f85-40b5-b70b-f5e38da711cb.webp",
+    "away_logo": "https://media-logos-clubs.ffhandball.fr/128/2022-08-03-1de7979c-d109-4ba0-9768-68d5c5c9ff22.webp",
+    "score_home": 23,
+    "score_away": 26
+   }
+  ],
   "8": [
    {
     "journee": 8,

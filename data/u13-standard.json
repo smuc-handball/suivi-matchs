@@ -93,6 +93,38 @@
   }
  ],
  "rounds": {
+  "5": [
+   {
+    "journee": 5,
+    "date": "2026-11-28T17:00:00+01:00",
+    "home": "MARSEILLE NORD HANDBALL",
+    "away": "SMUC HANDBALL 2",
+    "home_logo": "https://media-logos-clubs.ffhandball.fr/128/2025-08-26-b4855da2-5487-46d7-8a0f-1da8d85032e7.webp",
+    "away_logo": "https://media-logos-clubs.ffhandball.fr/128/2022-05-24-311de510-b497-41dd-becc-c8f21a465086.webp",
+    "score_home": 32,
+    "score_away": 12
+   },
+   {
+    "journee": 5,
+    "date": "2026-11-29T09:00:00+01:00",
+    "home": "ASPTT MARSEILLE",
+    "away": "CAUZ HANDBALL",
+    "home_logo": "https://media-logos-clubs.ffhandball.fr/128/2021-03-20-d382d265-7c59-4423-9a53-dbf524987530.webp",
+    "away_logo": "https://media-logos-clubs.ffhandball.fr/128/2026-09-24-161e24e6-c7f1-400f-9af1-7ef8c6e1e227.webp",
+    "score_home": 15,
+    "score_away": 24
+   },
+   {
+    "journee": 5,
+    "date": "2026-11-29T11:00:00+01:00",
+    "home": "SUD ACTION MARSEILLE",
+    "away": "ATHLETIC CLUB LA CIOTAT 2",
+    "home_logo": "https://media-logos-clubs.ffhandball.fr/128/2025-06-24-48036670-a871-432f-af22-68339f44ddb3.webp",
+    "away_logo": "https://media-logos-clubs.ffhandball.fr/128/2015-06-27-8cdd5de6-8f85-40b5-b70b-f5e38da711cb.webp",
+    "score_home": 31,
+    "score_away": 26
+   }
+  ],
   "6": [
    {
     "journee": 6,

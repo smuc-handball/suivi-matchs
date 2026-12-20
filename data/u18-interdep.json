@@ -107,6 +107,28 @@
   }
  ],
  "rounds": {
+  "7": [
+   {
+    "journee": 7,
+    "date": "2026-12-13T11:00:00+01:00",
+    "home": "CHATEAUNEUF HANDBALL",
+    "away": "HANDBALL CLUB ARLESIEN",
+    "home_logo": "https://media-logos-clubs.ffhandball.fr/128/2018-06-05-7cf15d04-61ab-41b3-8f2e-b7ebc431ebd1.webp",
+    "away_logo": "https://media-logos-clubs.ffhandball.fr/128/2022-07-30-89ecfee5-e3b7-4078-a0f0-5177ae2b82c8.webp",
+    "score_home": 40,
+    "score_away": 26
+   },
+   {
+    "journee": 7,
+    "date": "2026-12-12T17:00:00+01:00",
+    "home": "HANDBALL CLUB PERTUIS",
+    "away": "CCS HANDBALL PORT DE BOUC",
+    "home_logo": "https://media-logos-clubs.ffhandball.fr/128/2021-07-07-5fbb76ee-87f0-4a31-8a2d-1d7d4a4eb6fb.webp",
+    "away_logo": "https://media-logos-clubs.ffhandball.fr/128/2021-07-19-2f65f712-2113-475a-a341-b4b85d024a73.webp",
+    "score_home": 33,
+    "score_away": 36
+   }
+  ],
   "8": [
    {
     "journee": 8,

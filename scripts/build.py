@@ -313,6 +313,7 @@ def last_card(m, team):
 
 
 def neighbours(team):
+    """Équipes juste devant / juste derrière : leur dernier résultat et leur prochain match."""
     me = next((x for x in team["standings"] if x["me"]), None)
     rounds = team.get("rounds") or {}
     if not me or not rounds:
@@ -320,35 +321,36 @@ def neighbours(team):
     near = [x for x in team["standings"] if x["rank"] in (me["rank"] - 1, me["rank"] + 1)]
     if not near:
         return ""
-    now = datetime.now(timezone.utc)
+    games = sorted((g for r in rounds.values() for g in r), key=lambda g: g["date"] or "9999")
 
-    def dist(item):
-        ds = [abs((dt(r["date"]) - now).total_seconds()) for r in item[1] if r["date"]]
-        return min(ds) if ds else 1e12
-    num, games = min(rounds.items(), key=dist)
+    def side(g, name):
+        home = g["home"] == name
+        other = g["away"] if home else g["home"]
+        return home, other
+
     rows = []
     for n in sorted(near, key=lambda x: x["rank"]):
-        g = next((r for r in games if n["team"] in (r["home"], r["away"])), None)
+        mine = [g for g in games if n["team"] in (g["home"], g["away"])]
+        last = next((g for g in reversed(mine) if g["score_home"] is not None), None)
+        nxt = next((g for g in mine if g["score_home"] is None), None)
+        bits = []
+        if last:
+            home, other = side(last, n["team"])
+            sn, so = (last["score_home"], last["score_away"]) if home else (last["score_away"], last["score_home"])
+            word = "a battu" if sn > so else "a perdu contre" if sn < so else "a fait match nul contre"
+            bits.append(f'<span class="nb-info"><b class="nb-k">J{last["journee"]}</b> {word} {e(court(other))}, <b>{sn}-{so}</b></span>')
+        if nxt:
+            home, other = side(nxt, n["team"])
+            d = dt(nxt["date"])
+            when = f", {e(date_courte(d))} {heure(d)}" if d else ""
+            bits.append(f'<span class="nb-info"><b class="nb-k">J{nxt["journee"]}</b> {"reçoit" if home else "va chez"} {e(court(other))}{when}</span>')
         label = "Juste devant" if n["rank"] < me["rank"] else "Juste derrière"
-        if not g:
-            info = "Exempt cette journée"
-        else:
-            other = g["away"] if g["home"] == n["team"] else g["home"]
-            if g["score_home"] is not None:
-                sn, so = (g["score_home"], g["score_away"]) if g["home"] == n["team"] else (g["score_away"], g["score_home"])
-                res = "V" if sn > so else "D" if sn < so else "N"
-                word = {"V": "a battu", "D": "a perdu contre", "N": "a fait match nul contre"}[res]
-                info = f"{word} {e(court(other))}, <b>{sn}-{so}</b>"
-            else:
-                d = dt(g["date"])
-                info = f"{'reçoit' if g['home'] == n['team'] else 'va chez'} {e(court(other))}"
-                if d:
-                    info += f", {e(date_courte(d))} {heure(d)}"
         rows.append(f'<li><span class="nb-rank">{ordinal(n["rank"])}</span>'
-                    f'<span class="nb-txt"><span class="nb-name">{e(court(n["team"]))} <i>{label}</i></span>'
-                    f'<span class="nb-info">{info}</span></span></li>')
+                    f'<span class="nb-txt"><span class="nb-name">{e(court(n["team"]))} <i>{label}, {n["pts"]} pts</i></span>'
+                    f'{"".join(bits) or "<span class=nb-info>Pas de match récent</span>"}</span></li>')
     return (f'<section class="block"><h2>La course au classement</h2>'
-            f'<p class="note nb-note">Les équipes juste devant et juste derrière, journée {num}</p><ul class="nb">{"".join(rows)}</ul></section>')
+            f'<p class="note nb-note">Les équipes juste devant et juste derrière nous : leur dernier résultat et leur prochain match.</p>'
+            f'<ul class="nb">{"".join(rows)}</ul></section>')
 
 
 def ordinal(n):
@@ -618,65 +620,89 @@ def team_stats(t):
             "h1": h1, "h2": h2}
 
 
+def weekend_key(d):
+    loc = d.astimezone(PARIS)
+    sat = loc.date() - timedelta(days=(loc.weekday() - 5) % 7) if loc.weekday() >= 5 else loc.date()
+    return sat
+
+
+def weekend_label(day):
+    if day.weekday() == 5:
+        sun = day + timedelta(days=1)
+        if sun.month == day.month:
+            return f"Week-end des {day.day} et {sun.day} {MOIS[day.month - 1]}"
+        return f"Week-end du {day.day} {MOIS[day.month - 1]} au {sun.day} {MOIS[sun.month - 1]}"
+    return cap1(f"{JOURS_LONG[day.weekday()]} {day.day} {MOIS[day.month - 1]}")
+
+
 def build_coach(all_data, venues, meta, out):
     now = datetime.now(timezone.utc)
-    rows_up, rows_res = [], []
-    allm = []
-    for t in all_data:
-        for m in t["matches"]:
-            if m["main"] and m["date"]:
-                allm.append((dt(m["date"]), t, m))
-    allm.sort(key=lambda x: x[0])
-    for d, t, m in allm:
+    allm = sorted(((dt(m["date"]), t, m) for t in all_data for m in t["matches"] if m["main"] and m["date"]),
+                  key=lambda x: x[0])
+
+    def grouped(items, render):
+        html_, cur = [], None
+        for d, t, m in items:
+            k = weekend_key(d)
+            if k != cur:
+                if cur is not None:
+                    html_.append("</ul>")
+                html_.append(f'<h3 class="wk">{e(weekend_label(k))}</h3><ul class="cl">')
+                cur = k
+            html_.append(render(d, t, m))
+        if cur is not None:
+            html_.append("</ul>")
+        return "".join(html_) or '<p class="note">Aucun match.</p>'
+
+    def up(d, t, m):
         v = venues.get(m["venue"] or "")
-        place = "Domicile" if m["home"] else ("Ext., " + nom(v["city"]) if v else "Extérieur")
-        if not m["result"] and now - timedelta(hours=2) <= d <= now + timedelta(days=35):
-            rows_up.append(f'<tr><td class="c-d">{e(cap1(date_courte(d)))}<b>{heure(d)}</b></td>'
-                           f'<td><span class="c-t">{e(t["short"])}</span> {"contre" if m["home"] else "chez"} {e(court(m["opponent"]))}'
-                           f'<span class="c-p">{e(place)}</span></td></tr>')
-        if m["result"] and now - timedelta(days=21) <= d <= now:
-            ht = f'<span class="c-p">mi-temps {m["ht_us"]}-{m["ht_them"]}</span>' if m.get("ht_us") is not None else ""
-            rows_res.insert(0, f'<tr><td class="c-d">{e(cap1(date_courte(d)))}</td>'
-                               f'<td><span class="c-t">{e(t["short"])}</span> {"contre" if m["home"] else "chez"} {e(court(m["opponent"]))}</td>'
-                               f'<td class="c-s"><span class="score score-{m["result"]} score-inline"><b>{m["score_us"]}</b><span>{m["score_them"]}</span></span>{ht}</td></tr>')
-    dash = []
+        place = "À domicile" if m["home"] else (f"À {nom(v['city'])}" if v else "À l'extérieur")
+        return (f'<li><span class="cl-t">{e(t["short"])}</span><span class="cl-m"><b>{"contre" if m["home"] else "chez"} {e(court(m["opponent"]))}</b>'
+                f'<span>{e(cap1(date_courte(d)))} {heure(d)}, {e(place)}</span></span></li>')
+
+    def res(d, t, m):
+        ht = f'<span>mi-temps {m["ht_us"]}-{m["ht_them"]}</span>' if m.get("ht_us") is not None else ""
+        return (f'<li><span class="cl-t">{e(t["short"])}</span><span class="cl-m"><b>{"contre" if m["home"] else "chez"} {e(court(m["opponent"]))}</b>{ht}</span>'
+                f'<span class="score score-{m["result"]} score-inline"><b>{m["score_us"]}</b><span>{m["score_them"]}</span></span></li>')
+
+    upcoming = [x for x in allm if not x[2]["result"] and now - timedelta(hours=2) <= x[0] <= now + timedelta(days=35)]
+    results = [x for x in reversed(allm) if x[2]["result"] and now - timedelta(days=21) <= x[0] <= now]
+
+    cards = []
     for t in all_data:
         k = team_stats(t)
         me = k["me"]
         if not me:
             continue
-        dash.append(f'<tr><td class="c-t">{e(t["short"])}</td><td class="n">{me["rank"]}/{k["n"]}</td><td class="n">{me["pts"]}</td>'
-                    f'<td class="n">{me["w"]}-{me["d"]}-{me["l"]}</td><td class="n">{me["diff"]:+d}</td>'
-                    f'<td class="n">{k["ra"] or "—"}</td><td class="n">{k["rd"] or "—"}</td>'
-                    f'<td class="n">{k["home"]}</td><td class="n">{k["away"]}</td>'
-                    f'<td class="n">{k["h1"]}</td><td class="n">{k["h2"]}</td>'
-                    f'<td class="n">{k["eff"]}</td><td class="n">{k["sav"]}</td><td class="n">{k["exc"]}</td></tr>')
-    empty = '<tr><td colspan="3" class="c-p">Aucun match</td></tr>'
+        cards.append(f"""<article class="tc">
+  <header><h3>{e(t['name'])}</h3><p class="tc-rank"><b>{ordinal(me['rank'])}</b><span>sur {k['n']}</span></p></header>
+  <dl>
+    <div><dt>Points</dt><dd>{me['pts']}</dd></div><div><dt>V-N-D</dt><dd>{me['w']}-{me['d']}-{me['l']}</dd></div>
+    <div><dt>Diff.</dt><dd>{me['diff']:+d}</dd></div><div><dt>Rang attaque</dt><dd>{k['ra'] or '—'}</dd></div>
+    <div><dt>Rang défense</dt><dd>{k['rd'] or '—'}</dd></div><div><dt>Domicile</dt><dd>{k['home']}</dd></div>
+    <div><dt>Extérieur</dt><dd>{k['away']}</dd></div><div><dt>1re mi-temps</dt><dd>{k['h1']}</dd></div>
+    <div><dt>2e mi-temps</dt><dd>{k['h2']}</dd></div><div><dt>Efficacité tir</dt><dd>{k['eff']}</dd></div>
+    <div><dt>Arrêts</dt><dd>{k['sav']}</dd></div><div><dt>2 min / match</dt><dd>{k['exc']}</dd></div>
+  </dl>
+</article>""")
     body = f"""
 <header class="hub-head">
   <img src="../logo.jpg" alt="" width="64" height="64">
   <div><h1>Espace coachs</h1><p>Tous les matchs du club, jeunes et seniors. Page non référencée : ne la partage qu'aux coachs.</p></div>
 </header>
 <main class="coach">
-  <section class="block"><h2>À venir (5 semaines)</h2>
-    <div class="scroll"><table class="table ctable"><tbody>{''.join(rows_up) or empty}</tbody></table></div></section>
-  <section class="block"><h2>Résultats (3 dernières semaines)</h2>
-    <div class="scroll"><table class="table ctable"><tbody>{''.join(rows_res) or empty}</tbody></table></div></section>
-  <section class="block"><h2>Tableau de bord</h2>
-    <div class="scroll"><table class="table dash">
-      <thead><tr><th>Équipe</th><th class="n">Rang</th><th class="n">Pts</th><th class="n">V-N-D</th><th class="n">Diff</th>
-      <th class="n">Rang att.</th><th class="n">Rang déf.</th><th class="n">Dom.</th><th class="n">Ext.</th>
-      <th class="n">1re mi-t.</th><th class="n">2e mi-t.</th>
-      <th class="n">Eff. tir</th><th class="n">Arrêts</th><th class="n">2 min/m.</th></tr></thead>
-      <tbody>{''.join(dash)}</tbody></table></div>
-    <p class="note">Rang att. / déf. : buts marqués / encaissés par match, classés dans la poule. Mi-temps : buts marqués / encaissés en moyenne par période. Eff. tir : buts / tirs. Arrêts : part des tirs cadrés adverses arrêtés. 2 min/m. : exclusions par match. Source des trois dernières colonnes : feuilles de match officielles.</p>
+  <div class="cols">
+  <section class="block"><h2>À venir</h2>{grouped(upcoming, up)}</section>
+  <section class="block"><h2>Derniers résultats</h2>{grouped(results, res)}</section>
+  </div>
+  <section class="block"><h2>Les équipes</h2><div class="tcs">{''.join(cards)}</div>
+    <p class="note">Rang attaque / défense : buts marqués / encaissés par match, classés dans la poule. Mi-temps : buts marqués / encaissés en moyenne par période. Efficacité tir, arrêts et exclusions : feuilles de match officielles.</p>
   </section>
 </main>
 <footer class="foot"><p>{updated_line(meta)}. Source : FFHandball.</p></footer>"""
     out.mkdir(parents=True, exist_ok=True)
-    html_page = page("SMUC Handball, espace coachs", body, 1, "Espace coachs SMUC Handball",
-                     extra_head='<meta name="robots" content="noindex, nofollow">')
-    (out / "index.html").write_text(html_page, encoding="utf-8")
+    (out / "index.html").write_text(page("SMUC Handball, espace coachs", body, 1, "Espace coachs SMUC Handball",
+                                         extra_head='<meta name="robots" content="noindex, nofollow">'), encoding="utf-8")
 
 
 def main():

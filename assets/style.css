@@ -103,6 +103,7 @@ main { padding: 0 16px; }
 .nb-name { font-weight: 700; }
 .nb-name i { font-style: normal; font-weight: 500; color: var(--muted); font-size: 14px; margin-left: 4px; }
 .nb-info { font-size: 15px; }
+.nb-k { display: inline-block; min-width: 30px; font: 700 14px var(--cond); color: var(--muted); }
 .nb-note { margin: -4px 0 4px; }
 
 /* ---------- bilan ---------- */
@@ -224,42 +225,23 @@ main { padding: 0 16px; }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
 
 /* ---------- espace coachs ---------- */
-.coach { max-width: 100%; }
-.scroll { overflow-x: auto; }
-.ctable td { vertical-align: top; }
-.c-d { white-space: nowrap; color: var(--muted); font-size: 14px; }
-.c-d b { display: block; color: var(--ink); font: 700 16px var(--cond); }
-.c-t { font: 700 16px var(--cond); white-space: nowrap; display: inline-block; margin-right: 4px; }
-.ctable td:last-child { width: 1%; }
-.ctable td:nth-child(2) { width: auto; }
-.c-p { display: block; font-size: 13px; color: var(--muted); }
-.c-s { text-align: right; white-space: nowrap; }
-.dash th, .dash td { white-space: nowrap; }
-
-/* ---------- récit de match ---------- */
-.kicker { margin: 18px 0 0; color: var(--muted); font-weight: 600; }
-.match-score { margin: 8px 0 0; }
-.graph { width: 100%; height: auto; display: block; }
-.g-up { fill: var(--ink); opacity: .85; }
-.g-down { fill: var(--band); opacity: .55; }
-.g-zero { stroke: var(--ink); stroke-width: 1; }
-.g-line { fill: none; stroke: var(--ink); stroke-width: 2; }
-.g-ht { stroke: var(--muted); stroke-dasharray: 4 4; }
-.g-lbl { font: 600 13px var(--body); fill: var(--muted); }
-.block h3 { font: 700 17px var(--cond); margin: 14px 0 6px; }
-.story { margin: 0; padding-left: 18px; }
-.story li { margin: 0 0 6px; line-height: 1.45; }
-.vs th { text-align: center; font: 500 15px var(--body); color: var(--muted); border-bottom: 1px solid var(--chalk); }
-.vs thead th { border-bottom: 2px solid var(--ink); color: var(--ink); font-weight: 700; }
-.vs td.n { width: 25%; text-align: center; font: 700 18px var(--cond); color: var(--ink); }
-.replay { display: flex; flex-direction: column; gap: 6px; margin: 20px 0 0; }
-.replay span { font-size: 14px; color: var(--muted); }
-.replay .btn { color: var(--ink); }
-.auto { margin-top: 22px; }
-.recit { color: var(--ink); font-weight: 600; }
-.arc-link { margin: 10px 0 0; }
-.arc-link a { font-weight: 700; }
-.archive { list-style: none; margin: 0; padding: 0; }
-.archive a { display: grid; grid-template-columns: 96px 1fr auto; gap: 10px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--chalk); text-decoration: none; }
-.arc-opp { font-weight: 600; }
-.last .btn-ghost { width: 100%; margin-bottom: 8px; color: var(--ink); background: none; border-color: var(--ink); }
+body:has(.coach) { max-width: 960px; }
+.wk { font: 700 15px var(--body); color: var(--muted); margin: 18px 0 4px; }
+.cl { list-style: none; margin: 0; padding: 0; }
+.cl li { display: grid; grid-template-columns: 96px 1fr auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--chalk); }
+.cl-t { justify-self: start; background: var(--ink); color: var(--paper); font: 700 15px var(--cond); padding: 3px 8px; border-radius: 5px; white-space: nowrap; }
+.cl-m { display: flex; flex-direction: column; min-width: 0; }
+.cl-m b { font-weight: 600; }
+.cl-m span { font-size: 14px; color: var(--muted); }
+.tcs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 12px; }
+.tc { border: 2px solid var(--ink); border-radius: 6px 6px 18px 18px; padding: 14px 16px; }
+.tc header { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+.tc h3 { font: 400 19px/1.1 var(--display); margin: 0; }
+.tc-rank { margin: 0; white-space: nowrap; }
+.tc-rank b { font: 800 30px var(--cond); }
+.tc-rank span { color: var(--muted); font-size: 14px; margin-left: 3px; }
+.tc dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 8px; margin: 0; }
+.tc dl div { display: flex; flex-direction: column-reverse; }
+.tc dt { font-size: 13px; color: var(--muted); }
+.tc dd { margin: 0; font: 700 18px var(--cond); }
+@media (min-width: 900px) { .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; } }

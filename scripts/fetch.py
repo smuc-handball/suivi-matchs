@@ -174,16 +174,13 @@ def build_team(cfg, team, comp_data, venues):
     cur = to_int(rl.get("selected_numero_journee"))
     if cur:
         rounds[cur] = poule_round(rl)
-        # Journée précédente : seulement si elle s'est jouée il y a moins de 4 jours (scores du week-end)
-        prev_dates = [m["date"] for m in matches if m["main"] and m["journee"] == cur - 1 and m["date"]]
-        if prev_dates:
-            age = datetime.now(timezone.utc) - datetime.fromisoformat(max(prev_dates))
-            if age.days < 4:
-                try:
-                    pc = get_components(f"{cfg['season_root']}/{comp['type']}/{comp['slug']}/poule-{team['poule']}/journee-{cur - 1}/")
-                    rounds[cur - 1] = poule_round(pc.get("competitions---rencontre-list") or {})
-                except Exception as err:  # noqa: BLE001
-                    print(f"  journée {cur - 1} non récupérée : {err}", file=sys.stderr)
+        # Journée précédente : toujours, pour afficher les derniers résultats des équipes voisines
+        if cur > 1:
+            try:
+                pc = get_components(f"{cfg['season_root']}/{comp['type']}/{comp['slug']}/poule-{team['poule']}/journee-{cur - 1}/")
+                rounds[cur - 1] = poule_round(pc.get("competitions---rencontre-list") or {})
+            except Exception as err:  # noqa: BLE001
+                print(f"  journée {cur - 1} non récupérée : {err}", file=sys.stderr)
 
     standings = []
     for row in c["competitions---mini-classement-or-ads"].get("classements") or []:

@@ -107,6 +107,38 @@
   }
  ],
  "rounds": {
+  "11": [
+   {
+    "journee": 11,
+    "date": "2026-12-12T21:00:00+01:00",
+    "home": "SAINT MITRE HANDBALL",
+    "away": "SMUC HANDBALL",
+    "home_logo": "https://media-logos-clubs.ffhandball.fr/128/2024-09-05-a93545e1-09cf-4f50-9a04-57d583ccf7ba.webp",
+    "away_logo": "https://media-logos-clubs.ffhandball.fr/128/2022-05-24-311de510-b497-41dd-becc-c8f21a465086.webp",
+    "score_home": 28,
+    "score_away": 28
+   },
+   {
+    "journee": 11,
+    "date": "2026-12-13T14:30:00+01:00",
+    "home": "APHB EYGUIERES CLUB",
+    "away": "ALLAUCH HANDBALL",
+    "home_logo": "https://media-logos-clubs.ffhandball.fr/128/2016-07-04-e92479e9-405b-4bcd-b6ba-1385b1c3acf4.webp",
+    "away_logo": "https://media-logos-clubs.ffhandball.fr/128/2022-08-03-1de7979c-d109-4ba0-9768-68d5c5c9ff22.webp",
+    "score_home": 18,
+    "score_away": 29
+   },
+   {
+    "journee": 11,
+    "date": "2026-12-12T20:00:00+01:00",
+    "home": "EGUILLES CLUB OMNISPORTS",
+    "away": "ROGNAC VELAUX COUDOUX HANDBALL",
+    "home_logo": "https://media-logos-clubs.ffhandball.fr/128/2024-07-01-2112972e-1fcc-4472-b5b2-271f01b25f1e.webp",
+    "away_logo": "https://media-logos-clubs.ffhandball.fr/128/2023-01-11-42ab6333-b47d-47a3-bbc2-ae462ae537cd.webp",
+    "score_home": 23,
+    "score_away": 33
+   }
+  ],
   "12": [
    {
     "journee": 12,
