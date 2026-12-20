@@ -242,20 +242,64 @@ def stat_rows(sh):
     return "".join(out)
 
 
+def match_context(team, m, done_ids):
+    """Ce qui entoure le match : série en cours, match aller, classement (dernier match seulement)."""
+    main = [x for x in team["matches"] if x["main"] and x["result"]]
+    idx = next((i for i, x in enumerate(main) if x["id"] == m["id"]), None)
+    bits = []
+    if idx is not None:
+        if m["result"] == "V":
+            k = 0
+            for x in reversed(main[:idx + 1]):
+                if x["result"] != "V":
+                    break
+                k += 1
+            if k >= 2:
+                bits.append(f"{k}<sup>e</sup> victoire d'affilée.")
+        elif m["result"] == "N" or m["result"] == "D":
+            k = 0
+            for x in reversed(main[:idx]):
+                if x["result"] == "D":
+                    break
+                k += 1
+            if m["result"] == "D" and k >= 3:
+                bits.append(f"Fin d'une série de {k} matchs sans défaite.")
+        first = next((x for x in main[:idx] if x["opponent"] == m["opponent"]), None)
+        if first:
+            a, b = first["score_us"], first["score_them"]
+            if first["result"] == "D" and m["result"] == "V":
+                bits.append(f"Revanche du match aller, perdu {a}-{b}.")
+            elif first["result"] == "V" and m["result"] == "V":
+                bits.append(f"Deuxième victoire de la saison contre cette équipe, après le {a}-{b} de l'aller.")
+            else:
+                word = {"V": "gagné", "D": "perdu", "N": "nul"}[first["result"]]
+                bits.append(f"Au match aller : {word} {a}-{b}." if first["result"] != "N" else f"Au match aller : nul {a}-{b}.")
+        me = next((x for x in team["standings"] if x["me"]), None)
+        if me and idx == len(main) - 1:
+            bits.append(f"Le SMUC est {ordinal(me['rank'])} du classement avec {me['pts']} points.")
+    return " ".join(bits)
+
+
 def build_match_pages(team, venues, meta, out):
-    """Une page par match joué (récit, fil du score, stats d'équipe) + l'archive."""
+    """Une page par match joué (titre, contexte, fil du score, récit, chiffres) + l'archive."""
     root = out / team["slug"] / "matchs"
     shutil.rmtree(root, ignore_errors=True)
-    done = []
-    for m in team["matches"]:
+    done = [m for m in team["matches"] if sheet_of(m)]
+    if not done:
+        return set()
+    done_ids = {m["id"] for m in done}
+    for i, m in enumerate(done):
         sh = sheet_of(m)
-        if not sh:
-            continue
         d = dt(m["date"])
         opp = court(m["opponent"])
         st = recit.story(sh, m, opp)
-        story_html = "".join(f'<h3>{h}</h3><ul class="story">' + "".join(f"<li>{x}</li>" for x in lines) + "</ul>"
-                             for h, lines in st.items() if lines)
+        marks = [(t, n) for items in st.values() for _, t, n in items]
+        story_html = "".join(
+            f'<h3>{h}</h3><ol class="story">' + "".join(f'<li><span class="mk">{n}</span>{x}</li>' for x, _, n in items) + "</ol>"
+            for h, items in st.items() if items)
+        title = recit.headline(sh, m, opp)
+        ctx = match_context(team, m, done_ids)
+        diff_txt = recit.difference(sh, m["result"])
         replay = ""
         if team.get("twitch") and d:
             until = d + timedelta(days=7)
@@ -264,35 +308,49 @@ def build_match_pages(team, venues, meta, out):
                           f'target="_blank" rel="noopener">Revoir le match sur Twitch</a>'
                           f'<span>Replay disponible jusqu\'au {e(date_longue(until))}, si le match a été diffusé.</span></p>')
         ht = f'<p class="last-meta">Mi-temps {m["ht_us"]}-{m["ht_them"]}</p>' if m.get("ht_us") is not None else ""
+        verdict = {"V": "Victoire", "N": "Match nul", "D": "Défaite"}[m["result"]]
+        where = "à domicile" if m["home"] else "à l'extérieur"
+        prev_m = done[i - 1] if i > 0 else None
+        next_m = done[i + 1] if i + 1 < len(done) else None
+        nav = '<nav class="mnav" aria-label="Autres matchs">'
+        nav += (f'<a class="mnav-prev" href="../{prev_m["id"]}/"><span>Match précédent</span>{e(court(prev_m["opponent"]))}</a>'
+                if prev_m else '<span></span>')
+        nav += (f'<a class="mnav-next" href="../{next_m["id"]}/"><span>Match suivant</span>{e(court(next_m["opponent"]))}</a>'
+                if next_m else '<span></span>')
+        nav += "</nav>"
+        share_text = (f"SMUC {team['name']} {m['score_us']}-{m['score_them']} {opp}\n{title}\n"
+                      f"{SITE_URL}{team['slug']}/matchs/{m['id']}/")
         body = f"""
 <header class="top"><a class="back" href="../../">{e(team['name'])}</a></header>
 <main>
-  <p class="kicker"><span class="verdict verdict-{m['result']}">{ {"V": "Victoire", "N": "Match nul", "D": "Défaite"}[m['result']] }</span>{e(cap1(date_longue(d)))}, {'à domicile' if m['home'] else 'à l\'extérieur'}</p>
+  <p class="kicker"><span class="verdict verdict-{m['result']}">{verdict}</span>{e(cap1(date_longue(d)))}, {where}</p>
+  <h1 class="m-title">{e(title)}</h1>
   <div class="last-score last-{m['result']} match-score">
-    <div class="last-side"><span class="last-name">SMUC</span><b>{m['score_us']}</b></div>
+    <div class="last-side"><img class="crest crest-md" src="../../../logo.jpg" alt="" width="40" height="40"><span class="last-name">SMUC</span><b>{m['score_us']}</b></div>
     <span class="last-sep">–</span>
-    <div class="last-side"><b>{m['score_them']}</b><span class="last-name">{e(opp)}</span></div>
+    <div class="last-side"><b>{m['score_them']}</b><span class="last-name">{e(opp)}</span>{crest(m['opponent_logo'], m['opponent'], 'crest crest-md')}</div>
   </div>
   {ht}
-  <section class="block sec"><h2>Le fil du score</h2>{recit.score_svg(sh, m, opp)}</section>
+  {f'<p class="m-ctx">{ctx}</p>' if ctx else ''}
+  <section class="block sec"><h2>Le fil du score</h2>{recit.score_svg(sh, m, opp, marks)}</section>
   <section class="block sec"><h2>Le récit</h2>{story_html}</section>
   <section class="block sec"><h2>Les chiffres</h2>
+    {f'<p class="m-diff">{diff_txt}</p>' if diff_txt else ''}
     <table class="table vs"><colgroup><col class="vs-side"><col><col class="vs-side"></colgroup>
     <thead><tr><th scope="col">SMUC</th><th scope="col"><span class="sr">Statistique</span></th><th scope="col">{e(opp)}</th></tr></thead><tbody>{stat_rows(sh)}</tbody></table>
   </section>
   {replay}
+  <button class="btn btn-ghost share-recit" type="button" data-share="{e(share_text)}">Partager le récit</button>
+  {nav}
   <p class="note auto">Généré automatiquement à partir de la feuille de match officielle. <a href="{e(m['url'])}" target="_blank" rel="noopener">Fiche FFHandball</a>.</p>
 </main>"""
         pd = root / m["id"]
         pd.mkdir(parents=True, exist_ok=True)
         (pd / "index.html").write_text(page(f"SMUC {team['name']} {m['score_us']}-{m['score_them']} {opp}", body, 3,
-                                            f"Récit du match SMUC {team['name']} contre {opp}"), encoding="utf-8")
-        done.append(m)
-    if not done:
-        return set()
+                                            f"{title}. Récit du match SMUC {team['name']}."), encoding="utf-8")
     items = "".join(
         f'<li><a href="{m["id"]}/"><span class="m-when">{e(cap1(date_courte(dt(m["date"]))))}</span>'
-        f'<span class="arc-opp">{"contre" if m["home"] else "chez"} {e(court(m["opponent"]))}</span>'
+        f'<span class="arc-opp">{e(recit.headline(sheet_of(m), m, court(m["opponent"])))}</span>'
         f'<span class="score score-{m["result"]} score-inline"><b>{m["score_us"]}</b><span>{m["score_them"]}</span></span></a></li>'
         for m in reversed(done))
     body = f"""
@@ -301,7 +359,7 @@ def build_match_pages(team, venues, meta, out):
 <p class="note auto">Généré automatiquement à partir des feuilles de match officielles.</p></main>"""
     (root / "index.html").write_text(page(f"SMUC {team['name']} : tous les récits", body, 2,
                                           f"Récits des matchs SMUC {team['name']}"), encoding="utf-8")
-    return {m["id"] for m in done}
+    return done_ids
 
 
 def fav_button(slug, name):
