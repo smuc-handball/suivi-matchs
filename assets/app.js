@@ -15,6 +15,10 @@
       location.replace(saved + "/");
       return;
     }
+    if (saved) {
+      var mine = picks.querySelector('[data-pick="' + saved + '"]');
+      if (mine) mine.classList.add("is-mine");
+    }
     picks.addEventListener("click", function (ev) {
       var a = ev.target.closest("[data-pick]");
       if (a) store.set(a.dataset.pick);

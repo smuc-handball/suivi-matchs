@@ -403,7 +403,7 @@ def build_hub(teams_data, venues, meta, out):
             line = (f'<span class="pick-next">Prochain match : {e(date_courte(d))} {heure(d)}, '
                     f'{"contre" if nxt["home"] else "chez"} {e(court(nxt["opponent"]))}</span>')
         cards.append(f'<li><a class="pick" href="{t["slug"]}/" data-pick="{t["slug"]}">'
-                     f'<span class="pick-name">{e(t["name"])}</span>{line}</a></li>')
+                     f'<span class="pick-name"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.8 4.5c2.1 0 3.6 1.1 5.2 3 1.6-1.9 3.1-3 5.2-3 3.8 0 5.9 3.8 4.4 7.2C19.5 16.4 12 21 12 21z"/></svg>{e(t["name"])}<span class="sr mine-label"> (mon équipe)</span></span>{line}</a></li>')
     body = f"""
 <header class="hub-head">
   <img src="logo.jpg" alt="" width="88" height="88">
