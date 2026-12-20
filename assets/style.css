@@ -1,5 +1,6 @@
 /* SMUC Handball — identité tirée du blason : noir franc, blanc, bande grise centrale. */
 :root {
+  --best-a: #e3f4e6; --best-b: #d3edd8;
   --ink: #000;
   --paper: #fff;
   --chalk: #e4e4df;      /* ligne de terrain */
@@ -13,7 +14,7 @@
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --ink: #fff; --paper: #000; --chalk: #2a2a28; --band: #6e6e6a; --muted: #a8a8a2; --soft: #141413; }
+  :root { --best-a: #12301a; --best-b: #183b21; --ink: #fff; --paper: #000; --chalk: #2a2a28; --band: #6e6e6a; --muted: #a8a8a2; --soft: #141413; }
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -282,3 +283,19 @@ body:has(.coach) { max-width: 960px; }
 .archive a { display: grid; grid-template-columns: 96px 1fr auto; gap: 10px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--chalk); text-decoration: none; }
 .arc-opp { font-weight: 600; }
 .last .btn-ghost { width: 100%; margin-bottom: 8px; color: var(--ink); background: none; border-color: var(--ink); }
+
+/* ---------- récit : rythme et structure ---------- */
+.sec { padding-top: 14px; margin-top: 18px; border-top: 3px solid var(--ink); }
+.sec h2 { margin-bottom: 10px; }
+.verdict { display: inline-block; margin-right: 8px; padding: 2px 8px; border-radius: 4px; font: 700 14px var(--cond); border: 1.5px solid var(--ink); color: var(--ink); }
+.verdict-V { background: var(--ink); color: var(--paper); }
+.sec h3 { display: inline-block; margin: 6px 0 6px; padding: 2px 10px; border-radius: 999px; background: var(--ink); color: var(--paper); font: 700 14px var(--cond); }
+.story { list-style: none; margin: 0 0 6px 6px; padding: 0 0 0 16px; border-left: 2px solid var(--chalk); }
+.story li { position: relative; margin: 0 0 8px; }
+.story li::before { content: ""; position: absolute; left: -23px; top: .4em; width: 10px; height: 10px; border-radius: 50%; background: var(--paper); border: 2px solid var(--ink); }
+.story li:last-child::before { background: var(--ink); }
+.vs td.n { color: var(--muted); font-weight: 600; }
+.vs td.n.best {
+  color: var(--ink); font-weight: 800;
+  background: repeating-linear-gradient(135deg, var(--best-a) 0 6px, var(--best-b) 6px 12px);
+}

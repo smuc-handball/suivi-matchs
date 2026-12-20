@@ -217,16 +217,29 @@ def pct(a, b):
 
 def stat_rows(sh):
     u, t = sh["us"], sh["them"]
+
+    def ratio(a, b):
+        return a / b if b else 0
+    # (libellé, valeur SMUC, valeur adversaire, valeur comparable SMUC, idem adversaire, plus = mieux ?)
     rows = [
-        ("Tirs", u["goals"] + u["missed"], t["goals"] + t["missed"]),
-        ("Efficacité au tir", pct(u["goals"], u["goals"] + u["missed"]), pct(t["goals"], t["goals"] + t["missed"])),
-        ("Arrêts du gardien", u["saves"], t["saves"]),
-        ("Jets de 7 m réussis", f'{u["goals_7m"]}/{u["goals_7m"] + u["missed_7m"]}', f'{t["goals_7m"]}/{t["goals_7m"] + t["missed_7m"]}'),
-        ("Exclusions 2 min", u["two_min"], t["two_min"]),
-        ("Avertissements", u["warnings"], t["warnings"]),
-        ("Temps morts", u["timeouts"], t["timeouts"]),
+        ("Tirs", u["goals"] + u["missed"], t["goals"] + t["missed"], u["goals"] + u["missed"], t["goals"] + t["missed"], True),
+        ("Efficacité au tir", pct(u["goals"], u["goals"] + u["missed"]), pct(t["goals"], t["goals"] + t["missed"]),
+         ratio(u["goals"], u["goals"] + u["missed"]), ratio(t["goals"], t["goals"] + t["missed"]), True),
+        ("Arrêts du gardien", u["saves"], t["saves"], u["saves"], t["saves"], True),
+        ("Jets de 7 m réussis", f'{u["goals_7m"]}/{u["goals_7m"] + u["missed_7m"]}', f'{t["goals_7m"]}/{t["goals_7m"] + t["missed_7m"]}',
+         u["goals_7m"], t["goals_7m"], True),
+        ("Exclusions 2 min", u["two_min"], t["two_min"], u["two_min"], t["two_min"], False),
+        ("Avertissements", u["warnings"], t["warnings"], u["warnings"], t["warnings"], False),
+        ("Temps morts", u["timeouts"], t["timeouts"], 0, 0, None),
     ]
-    return "".join(f'<tr><td class="n">{a}</td><th scope="row">{lbl}</th><td class="n">{b}</td></tr>' for lbl, a, b in rows)
+    out = []
+    for lbl, a, b, ca, cb, more in rows:
+        ka = kb = ""
+        if more is not None and ca != cb:
+            best_us = (ca > cb) if more else (ca < cb)
+            ka, kb = ("best", "") if best_us else ("", "best")
+        out.append(f'<tr><td class="n {ka}">{a}</td><th scope="row">{lbl}</th><td class="n {kb}">{b}</td></tr>')
+    return "".join(out)
 
 
 def build_match_pages(team, venues, meta, out):
@@ -254,16 +267,16 @@ def build_match_pages(team, venues, meta, out):
         body = f"""
 <header class="top"><a class="back" href="../../">{e(team['name'])}</a></header>
 <main>
-  <p class="kicker">{e(cap1(date_longue(d)))}, {'à domicile' if m['home'] else 'à l\'extérieur'}</p>
+  <p class="kicker"><span class="verdict verdict-{m['result']}">{ {"V": "Victoire", "N": "Match nul", "D": "Défaite"}[m['result']] }</span>{e(cap1(date_longue(d)))}, {'à domicile' if m['home'] else 'à l\'extérieur'}</p>
   <div class="last-score last-{m['result']} match-score">
     <div class="last-side"><span class="last-name">SMUC</span><b>{m['score_us']}</b></div>
     <span class="last-sep">–</span>
     <div class="last-side"><b>{m['score_them']}</b><span class="last-name">{e(opp)}</span></div>
   </div>
   {ht}
-  <section class="block"><h2>Le fil du score</h2>{recit.score_svg(sh, m, opp)}</section>
-  <section class="block"><h2>Le récit</h2>{story_html}</section>
-  <section class="block"><h2>Les chiffres</h2>
+  <section class="block sec"><h2>Le fil du score</h2>{recit.score_svg(sh, m, opp)}</section>
+  <section class="block sec"><h2>Le récit</h2>{story_html}</section>
+  <section class="block sec"><h2>Les chiffres</h2>
     <table class="table vs"><colgroup><col class="vs-side"><col><col class="vs-side"></colgroup>
     <thead><tr><th scope="col">SMUC</th><th scope="col"><span class="sr">Statistique</span></th><th scope="col">{e(opp)}</th></tr></thead><tbody>{stat_rows(sh)}</tbody></table>
   </section>
