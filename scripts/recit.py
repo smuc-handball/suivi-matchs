@@ -173,8 +173,8 @@ def headline(sheet, m, opp):
     return f"Le SMUC s'incline face à {opp}"
 
 
-def difference(sheet, result):
-    """Où le match s'est joué, d'après les chiffres d'équipe."""
+def difference(sheet, result, opp="l'adversaire"):
+    """Où le match s'est joué, d'après les chiffres d'équipe. Sans chiffres : ils sont dans le tableau juste dessous."""
     if result == "N":
         return ""
     u, t = sheet["us"], sheet["them"]
@@ -184,22 +184,19 @@ def difference(sheet, result):
     et = t["goals"] / tt if tt else 0
     cands = []
     if tu and tt:
-        cands.append(((tu - tt) / max(tu, tt) * sign, f"au volume de tirs ({tu} contre {tt})" if sign > 0
-                      else f"au volume de tirs ({tt} contre {tu})"))
-        cands.append(((eu - et) * sign, f"à l'efficacité au tir ({round(100 * eu)} % contre {round(100 * et)} %)" if sign > 0
-                      else f"à l'efficacité au tir ({round(100 * et)} % contre {round(100 * eu)} %)"))
+        cands.append(((tu - tt) / max(tu, tt) * sign, "au volume de tirs"))
+        cands.append(((eu - et) * sign, "à l'efficacité au tir"))
     su, sh = u["saves"], t["saves"]
     if su + sh:
-        cands.append(((su - sh) / max(su, sh) * sign * 0.8, f"dans les buts ({su} arrêts contre {sh})" if sign > 0
-                      else f"dans les buts ({sh} arrêts contre {su})"))
+        cands.append(((su - sh) / max(su, sh) * sign * 0.8, "dans les buts"))
     xu, xt = u["two_min"], t["two_min"]
     if abs(xu - xt) >= 2:
-        cands.append(((xt - xu) / max(xu, xt, 1) * sign * 0.25, f"sur la discipline ({xu} exclusion{'s' if xu > 1 else ''} contre {xt})" if sign > 0
-                      else f"sur la discipline ({xt} exclusion{'s' if xt > 1 else ''} contre {xu})"))
+        cands.append(((xt - xu) / max(xu, xt, 1) * sign * 0.25, "sur la discipline"))
     score, txt = max(cands, default=(0, ""))
     if score <= 0.08:
         return ""
-    return _nb(f"La différence s'est faite {txt}.")
+    who = "du SMUC" if result == "V" else (("d'" if opp[:1].lower() in "aeiouyhâéèêîôû" else "de ") + opp)
+    return _nb(f"La différence s'est faite {txt}, à l'avantage {who}.")
 
 
 def score_svg(sheet, m, opp="Adversaire", marks=(), width=600, height=230):

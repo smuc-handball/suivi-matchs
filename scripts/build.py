@@ -341,7 +341,7 @@ def build_match_pages(team, venues, meta, out):
             for h, items in st.items() if items)
         title = recit.headline(sh, m, opp)
         ctx = match_context(team, m, done_ids)
-        diff_txt = recit.difference(sh, m["result"])
+        diff_txt = recit.difference(sh, m["result"], opp)
         replay = ""
         if team.get("twitch") and d:
             until = d + timedelta(days=7)
