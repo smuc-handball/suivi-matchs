@@ -2,286 +2,33 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#1a1a1a">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SMUC Handball, équipes jeunes</title>
+<meta name="description" content="Prochains matchs, résultats et classements des équipes jeunes du SMUC Handball.">
+<meta property="og:title" content="SMUC Handball, équipes jeunes">
+<meta property="og:description" content="Prochains matchs, résultats et classements des équipes jeunes du SMUC Handball.">
+<meta property="og:image" content="https://smuc-handball.github.io/suivi-matchs/logo.jpg">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="logo.jpg">
 <link rel="apple-touch-icon" href="logo.jpg">
-<title>SMUC Handball U15 Pré-Excellence</title>
-<style>
-:root { color-scheme: light dark; }
-* { box-sizing: border-box; }
-body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; margin:0; padding:0; background:#eeeeee; color:#1a1a1a; max-width:600px; margin-left:auto; margin-right:auto; font-size:14px; }
-.hero { background:linear-gradient(135deg, #1a1a1a 0%, #4d4d4d 100%); color:white; padding:14px 16px 16px 16px; border-radius:0 0 18px 18px; margin-bottom:12px; box-shadow:0 2px 10px rgba(0,0,0,0.25); display:flex; align-items:center; gap:12px; }
-.hero img { width:100px; height:100px; border-radius:12px; background:white; padding:1px; flex-shrink:0; }
-.hero-text h1 { font-size: 1.2rem; margin: 0 0 2px 0; font-weight:800; }
-.updated { font-size: 0.68rem; color:rgba(255,255,255,0.8); margin-bottom:0; }
-.herolinks { margin-top:6px; }
-.herolinks a { color:#fff; font-size:0.74rem; font-weight:600; text-decoration:none; background:rgba(255,255,255,0.18); padding:4px 10px; border-radius:6px; display:inline-block; }
-.replay-banner { background:#9147ff; text-align:center; padding:10px; }
-.replay-banner a { color:white; font-weight:700; text-decoration:none; font-size:0.9rem; cursor:pointer; display:inline-block; }
-.replay-banner a:active { opacity:0.7; }
-.banner-link { text-decoration:underline; font-weight:600; opacity:0.95; }
-.replay-banner.live { background:#e0245e; animation:pulse 2s infinite; }
-@keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.75; } }
-.content { padding: 0 10px 14px 10px; }
-.row { background:white; border-radius:10px; padding:8px 11px; margin-bottom:6px; box-shadow:0 1px 3px rgba(0,0,0,0.08); position:relative; }
-.row.next { border:3px solid #1a1a1a; box-shadow:0 4px 14px rgba(0,0,0,0.35); transform:scale(1.015); }
-.nextbadge { display:inline-block; font-size:0.66rem; font-weight:800; color:#fff; background:#1a1a1a; letter-spacing:0.04em; margin-bottom:6px; padding:3px 9px; border-radius:5px; text-transform:uppercase; }
-.row.domicile { border-left:4px solid #1a1a1a; }
-.row.exterieur { border-left:4px solid #b3b3b3; }
-.row-top { display:flex; align-items:center; justify-content:space-between; gap:6px; margin-top:4px; }
-.journee { font-weight:800; font-size:0.72rem; color:#999; white-space:nowrap; min-width:22px; }
-.adversaire { font-size:0.87rem; font-weight:600; background:#ececec; color:#1a1a1a; padding:2px 7px; border-radius:6px; line-height:1.4; flex:1; margin:0 6px; text-align:center; }
-.advbadge { display:flex; flex:1; margin:0 6px 0 0; border-radius:6px; overflow:hidden; font-size:0.82rem; font-weight:600; }
-.advname { background:#ececec; color:#1a1a1a; padding:2px 8px; flex:1; text-align:left; }
-.advrank { background:#1a1a1a; color:#fff; padding:2px 8px; text-align:center; white-space:nowrap; min-width:44px; flex-shrink:0; }
-.dloc { font-size:0.68rem; color:#888; white-space:nowrap; font-weight:600; }
-.venue { font-size:0.74rem; margin-top:5px; font-style:italic; }
-.venue.domicile { color:#1a1a1a; font-weight:400; }
-.venue.exterieur { color:#888; font-weight:400; }
-.venue.aconfirmer { color:#aaa; font-style:italic; }
-.row-bottom { display:flex; align-items:center; justify-content:space-between; gap:6px; margin-top:4px; }
-.row-date { display:flex; align-items:center; justify-content:space-between; gap:6px; }
-.meta { font-size:0.73rem; color:#777; }
-.meta a.fflink { color:#1a1a1a; text-decoration:none; font-weight:600; }
-.pill { display:inline-block; min-width:94px; text-align:center; padding:4px 10px; border-radius:6px; font-size:0.76rem; font-weight:700; white-space:nowrap; box-sizing:border-box; }
-.score.win { background:#1a1a1a; color:#ffffff; }
-.score.loss { background:#e2e2e2; color:#1a1a1a; }
-.statut.joue { background:#1a1a1a; color:#fff; }
-.statut.confirme { background:#cfcfcf; color:#1a1a1a; }
-.statut.aconfirmer { background:#eee; color:#999; }
-.section-title { font-size:0.78rem; font-weight:700; color:#999; margin:16px 2px 6px 2px; padding-top:10px; border-top:1px dashed #ccc; }
-.tbd-group .row { opacity:0.65; }
-.classement-group { background:white; border-radius:10px; overflow:hidden; box-shadow:0 1px 3px rgba(0,0,0,0.08); }
-.crow { display:flex; align-items:center; gap:8px; padding:7px 11px; border-bottom:1px solid #f0f0f0; font-size:0.82rem; }
-.crow:last-child { border-bottom:none; }
-.crow.smuc { background:#1a1a1a; color:#fff; font-weight:700; }
-.crank { font-weight:800; color:#999; min-width:26px; }
-.crow.smuc .crank { color:#ccc; }
-.cteam { flex:1; }
-.cpts { font-weight:700; white-space:nowrap; }
-footer { text-align:center; font-size:0.68rem; color:#999; margin-top:14px; padding-bottom:12px; }
-footer a { color:#999; }
-</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800&family=Barlow:wght@400;500;600;700&family=Graduate&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+
 </head>
 <body>
-<div class="replay-banner"><a href="https://www.twitch.tv/videos/2943458890" target="_blank">📺 Replay dernier match <span class="banner-link">sur Twitch →</span></a></div>
-<div class="hero">
-  <img src="logo.jpg" alt="Logo SMUC Handball">
-  <div class="hero-text">
-    <h1>SMUC Handball<br>U15 Pré-Excellence</h1>
-    <div class="updated">Bilan : 5 victoires, 1 défaite<br>Forme : ✅✅❌✅✅<br><em>Mise à jour : 12/12/2026 à 16h00</em></div>
-    <div class="herolinks"><a href="#classement">🏆 Voir le classement</a> <a href="smuc-handball/">🏐 Autres équipes</a> <a href="#" onclick="navigator.share ? navigator.share({title: 'SMUC Handball U15', url: location.href}) : window.open('https://wa.me/?text=' + encodeURIComponent('SMUC Handball U15 - ' + location.href)); return false;">📤 Partager</a></div>
-  </div>
-</div>
-<div class="content">
-<div class="row exterieur">
-  
-  <div class="row-date">
-    <span class="meta">sam 26/09/2026 16h30 <a href="https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u15-masculins-departementale-32727/poule-196328/rencontre-2719550/" target="_blank" class="fflink">↗</a></span>
-  </div>
-  <div class="row-top">
-    <span class="advbadge"><span class="advname">Cauz Handball</span><span class="advrank">#4</span></span>
-    <span class="pill score win"><span>✅ </span><span>20 - </span><span>25</span></span>
-  </div>
-  <div class="venue exterieur">⚪ Les 16 Fontaines, Boulevard De La Tuilerie, 83640 St Zacharie</div>
-</div>
-<div class="row exterieur">
-  
-  <div class="row-date">
-    <span class="meta">sam 03/10/2026 13h00 <a href="https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u15-masculins-departementale-32727/poule-196328/rencontre-2719553/" target="_blank" class="fflink">↗</a></span>
-  </div>
-  <div class="row-top">
-    <span class="advbadge"><span class="advname">Istres Provence Handball</span><span class="advrank">#8</span></span>
-    <span class="pill score win"><span>✅ </span><span>19 - </span><span>40</span></span>
-  </div>
-  <div class="venue exterieur">⚪ Bernard Bardin, Rue Du Stade, 13800 Istres</div>
-</div>
-<div class="row exterieur">
-  
-  <div class="row-date">
-    <span class="meta">dim 11/10/2026 14h15 <a href="https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u15-masculins-departementale-32727/poule-196328/rencontre-2719559/" target="_blank" class="fflink">↗</a></span>
-  </div>
-  <div class="row-top">
-    <span class="advbadge"><span class="advname">Chateauneuf Handball  🚨</span><span class="advrank">#1</span></span>
-    <span class="pill score loss"><span>❌ </span><span>27 - </span><span>22</span></span>
-  </div>
-  <div class="venue exterieur">⚪ La Plaine Des Sports, RN 568, 13220 Chateauneuf Les Martigues</div>
-</div>
-<div class="row domicile">
-  
-  <div class="row-date">
-    <span class="meta">dim 08/11/2026 11h00 <a href="https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u15-masculins-departementale-32727/poule-196328/rencontre-2719562/" target="_blank" class="fflink">↗</a></span>
-  </div>
-  <div class="row-top">
-    <span class="advbadge"><span class="advname">Pays Aubagne Handball 1</span><span class="advrank">#10</span></span>
-    <span class="pill score win"><span>✅ </span><span>50</span><span> - 24</span></span>
-  </div>
-  <div class="venue domicile">⚫ Gymnase des Caillols, 66 rue de la Sariette, 13012 Marseille</div>
-</div>
-<div class="row exterieur">
-  
-  <div class="row-date">
-    <span class="meta">sam 14/11/2026 17h30 <a href="https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u15-masculins-departementale-32727/poule-196328/rencontre-2719571/" target="_blank" class="fflink">↗</a></span>
-  </div>
-  <div class="row-top">
-    <span class="advbadge"><span class="advname">Handball Club Senassais</span><span class="advrank">#6</span></span>
-    <span class="pill score win"><span>✅ </span><span>21 - </span><span>30</span></span>
-  </div>
-  <div class="venue exterieur">⚪ Gymnase de la Capelette, 121 avenue des Jardins, 13560 Senas</div>
-</div>
-<div class="row domicile">
-  
-  <div class="row-date">
-    <span class="meta">sam 28/11/2026 16h00 <a href="https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u15-masculins-departementale-32727/poule-196328/rencontre-2719572/" target="_blank" class="fflink">↗</a></span>
-  </div>
-  <div class="row-top">
-    <span class="advbadge"><span class="advname">APHB Eyguieres Club</span><span class="advrank">#3</span></span>
-    <span class="pill score win"><span>✅ </span><span>44</span><span> - 35</span></span>
-  </div>
-  <div class="venue domicile">⚫ Gymnase des Caillols, 66 rue de la Sariette, 13012 Marseille</div>
-</div>
-<div class="row exterieur">
-  
-  <div class="row-date">
-    <span class="meta">sam 05/12/2026 17h00</span>
-  </div>
-  <div class="row-top">
-    <span class="advbadge"><span class="advname">Handball Club Fosseen</span><span class="advrank">#7</span></span>
-    <span class="pill statut confirme">Confirmé</span>
-  </div>
-  <div class="venue exterieur">⚪ Salle Jonquière, Bd de Mègle, 13270 Fos-sur-Mer</div>
-</div>
-<div class="row domicile">
-  
-  <div class="row-date">
-    <span class="meta">sam 12/12/2026 16h00</span>
-  </div>
-  <div class="row-top">
-    <span class="advbadge"><span class="advname">ASPTT Marseille</span><span class="advrank">#9</span></span>
-    <span class="pill statut confirme">Confirmé</span>
-  </div>
-  <div class="venue domicile">⚫ Gymnase des Caillols, 66 rue de la Sariette, 13012 Marseille</div>
-</div>
-<div class="row exterieur">
-  
-  <div class="row-date">
-    <span class="meta">sam 09/01/2027 15h30 <a href="https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u15-masculins-departementale-32727/poule-196328/rencontre-2719587/" target="_blank" class="fflink">↗</a></span>
-  </div>
-  <div class="row-top">
-    <span class="advbadge"><span class="advname">PAUC</span><span class="advrank">#5</span></span>
-    <span class="pill statut confirme">Confirmé</span>
-  </div>
-  <div class="venue exterieur">⚪ Val de l'Arc, 33 Chemin des Infirmeries, 13100 Aix-en-Provence</div>
-</div>
-<div class="row domicile">
-  
-  <div class="row-date">
-    <span class="meta">dim 17/01/2027 11h00 <a href="https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u15-masculins-departementale-32727/poule-196328/rencontre-2719595/" target="_blank" class="fflink">↗</a></span>
-  </div>
-  <div class="row-top">
-    <span class="advbadge"><span class="advname">CAUZ Handball</span><span class="advrank">#4</span></span>
-    <span class="pill statut confirme">Confirmé</span>
-  </div>
-  <div class="venue domicile">⚫ Gymnase Jean Bouin, 65 avenue Clot Bey, 13008 Marseille</div>
-</div>
-<div class="row domicile">
-  
-  <div class="row-date">
-    <span class="meta">dim 24/01/2027 14h00 <a href="https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u15-masculins-departementale-32727/poule-196328/rencontre-2719598/" target="_blank" class="fflink">↗</a></span>
-  </div>
-  <div class="row-top">
-    <span class="advbadge"><span class="advname">Istres Provence Handball</span><span class="advrank">#8</span></span>
-    <span class="pill statut confirme">Confirmé</span>
-  </div>
-  <div class="venue domicile">⚫ Gymnase des Caillols, 66 rue de la Sariette, 13012 Marseille</div>
-</div>
-<div class="section-title">📋 Matchs à venir (date non confirmée)</div>
-<div class="tbd-group">
-<div class="row domicile">
-  
-  <div class="row-date">
-    <span class="meta">Date à confirmer</span>
-  </div>
-  <div class="row-top">
-    <span class="advbadge"><span class="advname">Chateauneuf Handball  🚨</span><span class="advrank">#1</span></span>
-    <span class="pill statut aconfirmer">À confirmer</span>
-  </div>
-  <div class="venue aconfirmer">⚪ Lieu à confirmer</div>
-</div>
-<div class="row exterieur">
-  
-  <div class="row-date">
-    <span class="meta">Date à confirmer</span>
-  </div>
-  <div class="row-top">
-    <span class="advbadge"><span class="advname">Pays Aubagne Handball 1</span><span class="advrank">#10</span></span>
-    <span class="pill statut aconfirmer">À confirmer</span>
-  </div>
-  <div class="venue aconfirmer">⚪ Lieu à confirmer</div>
-</div>
-<div class="row domicile">
-  
-  <div class="row-date">
-    <span class="meta">Date à confirmer</span>
-  </div>
-  <div class="row-top">
-    <span class="advbadge"><span class="advname">Handball Club Senassais</span><span class="advrank">#6</span></span>
-    <span class="pill statut aconfirmer">À confirmer</span>
-  </div>
-  <div class="venue aconfirmer">⚪ Lieu à confirmer</div>
-</div>
-<div class="row exterieur">
-  
-  <div class="row-date">
-    <span class="meta">Date à confirmer</span>
-  </div>
-  <div class="row-top">
-    <span class="advbadge"><span class="advname">APHB Eyguieres Club</span><span class="advrank">#3</span></span>
-    <span class="pill statut aconfirmer">À confirmer</span>
-  </div>
-  <div class="venue aconfirmer">⚪ Lieu à confirmer</div>
-</div>
-<div class="row domicile">
-  
-  <div class="row-date">
-    <span class="meta">Date à confirmer</span>
-  </div>
-  <div class="row-top">
-    <span class="advbadge"><span class="advname">Handball Club Fosseen</span><span class="advrank">#7</span></span>
-    <span class="pill statut aconfirmer">À confirmer</span>
-  </div>
-  <div class="venue aconfirmer">⚪ Lieu à confirmer</div>
-</div>
-<div class="row exterieur">
-  
-  <div class="row-date">
-    <span class="meta">Date à confirmer</span>
-  </div>
-  <div class="row-top">
-    <span class="advbadge"><span class="advname">ASPTT Marseille</span><span class="advrank">#9</span></span>
-    <span class="pill statut aconfirmer">À confirmer</span>
-  </div>
-  <div class="venue aconfirmer">⚪ Lieu à confirmer</div>
-</div>
-<div class="row domicile">
-  
-  <div class="row-date">
-    <span class="meta">Date à confirmer</span>
-  </div>
-  <div class="row-top">
-    <span class="advbadge"><span class="advname">PAUC</span><span class="advrank">#5</span></span>
-    <span class="pill statut aconfirmer">À confirmer</span>
-  </div>
-  <div class="venue aconfirmer">⚪ Lieu à confirmer</div>
-</div>
-</div>
-<div class="section-title" id="classement">🏆 Classement du championnat</div>
-<div class="classement-group">
-<div class="crow"><span class="crank">#1</span><span class="cteam">Chateauneuf Handball</span><span class="cpts">18 pts</span></div><div class="crow smuc"><span class="crank">#2</span><span class="cteam">SMUC Handball</span><span class="cpts">16 pts</span></div><div class="crow"><span class="crank">#3</span><span class="cteam">APHB Eyguieres Club</span><span class="cpts">14 pts</span></div><div class="crow"><span class="crank">#4</span><span class="cteam">Provence Aix Universite Club Handball</span><span class="cpts">12 pts</span></div><div class="crow"><span class="crank">#5</span><span class="cteam">CAUZ Handball</span><span class="cpts">12 pts</span></div><div class="crow"><span class="crank">#6</span><span class="cteam">Handball Club Senassais</span><span class="cpts">12 pts</span></div><div class="crow"><span class="crank">#7</span><span class="cteam">Handball Club Fosseen</span><span class="cpts">9 pts</span></div><div class="crow"><span class="crank">#8</span><span class="cteam">Pays Aubagne Handball 1</span><span class="cpts">8 pts</span></div><div class="crow"><span class="crank">#9</span><span class="cteam">Istres Provence Handball</span><span class="cpts">8 pts</span></div><div class="crow"><span class="crank">#10</span><span class="cteam">ASPTT Marseille</span><span class="cpts">7 pts</span></div>
-</div>
-<footer>Suivi automatique des matchs</footer>
-</div>
+
+<header class="hub-head">
+  <img src="logo.jpg" alt="" width="88" height="88">
+  <div><h1>SMUC Handball</h1><p>Les matchs des équipes jeunes, du prochain au plus lointain.</p></div>
+</header>
+<main>
+  <ol class="hub"><li class="h-card" data-slug="u13-preexcellence"><a href="u13-preexcellence/"><span class="h-head"><span class="h-team">U13 Pré-Excellence</span><span class="h-rank">7<sup>e</sup>/10</span></span><p class="h-next" data-ts="1799501400"><span class="h-date">Sam. 9 janv. <b>14h30</b></span><span class="h-opp">chez Provence Aix Université</span><span class='h-place'>à Aix en Provence</span></p><p class="h-last">Dernier : <span class="score score-V score-inline"><b>28</b><span>23</span></span> chez Rognac Velaux Coudoux</p></a></li><li class="h-card" data-slug="u15-preexcellence"><a href="u15-preexcellence/"><span class="h-head"><span class="h-team">U15 Pré-Excellence</span><span class="h-rank">2<sup>e</sup>/10</span></span><p class="h-next" data-ts="1799505000"><span class="h-date">Sam. 9 janv. <b>15h30</b></span><span class="h-opp">chez Provence Aix Université</span><span class='h-place'>à Aix en Provence</span></p><p class="h-last">Dernier : <span class="score score-V score-inline"><b>30</b><span>23</span></span> contre ASPTT Marseille</p></a></li><li class="h-card" data-slug="u18-standard"><a href="u18-standard/"><span class="h-head"><span class="h-team">U18 Standard</span><span class="h-rank">5<sup>e</sup>/9</span></span><p class="h-next" data-ts="1799514000"><span class="h-date">Sam. 9 janv. <b>18h</b></span><span class="h-opp">contre Allauch 2</span><span class='h-place'>à domicile</span></p><p class="h-last">Dernier : <span class="score score-V score-inline"><b>40</b><span>25</span></span> chez Athletic La Ciotat 2</p></a></li><li class="h-card" data-slug="u15-interdep"><a href="u15-interdep/"><span class="h-head"><span class="h-team">U15 Inter-Départemental</span><span class="h-rank">8<sup>e</sup>/8</span></span><p class="h-next" data-ts="1799568000"><span class="h-date">Dim. 10 janv. <b>9h</b></span><span class="h-opp">contre Côte Bleue</span><span class='h-place'>à domicile</span></p><p class="h-last">Dernier : <span class="score score-V score-inline"><b>25</b><span>15</span></span> contre CS Marseille Provence HB</p></a></li><li class="h-card" data-slug="u18-interdep"><a href="u18-interdep/"><span class="h-head"><span class="h-team">U18 Inter-Départemental</span><span class="h-rank">1<sup>er</sup>/7</span></span><p class="h-next" data-ts="1799575200"><span class="h-date">Dim. 10 janv. <b>11h</b></span><span class="h-opp">chez Pertuis</span><span class='h-place'>à Pertuis</span></p><p class="h-last">Dernier : <span class="score score-V score-inline"><b>24</b><span>19</span></span> contre Châteauneuf</p></a></li><li class="h-card" data-slug="u13-standard"><a href="u13-standard/"><span class="h-head"><span class="h-team">U13 Standard</span><span class="h-rank">6<sup>e</sup>/6</span></span><p class="h-next"><span class="h-date">Pas de match programmé</span></p><p class="h-last">Dernier : <span class="score score-D score-inline"><b>9</b><span>18</span></span> contre Athletic La Ciotat 2</p></a></li></ol>
+</main>
+<footer class="foot"><p>Mis à jour le 20 déc. à 12h28. Source : FFHandball.</p></footer>
+<script src="assets/app.js" defer></script>
 </body>
 </html>

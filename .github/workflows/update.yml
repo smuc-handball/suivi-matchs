@@ -1,0 +1,69 @@
+name: Mise à jour quotidienne
+
+on:
+  schedule:
+    # GitHub ne connaît que l'heure UTC : on planifie 16h et 17h UTC,
+    # et l'étape « heure » ne garde que le passage qui tombe à 18h à Paris
+    # (17h UTC en hiver, 16h UTC en été).
+    - cron: "0 16,17 * * *"
+  workflow_dispatch: {}   # bouton « Run workflow » pour lancer à la main
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Heure de Paris
+        id: clock
+        run: |
+          h=$(TZ=Europe/Paris date +%H)
+          echo "Il est ${h}h à Paris"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$h" = "18" ]; then
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "go=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.clock.outputs.go == 'true'
+
+      - uses: actions/setup-python@v5
+        if: steps.clock.outputs.go == 'true'
+        with:
+          python-version: "3.12"
+
+      - name: Collecte FFHandball
+        id: fetch
+        if: steps.clock.outputs.go == 'true'
+        continue-on-error: true   # on publie quand même ce qui a marché
+        run: python scripts/fetch.py
+
+      - name: Génération du site
+        if: steps.clock.outputs.go == 'true'
+        run: python scripts/build.py
+
+      - name: Publication
+        if: steps.clock.outputs.go == 'true'
+        run: |
+          git config user.name "smuc-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Rien à publier."
+          else
+            git commit -qm "MAJ matchs $(TZ=Europe/Paris date '+%d/%m %Hh%M')"
+            git push
+          fi
+
+      - name: Signaler une erreur de collecte
+        if: steps.fetch.outcome == 'failure'
+        run: |
+          echo "::error::La collecte FFHandball a échoué pour au moins une équipe (voir data/meta.json). Les dernières données ont été conservées."
+          exit 1

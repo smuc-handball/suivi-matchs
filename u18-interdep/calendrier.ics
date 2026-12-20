@@ -1,0 +1,115 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//SMUC Handball//suivi-matchs//FR
+X-WR-CALNAME:SMUC U18 Inter-Départemental
+X-WR-TIMEZONE:Europe/Paris
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+BEGIN:VEVENT
+UID:smuc-2672704@suivi-matchs
+DTSTAMP:20261220T113318Z
+DTSTART:20260906T081500Z
+DTEND:20260906T094500Z
+SUMMARY:SMUC U18 Inter-Dép @ Pays Aubagne (14-15)
+LOCATION:
+URL:https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u18-masculins-departementale-32719/poule-192363/rencontre-2672704/
+END:VEVENT
+BEGIN:VEVENT
+UID:smuc-2672707@suivi-matchs
+DTSTAMP:20261220T113318Z
+DTSTART:20260906T081500Z
+DTEND:20260906T094500Z
+SUMMARY:SMUC U18 Inter-Dép vs Athletic La Ciotat (6-13)
+LOCATION:
+URL:https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u18-masculins-departementale-32719/poule-192363/rencontre-2672707/
+END:VEVENT
+BEGIN:VEVENT
+UID:smuc-2672710@suivi-matchs
+DTSTAMP:20261220T113318Z
+DTSTART:20260906T081500Z
+DTEND:20260906T094500Z
+SUMMARY:SMUC U18 Inter-Dép vs CS Marseille Provence HB (10-11)
+LOCATION:
+URL:https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u18-masculins-departementale-32719/poule-192363/rencontre-2672710/
+END:VEVENT
+BEGIN:VEVENT
+UID:smuc-2672713@suivi-matchs
+DTSTAMP:20261220T113318Z
+DTSTART:20260906T081500Z
+DTEND:20260906T094500Z
+SUMMARY:SMUC U18 Inter-Dép vs ASPTT Marseille (14-13)
+LOCATION:
+URL:https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u18-masculins-departementale-32719/poule-192363/rencontre-2672713/
+END:VEVENT
+BEGIN:VEVENT
+UID:smuc-2719361@suivi-matchs
+DTSTAMP:20261220T113318Z
+DTSTART:20260927T080000Z
+DTEND:20260927T093000Z
+SUMMARY:SMUC U18 Inter-Dép vs Pertuis (38-28)
+LOCATION:GYMNASE DES CAILLOLS\, 66  RUE DE LA SARIETTE\, 13012 MARSEILLE 12e
+URL:https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u18-masculins-departementale-32719/poule-196315/rencontre-2719361/
+END:VEVENT
+BEGIN:VEVENT
+UID:smuc-2719366@suivi-matchs
+DTSTAMP:20261220T113318Z
+DTSTART:20261010T180000Z
+DTEND:20261010T193000Z
+SUMMARY:SMUC U18 Inter-Dép @ Martigues (38-22)
+LOCATION:
+URL:https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u18-masculins-departementale-32719/poule-196315/rencontre-2719366/
+END:VEVENT
+BEGIN:VEVENT
+UID:smuc-2719370@suivi-matchs
+DTSTAMP:20261220T113318Z
+DTSTART:20261108T120000Z
+DTEND:20261108T133000Z
+SUMMARY:SMUC U18 Inter-Dép vs Arlesien (55-20)
+LOCATION:GYMNASE DES CAILLOLS\, 66  RUE DE LA SARIETTE\, 13012 MARSEILLE 12e
+URL:https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u18-masculins-departementale-32719/poule-196315/rencontre-2719370/
+END:VEVENT
+BEGIN:VEVENT
+UID:smuc-2719376@suivi-matchs
+DTSTAMP:20261220T113318Z
+DTSTART:20261129T140000Z
+DTEND:20261129T153000Z
+SUMMARY:SMUC U18 Inter-Dép @ CCS Port de Bouc (33-31)
+LOCATION:
+URL:https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u18-masculins-departementale-32719/poule-196315/rencontre-2719376/
+END:VEVENT
+BEGIN:VEVENT
+UID:smuc-2719379@suivi-matchs
+DTSTAMP:20261220T113318Z
+DTSTART:20261206T140000Z
+DTEND:20261206T153000Z
+SUMMARY:SMUC U18 Inter-Dép vs Châteauneuf (24-19)
+LOCATION:GYMNASE DES CAILLOLS\, 66  RUE DE LA SARIETTE\, 13012 MARSEILLE 12e
+URL:https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u18-masculins-departementale-32719/poule-196315/rencontre-2719379/
+END:VEVENT
+BEGIN:VEVENT
+UID:smuc-2719389@suivi-matchs
+DTSTAMP:20261220T113318Z
+DTSTART:20270110T100000Z
+DTEND:20270110T113000Z
+SUMMARY:SMUC U18 Inter-Dép @ Pertuis
+LOCATION:VERDUN OUEST\, AVENUE DE VERDUN\, 84120 PERTUIS
+URL:https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u18-masculins-departementale-32719/poule-196315/rencontre-2719389/
+END:VEVENT
+BEGIN:VEVENT
+UID:smuc-2719394@suivi-matchs
+DTSTAMP:20261220T113318Z
+DTSTART:20270116T170000Z
+DTEND:20270116T183000Z
+SUMMARY:SMUC U18 Inter-Dép vs Martigues
+LOCATION:JEAN BOUIN\, 65  AVENUE CLOT BEY\, 13008 MARSEILLE 8e
+URL:https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u18-masculins-departementale-32719/poule-196315/rencontre-2719394/
+END:VEVENT
+BEGIN:VEVENT
+UID:smuc-2719398@suivi-matchs
+DTSTAMP:20261220T113318Z
+DTSTART:20270124T100000Z
+DTEND:20270124T113000Z
+SUMMARY:SMUC U18 Inter-Dép @ Arlesien
+LOCATION:LOUIS BRUN\, Avenue Louis vissac\, 13200 ARLES
+URL:https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u18-masculins-departementale-32719/poule-196315/rencontre-2719398/
+END:VEVENT
+END:VCALENDAR

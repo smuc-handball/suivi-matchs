@@ -1,0 +1,18 @@
+{
+  "season": "2026-2027",
+  "season_path": "/competitions/saison-2026-2027-22/departemental",
+  "club_match": "SMUC",
+  "competitions": {
+    "u13": { "slug": "u13-masculins-departementale-32744", "any_equipe": "2182475" },
+    "u15": { "slug": "u15-masculins-departementale-32727", "any_equipe": "2182267" },
+    "u18": { "slug": "u18-masculins-departementale-32719", "any_equipe": "2181756" }
+  },
+  "teams": [
+    { "slug": "u13-preexcellence", "short": "U13 PE",       "name": "U13 Pré-Excellence",  "competition": "u13", "poule": "196357", "equipe": "2182475" },
+    { "slug": "u13-standard",      "short": "U13 Std",      "name": "U13 Standard",        "competition": "u13", "poule": "196386", "equipe": "2182772" },
+    { "slug": "u15-preexcellence", "short": "U15 PE",       "name": "U15 Pré-Excellence",  "competition": "u15", "poule": "196328", "equipe": "2182267" },
+    { "slug": "u15-interdep",      "short": "U15 Inter-Dép", "name": "U15 Inter-Départemental", "competition": "u15", "poule": "196343", "equipe": "2182326" },
+    { "slug": "u18-interdep",      "short": "U18 Inter-Dép", "name": "U18 Inter-Départemental", "competition": "u18", "poule": "196315", "equipe": "2182108" },
+    { "slug": "u18-standard",      "short": "U18 Std",      "name": "U18 Standard",        "competition": "u18", "poule": "196242", "equipe": "2181756" }
+  ]
+}

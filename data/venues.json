@@ -1,0 +1,58 @@
+{
+ "2665": {
+  "name": "LOUIS BRUN",
+  "street": "Avenue Louis vissac",
+  "zip": "13200",
+  "city": "ARLES",
+  "lat": "43.66472",
+  "lng": "4.61917"
+ },
+ "2687": {
+  "name": "JEAN BOUIN",
+  "street": "65  AVENUE CLOT BEY",
+  "zip": "13008",
+  "city": "MARSEILLE 8e",
+  "lat": "43.25861",
+  "lng": "5.38403"
+ },
+ "2706": {
+  "name": "RAYMOND LIEUTAUD",
+  "street": "MAS DU BARREAU",
+  "zip": "13430",
+  "city": "EYGUIERES",
+  "lat": "43.68735",
+  "lng": "5.03441"
+ },
+ "2721": {
+  "name": "VERDUN OUEST",
+  "street": "AVENUE DE VERDUN",
+  "zip": "84120",
+  "city": "PERTUIS",
+  "lat": "43.695",
+  "lng": "5.51139"
+ },
+ "3394": {
+  "name": "GYMNASE DES CAILLOLS",
+  "street": "66  RUE DE LA SARIETTE",
+  "zip": "13012",
+  "city": "MARSEILLE 12e",
+  "lat": "43.30699",
+  "lng": "5.44857"
+ },
+ "4286": {
+  "name": "VAL DE L'ARC",
+  "street": "33 , CHEMIN DES INFIRMERIES",
+  "zip": "13100",
+  "city": "AIX EN PROVENCE",
+  "lat": "43.51136",
+  "lng": "5.46487"
+ },
+ "6952": {
+  "name": "GYMNASE MUNICIPAL GRAND JAS",
+  "street": "RUE DU GRAND JAS",
+  "zip": "13220",
+  "city": "CHATEAUNEUF LES MARTIGUES",
+  "lat": "43.38139",
+  "lng": "5.16667"
+ }
+}

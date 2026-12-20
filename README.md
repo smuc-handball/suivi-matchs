@@ -1,0 +1,66 @@
+# SMUC Handball : suivi des matchs des équipes jeunes
+
+Site : **https://smuc-handball.github.io/suivi-matchs/**
+
+Calendrier, résultats et classement des 6 équipes jeunes du SMUC Handball (U13, U15, U18), mis à jour automatiquement chaque jour à 18h à partir du site de la FFHandball.
+
+## Ce que propose le site
+
+- **Accueil** : toutes les équipes triées par prochain match (le plus proche en haut).
+- **Une page par équipe**, toutes construites sur le même modèle :
+  - le prochain match, avec un compte à rebours, la salle, un bouton « Itinéraire » vers Google Maps et un bouton « Ajouter à l'agenda » ;
+  - le bilan (rang, points, V-N-D, différence de buts, forme sur les 5 derniers matchs) ;
+  - les matchs à venir, les résultats et le classement complet ;
+  - les matchs du brassage de début de saison, repliés par défaut ;
+  - un **calendrier auquel on peut s'abonner** (`<équipe>/calendrier.ics`) : Google Agenda le relit tout seul.
+- **« Mon équipe »** : l'équipe choisie est mémorisée sur le téléphone et passe en premier sur l'accueil.
+- Mode sombre automatique, installable comme une appli (ajouter à l'écran d'accueil).
+
+## Comment ça marche
+
+```
+FFHandball ──(1x/jour à 18h, GitHub Actions)──> scripts/fetch.py ──> data/*.json
+                                                                        │
+                                              scripts/build.py <────────┘
+                                                     │
+                                      pages HTML + .ics ──> GitHub Pages
+```
+
+| Élément | Rôle |
+|---|---|
+| `config/teams.json` | Liste des équipes suivies (compétition, poule, identifiant FFHandball) |
+| `scripts/fetch.py` | Collecte les données FFHandball → `data/` |
+| `scripts/build.py` | Génère le site à partir de `data/` et `templates/` |
+| `templates/base.html`, `assets/` | Gabarit, styles et petits scripts du site |
+| `data/` | Données collectées (une fiche par équipe, salles en cache, `meta.json`) |
+| `.github/workflows/update.yml` | La tâche planifiée quotidienne |
+
+**Frugalité** : environ 9 requêtes par jour vers la FFHandball (1 page par catégorie, qui contient tous les matchs du club, et 1 page de classement par équipe). Les adresses des salles sont mises en cache. Il n'y a aucun appel à une IA : la tâche ne consomme aucun crédit API, et GitHub Actions est gratuit pour un dépôt public.
+
+**Fiabilité** :
+- si la FFHandball ne répond pas pour une équipe, ses dernières données sont conservées et les autres équipes sont quand même mises à jour ;
+- le passage est alors marqué en échec dans l'onglet *Actions*, et GitHub envoie un e-mail au propriétaire du dépôt ;
+- si un match passe entre deux mises à jour, la page affiche tout seule le match suivant comme « prochain match ».
+
+## Opérations courantes
+
+**Lancer une mise à jour à la main** : onglet *Actions* → « Mise à jour quotidienne » → *Run workflow*.
+
+**Nouvelle phase ou nouvelle saison** : la FFHandball change les identifiants de poule. Il faut mettre à jour `config/teams.json` :
+1. Sur ffhandball.fr, ouvrir la page de la poule de l'équipe.
+2. L'URL a la forme `…/<competition>-<id>/poule-<poule>/…`. Reporter `<competition>-<id>` dans `competitions` et `<poule>` dans l'équipe.
+3. L'identifiant `equipe` est dans le lien de l'équipe sur cette même page (`equipe-<id>`).
+
+**Ajouter ou retirer une équipe** : ajouter ou supprimer une ligne dans `teams` de `config/teams.json`.
+
+**Tester en local** :
+```bash
+python3 scripts/fetch.py && python3 scripts/build.py
+python3 -m http.server   # puis ouvrir http://localhost:8000
+```
+
+## Feuille de route
+
+Voir [CHANGELOG.md](CHANGELOG.md) pour l'historique. Prochaine étape (V2) : déclencher aussi une mise à jour à la fin de chaque match, pour que « prochain match » et le score soient à jour sans attendre 18h.
+
+Données issues de ffhandball.fr. Compilation non officielle.
