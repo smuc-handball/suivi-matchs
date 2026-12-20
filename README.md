@@ -6,14 +6,15 @@ Calendrier, résultats et classement des 6 équipes jeunes du SMUC Handball (U13
 
 ## Ce que propose le site
 
-- **Accueil** : toutes les équipes triées par prochain match (le plus proche en haut).
 - **Une page par équipe**, toutes construites sur le même modèle :
   - le prochain match, avec un compte à rebours, la salle, un bouton « Itinéraire » vers Google Maps et un bouton « Ajouter à l'agenda » ;
   - le bilan (rang, points, V-N-D, différence de buts, forme sur les 5 derniers matchs) ;
   - les matchs à venir, les résultats et le classement complet ;
   - les matchs du brassage de début de saison, repliés par défaut ;
   - un **calendrier auquel on peut s'abonner** (`<équipe>/calendrier.ics`) : Google Agenda le relit tout seul.
-- **« Mon équipe »** : l'équipe choisie est mémorisée sur le téléphone et passe en premier sur l'accueil.
+- **Accueil = choix de l'équipe** : l'équipe choisie est mémorisée sur le téléphone ; les fois suivantes, le site s'ouvre directement dessus (lien « Équipes » pour revenir).
+- **Partager** : envoie le prochain match (date, adversaire, salle, lien) via WhatsApp, SMS…
+- **Bannière « Match en direct sur Twitch »** (U15 Pré-Excellence, chaîne `rodsmuc13008`) : la page vérifie la chaîne uniquement pendant la fenêtre d'un match (30 min avant à 3h après), via decapi.me, sans clé ni crédit.
 - Mode sombre automatique, installable comme une appli (ajouter à l'écran d'accueil).
 
 ## Comment ça marche

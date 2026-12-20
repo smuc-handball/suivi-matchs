@@ -276,7 +276,15 @@ def build_team(team, teams, venues, meta, out):
         qual_html = (f'<details class="block quals"><summary>Brassage '
                      f'<span>{len(qualifs)} matchs de début de saison</span></summary><ol class="matches">{li}</ol></details>')
 
+    live = ""
+    if team.get("twitch"):
+        windows = [[ts(m["date"]) - 1800, ts(m["date"]) + 3 * 3600] for m in main if m["date"]]
+        live = (f'<a class="live" hidden href="https://www.twitch.tv/{e(team["twitch"])}" target="_blank" rel="noopener" '
+                f'data-twitch="{e(team["twitch"])}" data-windows="{e(json.dumps(windows))}">'
+                f'<span class="live-dot" aria-hidden="true"></span>Match en direct sur Twitch</a>')
+
     body = f"""
+{live}
 <header class="top">
   <a class="back" href="../?choisir" data-pick="">Équipes</a>
   <img src="../logo.jpg" alt="SMUC Handball" width="40" height="40">
@@ -349,7 +357,9 @@ def main():
         if p.exists():
             teams_data.append(json.loads(p.read_text(encoding="utf-8")))
     out = ROOT
+    cfg_by_slug = {t["slug"]: t for t in teams}
     for td in teams_data:
+        td["twitch"] = cfg_by_slug.get(td["slug"], {}).get("twitch")
         shutil.rmtree(out / td["slug"] / "ics", ignore_errors=True)
         build_team(td, teams, venues, meta, out)
     build_hub(teams_data, venues, meta, out)

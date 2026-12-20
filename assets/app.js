@@ -51,7 +51,26 @@
   var slug = document.body.dataset.team;
   if (slug) store.set(slug);
 
-  // 5. Partager le match (feuille de partage du téléphone, sinon WhatsApp)
+  // 5. Bannière « en direct » : on interroge Twitch uniquement pendant la fenêtre d'un match
+  var live = document.querySelector(".live[data-twitch]");
+  if (live) {
+    var windows = [];
+    try { windows = JSON.parse(live.dataset.windows); } catch (e) {}
+    var inWindow = function () {
+      var t = Date.now() / 1000;
+      return windows.some(function (w) { return t >= w[0] && t <= w[1]; });
+    };
+    var check = function () {
+      if (!inWindow()) { live.hidden = true; return; }
+      fetch("https://decapi.me/twitch/uptime/" + encodeURIComponent(live.dataset.twitch), { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.text() : ""; })
+        .then(function (txt) { live.hidden = !txt || /offline|error|not found/i.test(txt); })
+        .catch(function () {});
+    };
+    if (inWindow()) { check(); setInterval(check, 120000); }
+  }
+
+  // 6. Partager le match (feuille de partage du téléphone, sinon WhatsApp)
   document.addEventListener("click", function (ev) {
     var b = ev.target.closest("[data-share]");
     if (!b) return;
@@ -60,7 +79,7 @@
     else window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener");
   });
 
-  // 6. Copier le lien d'abonnement au calendrier
+  // 7. Copier le lien d'abonnement au calendrier
   document.querySelectorAll("[data-copy]").forEach(function (b) {
     b.addEventListener("click", function () {
       var label = b.textContent;

@@ -28,6 +28,16 @@ a { color: inherit; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 sup { font-size: .55em; vertical-align: .7em; }
 
+/* ---------- bannière direct Twitch ---------- */
+.live {
+  display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px;
+  background: #d4001a; color: #fff; font: 700 16px var(--body); text-decoration: none;
+}
+.live[hidden] { display: none; }
+.live-dot { width: 10px; height: 10px; border-radius: 50%; background: #fff; animation: blink 1.2s infinite; }
+@keyframes blink { 50% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } }
+
 /* ---------- en-tête équipe ---------- */
 .top { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; border-bottom: 2px solid var(--ink); }
 .top img { border-radius: 8px; background: #fff; }
