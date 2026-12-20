@@ -126,36 +126,48 @@ def story(sheet, m, opp):
     return out
 
 
-def score_svg(sheet, m, width=600, height=170):
+def score_svg(sheet, m, opp="Adversaire", width=600, height=230):
+    """Deux courbes : le score du SMUC et celui de l'adversaire, minute par minute."""
     tl = sheet["timeline"]
-    end = max(tl[-1][0], 1)
-    diffs = [0] + [u - h for _, u, h in tl]
-    times = [0] + [t for t, _, _ in tl] + [end]
-    diffs.append(diffs[-1])
-    top = max(3, max(abs(x) for x in diffs))
-    mid = height / 2
-    k = (height / 2 - 14) / top
-    X = lambda t: round(t / end * width, 1)
-    Y = lambda d: round(mid - d * k, 1)
-    pts = []
-    for i in range(1, len(times)):
-        pts.append(f"{X(times[i])},{Y(diffs[i - 1])}")
-        pts.append(f"{X(times[i])},{Y(diffs[i])}")
-    line = f"0,{Y(0)} " + " ".join(pts)
-    area = f"M0,{mid} L{line.replace(' ', ' L')} L{width},{mid} Z"
+    end = max(round(tl[-1][0]), 1)
+    top = max(tl[-1][1], tl[-1][2], 1)
+    L, R, T, B = 34, 104, 12, 26
+    W, H = width - L - R, height - T - B
+    X = lambda t: round(L + t / end * W, 1)
+    Y = lambda v: round(T + H - v / top * H, 1)
+
+    def steps(idx):
+        pts, prev = [f"{X(0)},{Y(0)}"], 0
+        for t, u, h in tl:
+            v = u if idx == 1 else h
+            if v != prev:
+                pts += [f"{X(t)},{Y(prev)}", f"{X(t)},{Y(v)}"]
+                prev = v
+        pts.append(f"{X(end)},{Y(prev)}")
+        return " ".join(pts)
+
+    grid = []
+    step = 10 if top > 25 else 5
+    for v in range(0, top + 1, step):
+        grid.append(f'<line x1="{L}" y1="{Y(v)}" x2="{L + W}" y2="{Y(v)}" class="g-grid"/>'
+                    f'<text x="{L - 6}" y="{Y(v) + 4}" class="g-lbl" text-anchor="end">{v}</text>')
+    half = end / 2
+    for t in (0, half, end):
+        grid.append(f'<text x="{X(t)}" y="{height - 6}" class="g-lbl" text-anchor="middle">{int(t)} min</text>')
     ht = ""
     if m.get("ht_us") is not None:
-        n = m["ht_us"] + m["ht_them"]
-        if 0 < n < len(tl):
-            xt = X((tl[n - 1][0] + tl[n][0]) / 2)
-            ht = (f'<line x1="{xt}" y1="6" x2="{xt}" y2="{height - 6}" class="g-ht"/>'
-                  f'<text x="{xt + 6}" y="{height - 8}" class="g-lbl">mi-temps</text>')
+        xh = X(half)
+        ht = (f'<line x1="{xh}" y1="{T}" x2="{xh}" y2="{T + H}" class="g-ht"/>'
+              f'<text x="{xh + 6}" y="{T + 12}" class="g-lbl">Mi-temps {m["ht_us"]}-{m["ht_them"]}</text>')
+    fu, fh = tl[-1][1], tl[-1][2]
+    yu, yh = Y(fu), Y(fh)
+    if abs(yu - yh) < 18:
+        mid = (yu + yh) / 2
+        yu, yh = (mid - 9, mid + 9) if fu >= fh else (mid + 9, mid - 9)
+    opp_short = opp if len(opp) <= 13 else opp[:12] + "…"
     return (f'<svg class="graph" viewBox="0 0 {width} {height}" role="img" '
-            f'aria-label="Écart au score au fil du match, de 0 à {diffs[-1]:+d}">'
-            f'<clipPath id="up"><rect x="0" y="0" width="{width}" height="{mid}"/></clipPath>'
-            f'<clipPath id="down"><rect x="0" y="{mid}" width="{width}" height="{mid}"/></clipPath>'
-            f'<path d="{area}" class="g-up" clip-path="url(#up)"/><path d="{area}" class="g-down" clip-path="url(#down)"/>'
-            f'<line x1="0" y1="{mid}" x2="{width}" y2="{mid}" class="g-zero"/>{ht}'
-            f'<polyline points="{line}" class="g-line"/>'
-            f'<text x="6" y="16" class="g-lbl">SMUC devant</text>'
-            f'<text x="6" y="{height - 8}" class="g-lbl">Adversaire devant</text></svg>')
+            f'aria-label="Évolution du score : SMUC {fu}, {opp} {fh}">'
+            f'{"".join(grid)}{ht}'
+            f'<polyline points="{steps(2)}" class="g-them"/><polyline points="{steps(1)}" class="g-us"/>'
+            f'<text x="{L + W + 6}" y="{yu + 5}" class="g-end g-end-us">{fu} SMUC</text>'
+            f'<text x="{L + W + 6}" y="{yh + 5}" class="g-end">{fh} {opp_short}</text></svg>')
