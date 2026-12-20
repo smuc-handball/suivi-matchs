@@ -189,6 +189,12 @@ def share_text(m, v, team):
     return "\n".join(lines)
 
 
+def fav_button(slug, name):
+    return (f'<button class="fav-btn" type="button" data-fav="{slug}" aria-pressed="false" '
+            f'aria-label="Mon équipe : {e(name)}" title="Mon équipe">'
+            f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.8 4.5c2.1 0 3.6 1.1 5.2 3 1.6-1.9 3.1-3 5.2-3 3.8 0 5.9 3.8 4.4 7.2C19.5 16.4 12 21 12 21z"/></svg></button>')
+
+
 def half_time(m):
     if m.get("ht_us") is None or m.get("ht_them") is None:
         return ""
@@ -250,8 +256,8 @@ def neighbours(team):
         rows.append(f'<li><span class="nb-rank">{ordinal(n["rank"])}</span>'
                     f'<span class="nb-txt"><span class="nb-name">{e(court(n["team"]))} <i>{label}</i></span>'
                     f'<span class="nb-info">{info}</span></span></li>')
-    return (f'<section class="block"><h2>Nos voisins au classement</h2>'
-            f'<p class="note nb-note">Journée {num}</p><ul class="nb">{"".join(rows)}</ul></section>')
+    return (f'<section class="block"><h2>La course au classement</h2>'
+            f'<p class="note nb-note">Les équipes juste devant et juste derrière, journée {num}</p><ul class="nb">{"".join(rows)}</ul></section>')
 
 
 def ordinal(n):
@@ -422,8 +428,8 @@ def build_team(team, teams, venues, meta, out):
     body = f"""
 {live}
 <header class="top">
-  <a class="back" href="../?choisir" data-pick="">Équipes</a>
-  <img src="../logo.jpg" alt="SMUC Handball" width="40" height="40">
+  <a class="back" href="../?choisir">Équipes</a>
+  {fav_button(team['slug'], team['name'])}
 </header>
 <main>
   <h1 class="team-title">{e(team['name'])}</h1>
@@ -470,12 +476,12 @@ def build_hub(teams_data, venues, meta, out):
             d = dt(nxt["date"])
             line = (f'<span class="pick-next">Prochain match : {e(date_courte(d))} {heure(d)}, '
                     f'{"contre" if nxt["home"] else "chez"} {e(court(nxt["opponent"]))}</span>')
-        cards.append(f'<li><a class="pick" href="{t["slug"]}/" data-pick="{t["slug"]}">'
-                     f'<span class="pick-name"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.8 4.5c2.1 0 3.6 1.1 5.2 3 1.6-1.9 3.1-3 5.2-3 3.8 0 5.9 3.8 4.4 7.2C19.5 16.4 12 21 12 21z"/></svg>{e(t["name"])}<span class="sr mine-label"> (mon équipe)</span></span>{line}</a></li>')
+        cards.append(f'<li class="pick-row"><a class="pick" href="{t["slug"]}/" data-pick="{t["slug"]}">'
+                     f'<span class="pick-name">{e(t["name"])}</span>{line}</a>{fav_button(t["slug"], t["name"])}</li>')
     body = f"""
 <header class="hub-head">
   <img src="logo.jpg" alt="" width="88" height="88">
-  <div><h1>SMUC Handball</h1><p>Choisis ton équipe. La prochaine fois, le site s'ouvrira directement dessus.</p></div>
+  <div><h1>SMUC Handball</h1><p>Choisis ton équipe. Touche le cœur pour qu'elle s'ouvre directement à chaque visite.</p></div>
 </header>
 <main>
   <ul class="picks">{''.join(cards)}</ul>
@@ -486,11 +492,103 @@ def build_hub(teams_data, venues, meta, out):
         encoding="utf-8")
 
 
+def team_stats(t):
+    main = [m for m in t["matches"] if m["main"] and m["result"]]
+    me = next((x for x in t["standings"] if x["me"]), None)
+    st = [x for x in t["standings"] if x["played"]]
+
+    def rec(ms):
+        return f'{sum(m["result"] == "V" for m in ms)}-{sum(m["result"] == "N" for m in ms)}-{sum(m["result"] == "D" for m in ms)}'
+    ra = rd = None
+    if me and me["played"]:
+        ra = sorted(st, key=lambda x: -(x["gf"] / x["played"])).index(me) + 1
+        rd = sorted(st, key=lambda x: x["ga"] / x["played"]).index(me) + 1
+    halves = [m for m in main if m.get("ht_us") is not None]
+    h1 = h2 = "—"
+    if halves:
+        n = len(halves)
+        f1 = sum(m["ht_us"] for m in halves) / n
+        a1 = sum(m["ht_them"] for m in halves) / n
+        f2 = sum(m["score_us"] - m["ht_us"] for m in halves) / n
+        a2 = sum(m["score_them"] - m["ht_them"] for m in halves) / n
+        h1, h2 = f"{f1:.1f} / {a1:.1f}", f"{f2:.1f} / {a2:.1f}"
+    return {"me": me, "n": len(st), "ra": ra, "rd": rd,
+            "home": rec([m for m in main if m["home"]]), "away": rec([m for m in main if not m["home"]]),
+            "h1": h1, "h2": h2}
+
+
+def build_coach(all_data, venues, meta, out):
+    now = datetime.now(timezone.utc)
+    rows_up, rows_res = [], []
+    allm = []
+    for t in all_data:
+        for m in t["matches"]:
+            if m["main"] and m["date"]:
+                allm.append((dt(m["date"]), t, m))
+    allm.sort(key=lambda x: x[0])
+    for d, t, m in allm:
+        v = venues.get(m["venue"] or "")
+        place = "Domicile" if m["home"] else ("Ext., " + nom(v["city"]) if v else "Extérieur")
+        if not m["result"] and now - timedelta(hours=2) <= d <= now + timedelta(days=35):
+            rows_up.append(f'<tr><td class="c-d">{e(cap1(date_courte(d)))}<b>{heure(d)}</b></td>'
+                           f'<td><span class="c-t">{e(t["short"])}</span> {"contre" if m["home"] else "chez"} {e(court(m["opponent"]))}'
+                           f'<span class="c-p">{e(place)}</span></td></tr>')
+        if m["result"] and now - timedelta(days=21) <= d <= now:
+            ht = f'<span class="c-p">mi-temps {m["ht_us"]}-{m["ht_them"]}</span>' if m.get("ht_us") is not None else ""
+            rows_res.insert(0, f'<tr><td class="c-d">{e(cap1(date_courte(d)))}</td>'
+                               f'<td><span class="c-t">{e(t["short"])}</span> {"contre" if m["home"] else "chez"} {e(court(m["opponent"]))}</td>'
+                               f'<td class="c-s"><span class="score score-{m["result"]} score-inline"><b>{m["score_us"]}</b><span>{m["score_them"]}</span></span>{ht}</td></tr>')
+    dash = []
+    for t in all_data:
+        k = team_stats(t)
+        me = k["me"]
+        if not me:
+            continue
+        dash.append(f'<tr><td class="c-t">{e(t["short"])}</td><td class="n">{me["rank"]}/{k["n"]}</td><td class="n">{me["pts"]}</td>'
+                    f'<td class="n">{me["w"]}-{me["d"]}-{me["l"]}</td><td class="n">{me["diff"]:+d}</td>'
+                    f'<td class="n">{k["ra"] or "—"}</td><td class="n">{k["rd"] or "—"}</td>'
+                    f'<td class="n">{k["home"]}</td><td class="n">{k["away"]}</td>'
+                    f'<td class="n">{k["h1"]}</td><td class="n">{k["h2"]}</td></tr>')
+    empty = '<tr><td colspan="3" class="c-p">Aucun match</td></tr>'
+    body = f"""
+<header class="hub-head">
+  <img src="../logo.jpg" alt="" width="64" height="64">
+  <div><h1>Espace coachs</h1><p>Tous les matchs du club, jeunes et seniors. Page non référencée : ne la partage qu'aux coachs.</p></div>
+</header>
+<main class="coach">
+  <section class="block"><h2>À venir (5 semaines)</h2>
+    <div class="scroll"><table class="table ctable"><tbody>{''.join(rows_up) or empty}</tbody></table></div></section>
+  <section class="block"><h2>Résultats (3 dernières semaines)</h2>
+    <div class="scroll"><table class="table ctable"><tbody>{''.join(rows_res) or empty}</tbody></table></div></section>
+  <section class="block"><h2>Tableau de bord</h2>
+    <div class="scroll"><table class="table dash">
+      <thead><tr><th>Équipe</th><th class="n">Rang</th><th class="n">Pts</th><th class="n">V-N-D</th><th class="n">Diff</th>
+      <th class="n">Rang att.</th><th class="n">Rang déf.</th><th class="n">Dom.</th><th class="n">Ext.</th>
+      <th class="n">1re mi-t.</th><th class="n">2e mi-t.</th></tr></thead>
+      <tbody>{''.join(dash)}</tbody></table></div>
+    <p class="note">Rang att. / déf. : buts marqués / encaissés par match, classés dans la poule. Mi-temps : buts marqués / encaissés en moyenne par période.</p>
+  </section>
+</main>
+<footer class="foot"><p>{updated_line(meta)}. Source : FFHandball.</p></footer>"""
+    out.mkdir(parents=True, exist_ok=True)
+    html_page = page("SMUC Handball, espace coachs", body, 1, "Espace coachs SMUC Handball",
+                     extra_head='<meta name="robots" content="noindex, nofollow">')
+    (out / "index.html").write_text(html_page, encoding="utf-8")
+
+
 def main():
     cfg = json.loads((ROOT / "config" / "teams.json").read_text(encoding="utf-8"))
     venues = json.loads((DATA / "venues.json").read_text(encoding="utf-8"))
     meta = json.loads((DATA / "meta.json").read_text(encoding="utf-8"))
-    teams = cfg["teams"]
+    all_teams = cfg["teams"]
+    teams = [t for t in all_teams if not t.get("coach_only")]
+    all_data = []
+    for t in all_teams:
+        p = DATA / f"{t['slug']}.json"
+        if p.exists():
+            d = json.loads(p.read_text(encoding="utf-8"))
+            d["coach_only"] = bool(t.get("coach_only"))
+            all_data.append(d)
     teams_data = []
     for t in teams:
         p = DATA / f"{t['slug']}.json"
@@ -503,7 +601,13 @@ def main():
         shutil.rmtree(out / td["slug"] / "ics", ignore_errors=True)
         build_team(td, teams, venues, meta, out)
     build_hub(teams_data, venues, meta, out)
-    print(f"Site généré : {len(teams_data)} équipes")
+    if cfg.get("coach_page"):
+        build_coach(all_data, venues, meta, out / cfg["coach_page"])
+    # Les équipes réservées aux coachs n'ont pas de page publique
+    for t in all_teams:
+        if t.get("coach_only"):
+            shutil.rmtree(out / t["slug"], ignore_errors=True)
+    print(f"Site généré : {len(teams_data)} équipes publiques, {len(all_data)} équipes sur la page coachs")
 
 
 if __name__ == "__main__":

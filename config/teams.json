@@ -1,18 +1,116 @@
 {
   "season": "2026-2027",
-  "season_path": "/competitions/saison-2026-2027-22/departemental",
   "club_match": "SMUC",
   "competitions": {
-    "u13": { "slug": "u13-masculins-departementale-32744", "any_equipe": "2182475" },
-    "u15": { "slug": "u15-masculins-departementale-32727", "any_equipe": "2182267" },
-    "u18": { "slug": "u18-masculins-departementale-32719", "any_equipe": "2181756" }
+    "u13": {
+      "slug": "u13-masculins-departementale-32744",
+      "any_equipe": "2182475",
+      "type": "departemental"
+    },
+    "u15": {
+      "slug": "u15-masculins-departementale-32727",
+      "any_equipe": "2182267",
+      "type": "departemental"
+    },
+    "u18": {
+      "slug": "u18-masculins-departementale-32719",
+      "any_equipe": "2181756",
+      "type": "departemental"
+    },
+    "n3": {
+      "slug": "nationale-3-masculine-2026-2027-32502",
+      "any_equipe": "2121899",
+      "type": "national"
+    },
+    "htm": {
+      "slug": "honneur-territorial-masculin-32239",
+      "any_equipe": "2116748",
+      "type": "regional"
+    },
+    "d1": {
+      "slug": "1ere-division-masculine-territoriale-32514",
+      "any_equipe": "2122121",
+      "type": "departemental"
+    }
   },
   "teams": [
-    { "slug": "u13-preexcellence", "short": "U13 PE",       "name": "U13 Pré-Excellence",  "competition": "u13", "poule": "196357", "equipe": "2182475" },
-    { "slug": "u13-standard",      "short": "U13 Std",      "name": "U13 Standard",        "competition": "u13", "poule": "196386", "equipe": "2182772" },
-    { "slug": "u15-preexcellence", "short": "U15 PE",       "name": "U15 Pré-Excellence",  "competition": "u15", "poule": "196328", "equipe": "2182267", "twitch": "rodsmuc13008" },
-    { "slug": "u15-interdep",      "short": "U15 Inter-Dép", "name": "U15 Inter-Départemental", "competition": "u15", "poule": "196343", "equipe": "2182326" },
-    { "slug": "u18-interdep",      "short": "U18 Inter-Dép", "name": "U18 Inter-Départemental", "competition": "u18", "poule": "196315", "equipe": "2182108" },
-    { "slug": "u18-standard",      "short": "U18 Std",      "name": "U18 Standard",        "competition": "u18", "poule": "196242", "equipe": "2181756" }
-  ]
+    {
+      "slug": "u13-preexcellence",
+      "short": "U13 PE",
+      "name": "U13 Pré-Excellence",
+      "competition": "u13",
+      "poule": "196357",
+      "equipe": "2182475"
+    },
+    {
+      "slug": "u13-standard",
+      "short": "U13 Std",
+      "name": "U13 Standard",
+      "competition": "u13",
+      "poule": "196386",
+      "equipe": "2182772"
+    },
+    {
+      "slug": "u15-preexcellence",
+      "short": "U15 PE",
+      "name": "U15 Pré-Excellence",
+      "competition": "u15",
+      "poule": "196328",
+      "equipe": "2182267",
+      "twitch": "rodsmuc13008"
+    },
+    {
+      "slug": "u15-interdep",
+      "short": "U15 Inter-Dép",
+      "name": "U15 Inter-Départemental",
+      "competition": "u15",
+      "poule": "196343",
+      "equipe": "2182326"
+    },
+    {
+      "slug": "u18-interdep",
+      "short": "U18 Inter-Dép",
+      "name": "U18 Inter-Départemental",
+      "competition": "u18",
+      "poule": "196315",
+      "equipe": "2182108"
+    },
+    {
+      "slug": "u18-standard",
+      "short": "U18 Std",
+      "name": "U18 Standard",
+      "competition": "u18",
+      "poule": "196242",
+      "equipe": "2181756"
+    },
+    {
+      "slug": "seniors-n3",
+      "short": "N3",
+      "name": "Seniors N3",
+      "competition": "n3",
+      "poule": "190856",
+      "equipe": "2121899",
+      "coach_only": true
+    },
+    {
+      "slug": "seniors-honneur",
+      "short": "Honneur",
+      "name": "Seniors Honneur Territorial",
+      "competition": "htm",
+      "poule": "190056",
+      "equipe": "2116748",
+      "coach_only": true
+    },
+    {
+      "slug": "seniors-1div",
+      "short": "1re Div.",
+      "name": "Seniors 1re Division Territoriale",
+      "competition": "d1",
+      "poule": "190934",
+      "equipe": "2122121",
+      "coach_only": true
+    }
+  ],
+  "season_root": "/competitions/saison-2026-2027-22",
+  "coach_page": "coachs-k7q2m9xv4t"
 }

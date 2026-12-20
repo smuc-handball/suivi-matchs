@@ -1,4 +1,12 @@
 {
+ "2515": {
+  "name": "JEAN CHRISTOPHE LAFAILLE",
+  "street": "14 AVENUE COMMANDANT DUMONT",
+  "zip": "05000",
+  "city": "GAP",
+  "lat": "44.56788",
+  "lng": "6.08324"
+ },
  "2665": {
   "name": "LOUIS BRUN",
   "street": "Avenue Louis vissac",
@@ -46,6 +54,30 @@
   "city": "AIX EN PROVENCE",
   "lat": "43.51136",
   "lng": "5.46487"
+ },
+ "4510": {
+  "name": "GYMNASE DE MONTAUROUX",
+  "street": "QUARTIER COLLE NOIRE",
+  "zip": "83440",
+  "city": "MONTAUROUX",
+  "lat": "43.59897",
+  "lng": "6.78452"
+ },
+ "4741": {
+  "name": "BOIS DE ST JEAUME",
+  "street": "CHEMIN DE BARNARAC",
+  "zip": "06740",
+  "city": "CHATEAUNEUF GRASSE",
+  "lat": "43.67509",
+  "lng": "6.99327"
+ },
+ "5458": {
+  "name": "COMPLEXE SPORTIF ST MARTIN DU VAR",
+  "street": "RUE PIERRE GRILLI",
+  "zip": "06670",
+  "city": "ST MARTIN DU VAR",
+  "lat": "43.82003",
+  "lng": "7.19279"
  },
  "6952": {
   "name": "GYMNASE MUNICIPAL GRAND JAS",

@@ -79,7 +79,7 @@ def to_int(v):
 
 
 def fetch_competition(cfg, comp):
-    c = get_components(f"{cfg['season_path']}/{comp['slug']}/equipe-{comp['any_equipe']}/")
+    c = get_components(f"{cfg['season_root']}/{comp['type']}/{comp['slug']}/equipe-{comp['any_equipe']}/")
     sel = c["competitions---poule-selector"]
     phases = {p["id"]: p["libelle"] for p in sel["phases"]}
     poules = {p["id"]: {"ext": p["ext_pouleId"], "libelle": p["libelle"], "phase": phases.get(p["phaseId"], "")}
@@ -89,7 +89,7 @@ def fetch_competition(cfg, comp):
 
 def build_team(cfg, team, comp_data, venues):
     comp = cfg["competitions"][team["competition"]]
-    c = get_components(f"{cfg['season_path']}/{comp['slug']}/poule-{team['poule']}/")
+    c = get_components(f"{cfg['season_root']}/{comp['type']}/{comp['slug']}/poule-{team['poule']}/")
     options = c["competitions---poule-selector"]["equipe_options"]
     me = next(o for o in options if o["ext_equipeId"] == team["equipe"])
     my_libelle = me["libelle"]
@@ -135,7 +135,7 @@ def build_team(cfg, team, comp_data, venues):
             "ht_us": ht_us,
             "ht_them": ht_them,
             "venue": r.get("equipementId"),
-            "url": f"{BASE}{cfg['season_path']}/{comp['slug']}/poule-{poule.get('ext')}/rencontre-{r['ext_rencontreId']}/",
+            "url": f"{BASE}{cfg['season_root']}/{comp['type']}/{comp['slug']}/poule-{poule.get('ext')}/rencontre-{r['ext_rencontreId']}/",
             "_poule_ext": poule.get("ext"),
         })
     matches.sort(key=lambda m: m["date"] or "9999")
@@ -148,7 +148,7 @@ def build_team(cfg, team, comp_data, venues):
         vid = m["venue"]
         if vid and vid not in venues and m["result"] is None and (m["date"] or "") >= now[:10]:
             try:
-                rc = get_components(f"{cfg['season_path']}/{comp['slug']}/poule-{m['_poule_ext']}/rencontre-{m['id']}/")
+                rc = get_components(f"{cfg['season_root']}/{comp['type']}/{comp['slug']}/poule-{m['_poule_ext']}/rencontre-{m['id']}/")
                 e = rc["competitions---rencontre-salle"]["equipement"]
                 venues[vid] = {"name": e["libelle"].strip(), "street": (e.get("rue") or "").strip(" ,"),
                                "zip": e.get("codePostal"), "city": e.get("ville"),
@@ -177,7 +177,7 @@ def build_team(cfg, team, comp_data, venues):
             age = datetime.now(timezone.utc) - datetime.fromisoformat(max(prev_dates))
             if age.days < 4:
                 try:
-                    pc = get_components(f"{cfg['season_path']}/{comp['slug']}/poule-{team['poule']}/journee-{cur - 1}/")
+                    pc = get_components(f"{cfg['season_root']}/{comp['type']}/{comp['slug']}/poule-{team['poule']}/journee-{cur - 1}/")
                     rounds[cur - 1] = poule_round(pc.get("competitions---rencontre-list") or {})
                 except Exception as err:  # noqa: BLE001
                     print(f"  journée {cur - 1} non récupérée : {err}", file=sys.stderr)
@@ -198,7 +198,7 @@ def build_team(cfg, team, comp_data, venues):
         "slug": team["slug"], "name": team["name"], "short": team["short"],
         "ffhb_name": my_libelle,
         "phase": poules[final_poule]["phase"], "poule": poules[final_poule]["libelle"],
-        "poule_url": f"{BASE}{cfg['season_path']}/{comp['slug']}/poule-{team['poule']}/",
+        "poule_url": f"{BASE}{cfg['season_root']}/{comp['type']}/{comp['slug']}/poule-{team['poule']}/",
         "standings": standings,
         "rounds": {str(k): v for k, v in sorted(rounds.items())},
         "matches": matches,

@@ -199,13 +199,22 @@ main { padding: 0 16px; }
   display: flex; flex-direction: column; gap: 4px; text-decoration: none;
   padding: 16px 18px; border: 2px solid var(--ink); border-radius: 6px 6px 18px 18px;
 }
-.pick:active, .pick:hover { background: var(--ink); color: var(--paper); }
+.pick:active, .pick:hover { background: var(--soft); }
 .pick-name { font: 400 22px/1.1 var(--display); display: flex; align-items: center; gap: 10px; }
-.heart { display: none; width: 22px; height: 22px; flex: none; fill: #d4001a; }
-.pick.is-mine .heart { display: block; }
-.pick:not(.is-mine) .mine-label { display: none; }
+.pick-row { position: relative; }
+.pick { padding-right: 64px; }
+.pick-row .fav-btn { position: absolute; top: 50%; right: 10px; transform: translateY(-50%); }
+.fav-btn {
+  width: 44px; height: 44px; display: grid; place-items: center; padding: 0; cursor: pointer;
+  background: none; border: none; border-radius: 50%; color: var(--ink);
+}
+.fav-btn svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2; }
+.fav-btn[aria-pressed="true"] svg { fill: #d4001a; stroke: #d4001a; }
+.fav-btn[aria-pressed="true"] { animation: pop .25s ease-out; }
+@keyframes pop { 50% { transform: scale(1.2); } }
+.pick-row .fav-btn[aria-pressed="true"] { animation: none; }
+@media (prefers-reduced-motion: reduce) { .fav-btn { animation: none !important; } }
 .pick-next { font-size: 15px; color: var(--muted); }
-.pick:hover .pick-next, .pick:active .pick-next { color: inherit; }
 
 @media (max-width: 380px) {
   .hide-xs { display: none; }
@@ -213,3 +222,16 @@ main { padding: 0 16px; }
   .next-hour { font-size: 34px; }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+
+/* ---------- espace coachs ---------- */
+.coach { max-width: 100%; }
+.scroll { overflow-x: auto; }
+.ctable td { vertical-align: top; }
+.c-d { white-space: nowrap; color: var(--muted); font-size: 14px; }
+.c-d b { display: block; color: var(--ink); font: 700 16px var(--cond); }
+.c-t { font: 700 16px var(--cond); white-space: nowrap; display: inline-block; margin-right: 4px; }
+.ctable td:last-child { width: 1%; }
+.ctable td:nth-child(2) { width: auto; }
+.c-p { display: block; font-size: 13px; color: var(--muted); }
+.c-s { text-align: right; white-space: nowrap; }
+.dash th, .dash td { white-space: nowrap; }

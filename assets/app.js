@@ -4,26 +4,30 @@
   var KEY = "smuc-equipe";
   var store = {
     get: function () { try { return localStorage.getItem(KEY); } catch (e) { return null; } },
-    set: function (v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+    set: function (v) { try { v ? localStorage.setItem(KEY, v) : localStorage.removeItem(KEY); } catch (e) {} }
   };
 
-  // 1. Accueil : on ouvre directement l'équipe déjà choisie, sauf si on revient pour en changer.
+  // 1. Équipe favorite : choisie explicitement avec le cœur, retirée en le touchant à nouveau.
+  var fav = store.get();
   var picks = document.querySelector(".picks");
-  if (picks) {
-    var saved = store.get();
-    if (saved && location.search.indexOf("choisir") === -1 && document.querySelector('[data-pick="' + saved + '"]')) {
-      location.replace(saved + "/");
-      return;
-    }
-    if (saved) {
-      var mine = picks.querySelector('[data-pick="' + saved + '"]');
-      if (mine) mine.classList.add("is-mine");
-    }
-    picks.addEventListener("click", function (ev) {
-      var a = ev.target.closest("[data-pick]");
-      if (a) store.set(a.dataset.pick);
+  if (picks && fav && location.search.indexOf("choisir") === -1 && document.querySelector('[data-pick="' + fav + '"]')) {
+    location.replace(fav + "/");
+    return;
+  }
+  function paintFav() {
+    document.querySelectorAll("[data-fav]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.fav === fav));
     });
   }
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest("[data-fav]");
+    if (!b) return;
+    ev.preventDefault();
+    fav = fav === b.dataset.fav ? null : b.dataset.fav;
+    store.set(fav);
+    paintFav();
+  });
+  paintFav();
 
   var now = Date.now() / 1000;
   var GRACE = 2 * 3600; // un match reste « prochain » jusqu'à 2h après le coup d'envoi
@@ -54,10 +58,6 @@
     var days = Math.round((day - today) / 864e5);
     el.textContent = s <= 0 ? "en cours" : days === 0 ? "aujourd'hui" : days === 1 ? "demain" : "dans " + days + " jours";
   });
-
-  // 4. Une page équipe visitée devient l'équipe mémorisée
-  var slug = document.body.dataset.team;
-  if (slug) store.set(slug);
 
   // 5. Bannière « en direct » : on interroge Twitch uniquement pendant la fenêtre d'un match
   var live = document.querySelector(".live[data-twitch]");
