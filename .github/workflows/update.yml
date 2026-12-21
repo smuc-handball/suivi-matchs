@@ -6,7 +6,6 @@ on:
     # et l'étape « heure » ne garde que le passage qui tombe à 18h à Paris
     # (17h UTC en hiver, 16h UTC en été).
     - cron: "0 16,17 * * *"
-    - cron: "20 9 * * *"   # TEST 21/12 : 10h20 Paris, à retirer
   workflow_dispatch: {}   # bouton « Run workflow » pour lancer à la main
 
 permissions:
@@ -26,7 +25,7 @@ jobs:
         run: |
           h=$(TZ=Europe/Paris date +%H)
           echo "Il est ${h}h à Paris"
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$h" = "18" ] || [ "$(TZ=Europe/Paris date +%d/%m-%H)" = "21/12-10" ]; then
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$h" = "18" ]; then
             echo "go=true" >> "$GITHUB_OUTPUT"
           else
             echo "go=false" >> "$GITHUB_OUTPUT"
