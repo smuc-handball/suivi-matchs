@@ -33,8 +33,8 @@
       "type": "departemental"
     },
     "u11": {
-      "slug": "u11-masculins-departemental-33245",
-      "any_equipe": "2182842",
+      "slug": "u11-mixtes-departemental-33245",
+      "any_equipe": "2252962",
       "type": "departemental"
     },
     "u11c": {
@@ -71,8 +71,8 @@
       "short": "U11 Std",
       "name": "U11 Standard",
       "competition": "u11",
-      "poule": "196390",
-      "equipe": "2182842"
+      "poule": "204201",
+      "equipe": "2252962"
     },
     {
       "slug": "u11-confirmes",
