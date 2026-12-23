@@ -379,6 +379,25 @@
    "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u15-masculins-departementale-32727/poule-196343/rencontre-2719768/"
   },
   {
+   "id": "2719776",
+   "date": "2027-03-14T15:00:00+01:00",
+   "journee": 13,
+   "phase": "U15 MASCULINS INTER DEP 2026 2027",
+   "poule": "INTER DEP POULE 4",
+   "main": true,
+   "home": true,
+   "opponent": "HANDBALL CLUB ARLESIEN",
+   "opponent_logo": "https://media-logos-clubs.ffhandball.fr/128/2022-07-30-89ecfee5-e3b7-4078-a0f0-5177ae2b82c8.webp",
+   "score_us": null,
+   "score_them": null,
+   "result": null,
+   "ht_us": null,
+   "ht_them": null,
+   "venue": "3394",
+   "fdm": "WAGWHZQ",
+   "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u15-masculins-departementale-32727/poule-196343/rencontre-2719776/"
+  },
+  {
    "id": "2719760",
    "date": null,
    "journee": 9,
@@ -434,25 +453,6 @@
    "venue": "2687",
    "fdm": "WAGXNUO",
    "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u15-masculins-departementale-32727/poule-196343/rencontre-2719772/"
-  },
-  {
-   "id": "2719776",
-   "date": null,
-   "journee": 13,
-   "phase": "U15 MASCULINS INTER DEP 2026 2027",
-   "poule": "INTER DEP POULE 4",
-   "main": true,
-   "home": true,
-   "opponent": "HANDBALL CLUB ARLESIEN",
-   "opponent_logo": "https://media-logos-clubs.ffhandball.fr/128/2022-07-30-89ecfee5-e3b7-4078-a0f0-5177ae2b82c8.webp",
-   "score_us": null,
-   "score_them": null,
-   "result": null,
-   "ht_us": null,
-   "ht_them": null,
-   "venue": null,
-   "fdm": "WAGWHZQ",
-   "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u15-masculins-departementale-32727/poule-196343/rencontre-2719776/"
   },
   {
    "id": "2719780",

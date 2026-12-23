@@ -234,7 +234,7 @@
    },
    {
     "journee": 9,
-    "date": null,
+    "date": "2027-01-10T10:30:00+01:00",
     "home": "CAUZ HANDBALL",
     "away": "ATHLETIC CLUB LA CIOTAT",
     "home_logo": "https://media-logos-clubs.ffhandball.fr/128/2026-09-24-161e24e6-c7f1-400f-9af1-7ef8c6e1e227.webp",
@@ -541,6 +541,25 @@
    "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u13-masculins-departementale-32744/poule-196357/rencontre-2720005/"
   },
   {
+   "id": "2720011",
+   "date": "2027-02-07T09:00:00+01:00",
+   "journee": 12,
+   "phase": "U13 MASCULINS PRE EXCELLENCE 13 2026 2027",
+   "poule": "POULE UNIQUE",
+   "main": true,
+   "home": true,
+   "opponent": "ATHLETIC CLUB LA CIOTAT",
+   "opponent_logo": "https://media-logos-clubs.ffhandball.fr/128/2015-06-27-8cdd5de6-8f85-40b5-b70b-f5e38da711cb.webp",
+   "score_us": null,
+   "score_them": null,
+   "result": null,
+   "ht_us": null,
+   "ht_them": null,
+   "venue": "3394",
+   "fdm": "WAGWIIX",
+   "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u13-masculins-departementale-32744/poule-196357/rencontre-2720011/"
+  },
+  {
    "id": "2720023",
    "date": "2027-03-14T09:30:00+01:00",
    "journee": 14,
@@ -558,25 +577,6 @@
    "venue": "2687",
    "fdm": "WAGWIJJ",
    "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u13-masculins-departementale-32744/poule-196357/rencontre-2720023/"
-  },
-  {
-   "id": "2720011",
-   "date": null,
-   "journee": 12,
-   "phase": "U13 MASCULINS PRE EXCELLENCE 13 2026 2027",
-   "poule": "POULE UNIQUE",
-   "main": true,
-   "home": true,
-   "opponent": "ATHLETIC CLUB LA CIOTAT",
-   "opponent_logo": "https://media-logos-clubs.ffhandball.fr/128/2015-06-27-8cdd5de6-8f85-40b5-b70b-f5e38da711cb.webp",
-   "score_us": null,
-   "score_them": null,
-   "result": null,
-   "ht_us": null,
-   "ht_them": null,
-   "venue": null,
-   "fdm": "WAGWIIX",
-   "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u13-masculins-departementale-32744/poule-196357/rencontre-2720011/"
   },
   {
    "id": "2720014",

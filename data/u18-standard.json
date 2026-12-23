@@ -412,6 +412,25 @@
    "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u18-masculins-departementale-32719/poule-196242/rencontre-2719276/"
   },
   {
+   "id": "2719285",
+   "date": "2027-03-21T14:00:00+01:00",
+   "journee": 15,
+   "phase": "U18 MASCULINS STANDARD 2026 2027",
+   "poule": "POULE UNIQUE",
+   "main": true,
+   "home": true,
+   "opponent": "GARDANNE SIMIANE HANDBALL 2",
+   "opponent_logo": "https://media-logos-clubs.ffhandball.fr/128/2017-07-17-92f39fc7-dfd0-4130-b25f-3dfc18890327.webp",
+   "score_us": null,
+   "score_them": null,
+   "result": null,
+   "ht_us": null,
+   "ht_them": null,
+   "venue": "3394",
+   "fdm": "WAGWHGQ",
+   "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u18-masculins-departementale-32719/poule-196242/rencontre-2719285/"
+  },
+  {
    "id": "2719294",
    "date": "2027-04-11T09:30:00+02:00",
    "journee": 17,
@@ -467,25 +486,6 @@
    "venue": null,
    "fdm": "WAGWHGJ",
    "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u18-masculins-departementale-32719/poule-196242/rencontre-2719278/"
-  },
-  {
-   "id": "2719285",
-   "date": null,
-   "journee": 15,
-   "phase": "U18 MASCULINS STANDARD 2026 2027",
-   "poule": "POULE UNIQUE",
-   "main": true,
-   "home": true,
-   "opponent": "GARDANNE SIMIANE HANDBALL 2",
-   "opponent_logo": "https://media-logos-clubs.ffhandball.fr/128/2017-07-17-92f39fc7-dfd0-4130-b25f-3dfc18890327.webp",
-   "score_us": null,
-   "score_them": null,
-   "result": null,
-   "ht_us": null,
-   "ht_them": null,
-   "venue": null,
-   "fdm": "WAGWHGQ",
-   "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u18-masculins-departementale-32719/poule-196242/rencontre-2719285/"
   },
   {
    "id": "2719288",

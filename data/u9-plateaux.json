@@ -109,6 +109,40 @@
    "ht_them": null,
    "venue": "2695",
    "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/plateau-u9-mixtes-33461/poule-201136/rencontre-2787215/"
+  },
+  {
+   "id": "2835364",
+   "date": "2027-01-17T09:30:00+01:00",
+   "plateau": "U9 MIXTES JANVIER 2027",
+   "main": true,
+   "home": false,
+   "smuc": "Équipe 1",
+   "opponent": "CAUZ HANDBALL 2",
+   "opponent_logo": "https://media-logos-clubs.ffhandball.fr/128/2026-09-24-161e24e6-c7f1-400f-9af1-7ef8c6e1e227.webp",
+   "score_us": null,
+   "score_them": null,
+   "result": null,
+   "ht_us": null,
+   "ht_them": null,
+   "venue": "6957",
+   "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/plateau-u9-mixtes-33461/poule-204615/rencontre-2835364/"
+  },
+  {
+   "id": "2835365",
+   "date": "2027-01-17T09:30:00+01:00",
+   "plateau": "U9 MIXTES JANVIER 2027",
+   "main": true,
+   "home": false,
+   "smuc": "Équipe 2",
+   "opponent": "CAUZ HANDBALL 2",
+   "opponent_logo": "https://media-logos-clubs.ffhandball.fr/128/2026-09-24-161e24e6-c7f1-400f-9af1-7ef8c6e1e227.webp",
+   "score_us": null,
+   "score_them": null,
+   "result": null,
+   "ht_us": null,
+   "ht_them": null,
+   "venue": "6957",
+   "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/plateau-u9-mixtes-33461/poule-204615/rencontre-2835365/"
   }
  ]
 }

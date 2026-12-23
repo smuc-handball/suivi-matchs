@@ -109,6 +109,23 @@
    "ht_them": null,
    "venue": "2530",
    "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u11-mixtes-confirmes-33379/poule-201131/rencontre-2787192/"
+  },
+  {
+   "id": "2834710",
+   "date": null,
+   "plateau": "U11 MIXTES CONFIRMES PLATEAU N°4",
+   "main": true,
+   "home": false,
+   "smuc": "",
+   "opponent": "UNION PAYS D'AIX BOUC HANDBALL",
+   "opponent_logo": "https://media-logos-clubs.ffhandball.fr/128/2025-06-12-a1e9c2a6-0c4a-4b6a-8062-a985b9c05210.webp",
+   "score_us": null,
+   "score_them": null,
+   "result": null,
+   "ht_us": null,
+   "ht_them": null,
+   "venue": null,
+   "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u11-mixtes-confirmes-33379/poule-204588/rencontre-2834710/"
   }
  ]
 }

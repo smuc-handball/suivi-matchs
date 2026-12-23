@@ -536,6 +536,25 @@
    "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/regional/honneur-territorial-masculin-32239/poule-190056/rencontre-2624024/"
   },
   {
+   "id": "2624029",
+   "date": "2027-03-20T20:00:00+01:00",
+   "journee": 18,
+   "phase": "HTM",
+   "poule": "POULE 1",
+   "main": true,
+   "home": true,
+   "opponent": "HANDBALL CLUB TRETSOIS",
+   "opponent_logo": "https://media-logos-clubs.ffhandball.fr/128/2026-06-09-8fdd2841-f95e-418e-83e9-3b626826304c.webp",
+   "score_us": null,
+   "score_them": null,
+   "result": null,
+   "ht_us": null,
+   "ht_them": null,
+   "venue": "3394",
+   "fdm": "WAGQRWH",
+   "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/regional/honneur-territorial-masculin-32239/poule-190056/rencontre-2624029/"
+  },
+  {
    "id": "2624039",
    "date": "2027-04-10T20:00:00+02:00",
    "journee": 20,
@@ -591,25 +610,6 @@
    "venue": null,
    "fdm": "WAGQRVP",
    "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/regional/honneur-territorial-masculin-32239/poule-190056/rencontre-2624011/"
-  },
-  {
-   "id": "2624029",
-   "date": null,
-   "journee": 18,
-   "phase": "HTM",
-   "poule": "POULE 1",
-   "main": true,
-   "home": true,
-   "opponent": "HANDBALL CLUB TRETSOIS",
-   "opponent_logo": "https://media-logos-clubs.ffhandball.fr/128/2026-06-09-8fdd2841-f95e-418e-83e9-3b626826304c.webp",
-   "score_us": null,
-   "score_them": null,
-   "result": null,
-   "ht_us": null,
-   "ht_them": null,
-   "venue": null,
-   "fdm": "WAGQRWH",
-   "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/regional/honneur-territorial-masculin-32239/poule-190056/rencontre-2624029/"
   },
   {
    "id": "2624034",
