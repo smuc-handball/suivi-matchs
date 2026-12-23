@@ -5,75 +5,66 @@ X-WR-CALNAME:SMUC U11 Standard
 X-WR-TIMEZONE:Europe/Paris
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 BEGIN:VEVENT
-UID:smuc-2720985@suivi-matchs
-DTSTAMP:20261223T165435Z
-DTSTART:20260926T120000Z
-DTEND:20260926T133000Z
-SUMMARY:SMUC U11 Std vs Allauch (9-9)
+UID:smuc-2825209@suivi-matchs
+DTSTAMP:20261223T232817Z
+DTSTART:20270109T130000Z
+DTEND:20270109T143000Z
+SUMMARY:SMUC U11 Std vs Cauz
 LOCATION:GYMNASE DES CAILLOLS\, 66  RUE DE LA SARIETTE\, 13012 MARSEILLE 12e
-URL:https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u11-masculins-departemental-33245/poule-196390/rencontre-2720985/
+URL:https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u11-mixtes-departemental-33245/poule-204201/rencontre-2825209/
 END:VEVENT
 BEGIN:VEVENT
-UID:smuc-2720986@suivi-matchs
-DTSTAMP:20261223T165435Z
-DTSTART:20260926T120000Z
-DTEND:20260926T133000Z
-SUMMARY:SMUC U11 Std vs CS Marseille Provence HB 2 (15-2)
+UID:smuc-2825211@suivi-matchs
+DTSTAMP:20261223T232817Z
+DTSTART:20270109T130000Z
+DTEND:20270109T143000Z
+SUMMARY:SMUC U11 Std vs Provence Aix Université 2
 LOCATION:GYMNASE DES CAILLOLS\, 66  RUE DE LA SARIETTE\, 13012 MARSEILLE 12e
-URL:https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u11-masculins-departemental-33245/poule-196390/rencontre-2720986/
+URL:https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u11-mixtes-departemental-33245/poule-204201/rencontre-2825211/
 END:VEVENT
 BEGIN:VEVENT
-UID:smuc-2720991@suivi-matchs
-DTSTAMP:20261223T165435Z
-DTSTART:20261011T110000Z
-DTEND:20261011T123000Z
-SUMMARY:SMUC U11 Std vs Sud Action Marseille (20-22)
+UID:smuc-2825221@suivi-matchs
+DTSTAMP:20261223T232817Z
+DTSTART:20270214T090000Z
+DTEND:20270214T103000Z
+SUMMARY:SMUC U11 Std @ Provence Aix Université 2
+LOCATION:VAL DE L'ARC\, 33 \, CHEMIN DES INFIRMERIES\, 13100 AIX EN PROVENCE
+URL:https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u11-mixtes-departemental-33245/poule-204201/rencontre-2825221/
+END:VEVENT
+BEGIN:VEVENT
+UID:smuc-2825222@suivi-matchs
+DTSTAMP:20261223T232817Z
+DTSTART:20270214T094500Z
+DTEND:20270214T111500Z
+SUMMARY:SMUC U11 Std vs Eguilles Omnisports
+LOCATION:LUCIEN COURNAND\, AVENUE DU DOCTEUR BERTRAND\, 13090 AIX EN PROVENCE
+URL:https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u11-mixtes-departemental-33245/poule-204201/rencontre-2825222/
+END:VEVENT
+BEGIN:VEVENT
+UID:smuc-2825227@suivi-matchs
+DTSTAMP:20261223T232817Z
+DTSTART:20270314T100000Z
+DTEND:20270314T113000Z
+SUMMARY:SMUC U11 Std vs BVHC Peyrollais
 LOCATION:GYMNASE DES CAILLOLS\, 66  RUE DE LA SARIETTE\, 13012 MARSEILLE 12e
-URL:https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u11-masculins-departemental-33245/poule-196390/rencontre-2720991/
+URL:https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u11-mixtes-departemental-33245/poule-204201/rencontre-2825227/
 END:VEVENT
 BEGIN:VEVENT
-UID:smuc-2720997@suivi-matchs
-DTSTAMP:20261223T165435Z
-DTSTART:20261108T090000Z
-DTEND:20261108T103000Z
-SUMMARY:SMUC U11 Std @ Cadolive Bassin Minier (27-17)
-LOCATION:
-URL:https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u11-masculins-departemental-33245/poule-196390/rencontre-2720997/
-END:VEVENT
-BEGIN:VEVENT
-UID:smuc-2721003@suivi-matchs
-DTSTAMP:20261223T165435Z
-DTSTART:20261115T080000Z
-DTEND:20261115T093000Z
-SUMMARY:SMUC U11 Std @ CS Marseille Provence HB 2 (10-23)
+UID:smuc-2825233@suivi-matchs
+DTSTAMP:20261223T232817Z
+DTSTART:20270321T090000Z
+DTEND:20270321T103000Z
+SUMMARY:SMUC U11 Std vs Sud Action Marseille
 LOCATION:GYMNASE DES CAILLOLS\, 66  RUE DE LA SARIETTE\, 13012 MARSEILLE 12e
-URL:https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u11-masculins-departemental-33245/poule-196390/rencontre-2721003/
+URL:https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u11-mixtes-departemental-33245/poule-204201/rencontre-2825233/
 END:VEVENT
 BEGIN:VEVENT
-UID:smuc-2721006@suivi-matchs
-DTSTAMP:20261223T165435Z
-DTSTART:20261129T080000Z
-DTEND:20261129T093000Z
-SUMMARY:SMUC U11 Std @ Sud Action Marseille (20-14)
-LOCATION:BOCAGE\, ALLEE PIERRE DE COUBERTIN\, 13380 PLAN DE CUQUES
-URL:https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u11-masculins-departemental-33245/poule-196390/rencontre-2721006/
-END:VEVENT
-BEGIN:VEVENT
-UID:smuc-2721009@suivi-matchs
-DTSTAMP:20261223T165435Z
-DTSTART:20261205T130000Z
-DTEND:20261205T143000Z
-SUMMARY:SMUC U11 Std vs Cadolive Bassin Minier (13-26)
-LOCATION:
-URL:https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u11-masculins-departemental-33245/poule-196390/rencontre-2721009/
-END:VEVENT
-BEGIN:VEVENT
-UID:smuc-2721010@suivi-matchs
-DTSTAMP:20261223T165435Z
-DTSTART:20261205T130000Z
-DTEND:20261205T143000Z
-SUMMARY:SMUC U11 Std vs Allauch (17-21)
-LOCATION:
-URL:https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u11-masculins-departemental-33245/poule-196390/rencontre-2721010/
+UID:smuc-2825235@suivi-matchs
+DTSTAMP:20261223T232817Z
+DTSTART:20270321T090000Z
+DTEND:20270321T103000Z
+SUMMARY:SMUC U11 Std vs Cauz
+LOCATION:GYMNASE DES CAILLOLS\, 66  RUE DE LA SARIETTE\, 13012 MARSEILLE 12e
+URL:https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u11-mixtes-departemental-33245/poule-204201/rencontre-2825235/
 END:VEVENT
 END:VCALENDAR
