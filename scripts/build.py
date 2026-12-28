@@ -915,7 +915,7 @@ def build_hub(teams_data, venues, meta, out):
                 nx = '<span class="t-next"><b>Pas de match programmé</b></span>'
             ls = ""
             if last:
-                ls = f'<span class="t-last"><span>Dernier, {"à domicile" if last["home"] else "à l\'extérieur"}</span>{chip(last, "score-inline")}</span>'
+                ls = f'<span class="t-last"><span>Dernier, {"à domicile" if last["home"] else "à l\'extérieur"}</span><span class="t-res t-res-{last['result']}">{ {"V": "Gagné", "D": "Perdu", "N": "Nul"}.get(last["result"], "")}</span>{chip(last, "score-inline")}</span>'
             tiles.append(f'<li class="tile pick-row"><a class="pick" href="{t["slug"]}/" data-pick="{t["slug"]}">'
                          f'<span class="t-head"><span class="t-lvl">{e(lvl)}</span>{rank}</span>{nx}{ls}</a>'
                          f'{fav_button(t["slug"], t["name"])}</li>')

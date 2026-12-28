@@ -392,3 +392,9 @@ body:has(.coach) { max-width: 960px; }
 .tile .t-lvl, .tile .t-next { overflow-wrap: anywhere; hyphens: auto; }
 .tile { display: flex; }
 .tile .pick { flex: 1; height: 100%; }
+
+/* résultat en toutes lettres sur les tuiles de l'accueil */
+.t-last { flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: 8px; }
+.t-last > span:first-child { flex-basis: 100%; }
+.t-res { font: 800 16px var(--cond); color: var(--ink); }
+.t-res-D, .t-res-N { color: var(--muted); }

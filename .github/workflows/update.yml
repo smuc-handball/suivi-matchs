@@ -2,9 +2,11 @@ name: Mise à jour quotidienne
 
 on:
   schedule:
-    # GitHub ne connaît que l'heure UTC : on planifie 16h et 17h UTC,
-    # et l'étape « heure » ne garde que le passage qui tombe à 18h à Paris
-    # (17h UTC en hiver, 16h UTC en été).
+    # GitHub ne connaît que l'heure UTC, et ses tâches planifiées partent souvent
+    # avec plusieurs heures de retard. La mise à jour principale est lancée vers
+    # 17h50 par une tâche planifiée Claude (workflow_dispatch) ; ce passage-ci sert
+    # de rattrapage : il ne travaille que s'il est 18h passées à Paris et qu'aucune
+    # collecte complète n'a eu lieu aujourd'hui (data/meta.json).
     - cron: "0 16,17 * * *"
   workflow_dispatch: {}   # bouton « Run workflow » pour lancer à la main
 
@@ -20,19 +22,23 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - uses: actions/checkout@v5
+
       - name: Heure de Paris
         id: clock
         run: |
           h=$(TZ=Europe/Paris date +%H)
-          echo "Il est ${h}h à Paris"
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$h" = "18" ]; then
+          today=$(TZ=Europe/Paris date +%F)
+          last=$(python3 -c "import json,datetime as d,zoneinfo as z;s=json.load(open('data/meta.json')).get('last_success');print(d.datetime.fromisoformat(s).astimezone(z.ZoneInfo('Europe/Paris')).date() if s else '')")
+          echo "Il est ${h}h à Paris ; dernière collecte complète : ${last:-jamais}"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          elif [ "$h" -ge 18 ] && [ "$last" != "$today" ]; then
+            echo "Rattrapage : pas encore de collecte complète aujourd'hui."
             echo "go=true" >> "$GITHUB_OUTPUT"
           else
             echo "go=false" >> "$GITHUB_OUTPUT"
           fi
-
-      - uses: actions/checkout@v5
-        if: steps.clock.outputs.go == 'true'
 
       - uses: actions/setup-python@v6
         if: steps.clock.outputs.go == 'true'
