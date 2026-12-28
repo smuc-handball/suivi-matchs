@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Dit quelles équipes ont un match qui vient de se terminer sans score connu.
 
-Fenêtre : de 1h45 à 6h après le coup d'envoi. Dès que le score est publié par
+Fenêtre : de 1h15 à 6h après le coup d'envoi (un match se termine 1h à 1h20 après le coup d'envoi selon l'âge). Dès que le score est publié par
 la FFHandball, l'équipe sort de la liste : on n'interroge plus pour rien.
 Écrit la liste (séparée par des virgules) sur la sortie standard, vide sinon.
 """
@@ -24,7 +24,7 @@ for t in cfg["teams"]:
         if m["result"] or not m["date"]:
             continue
         start = datetime.fromisoformat(m["date"])
-        if start + timedelta(hours=1, minutes=45) <= now <= start + timedelta(hours=6):
+        if start + timedelta(hours=1, minutes=15) <= now <= start + timedelta(hours=6):
             slugs.append(t["slug"])
             break
 print(",".join(slugs))

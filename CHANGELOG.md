@@ -4,6 +4,7 @@
 - Accueil : les tuiles prennent la hauteur de leur contenu (plus de grands blancs sur les tuiles U9 et U11).
 - Accueil : résultat du dernier match écrit en toutes lettres (Gagné, Perdu, Nul) devant le score.
 - Mise à jour quotidienne : le passage automatique de GitHub (souvent en retard de plusieurs heures) sert de rattrapage s'il n'y a pas eu de collecte complète dans la journée.
+- Fin de match : surveillance dès 1h15 après le coup d'envoi (au lieu de 1h45), et déclenchements supplémentaires le week-end (12h52, 15h52, 18h52, 21h52).
 - Workflows GitHub : actions/checkout v5 et setup-python v6 (fin de Node.js 20).
 
 ## V2.2 (20 déc. 2026)
