@@ -1,8 +1,13 @@
 # Historique
 
+## V2.3 (28 déc. 2026)
+- Accueil : les tuiles prennent la hauteur de leur contenu (plus de grands blancs sur les tuiles U9 et U11).
+- Workflows GitHub : actions/checkout v5 et setup-python v6 (fin de Node.js 20).
+
 ## V2.2 (20 déc. 2026)
 - Accueil : titre « Carnet de saison », en-tête compact, favori sur fond clair.
 - Scores dans l'ordre officiel partout (l'équipe qui reçoit d'abord), gagnant en noir ou souligné.
+- Retour des seniors (N3, Honneur Territorial, 1re Division) sur le site public : pages et récits.
 - Nouvelles équipes : U11 Standard (championnat classé), U11 Confirmés, U11 Débutants et U9 (plateaux : date, lieu, adversaires, scores quand ils sont publiés).
 
 ## V2.1 (20 décembre 2026, après-midi)

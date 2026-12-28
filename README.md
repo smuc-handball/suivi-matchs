@@ -41,7 +41,7 @@ FFHandball ──(1x/jour à 18h, GitHub Actions)──> scripts/fetch.py ──
 | `data/` | Données collectées (une fiche par équipe, salles en cache, `meta.json`) |
 | `.github/workflows/update.yml` | La tâche planifiée quotidienne |
 
-**Frugalité** : environ 9 requêtes par jour vers la FFHandball (1 page par catégorie, qui contient tous les matchs du club, et 1 page de classement par équipe). Les adresses des salles sont mises en cache. Il n'y a aucun appel à une IA : la tâche ne consomme aucun crédit API, et GitHub Actions est gratuit pour un dépôt public.
+**Frugalité** : une trentaine de requêtes par jour vers la FFHandball (1 page par compétition, qui contient tous les matchs du club, et 1 page de classement par équipe), plus les feuilles de match des matchs tout juste joués. Les adresses des salles sont mises en cache. Il n'y a aucun appel à une IA : la tâche ne consomme aucun crédit API, et GitHub Actions est gratuit pour un dépôt public.
 
 **Fiabilité** :
 - si la FFHandball ne répond pas pour une équipe, ses dernières données sont conservées et les autres équipes sont quand même mises à jour ;
@@ -67,6 +67,6 @@ python3 -m http.server   # puis ouvrir http://localhost:8000
 
 ## Feuille de route
 
-Voir [CHANGELOG.md](CHANGELOG.md) pour l'historique. Prochaine étape (V2) : déclencher aussi une mise à jour à la fin de chaque match, pour que « prochain match » et le score soient à jour sans attendre 18h.
+Voir [CHANGELOG.md](CHANGELOG.md) pour l'historique. À évaluer mi-janvier 2027 : le délai réel de publication des scores par la FFHandball après les matchs, pour ajuster la mise à jour en fin de match.
 
 Données issues de ffhandball.fr. Compilation non officielle.
