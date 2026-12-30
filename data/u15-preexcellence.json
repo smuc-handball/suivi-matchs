@@ -598,6 +598,25 @@
    "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u15-masculins-departementale-32727/poule-196328/rencontre-2719604/"
   },
   {
+   "id": "2719607",
+   "date": "2027-02-13T16:00:00+01:00",
+   "journee": 13,
+   "phase": "U15 MASCULINS PRE EXCELLENCE 13",
+   "poule": "POULE UNIQUE",
+   "main": true,
+   "home": false,
+   "opponent": "PAYS AUBAGNE HANDBALL AGGLOMERATION 1",
+   "opponent_logo": "https://media-logos-clubs.ffhandball.fr/128/2025-07-03-e12be4af-13d8-4ac1-9044-977648d7e24d.webp",
+   "score_us": null,
+   "score_them": null,
+   "result": null,
+   "ht_us": null,
+   "ht_them": null,
+   "venue": "6957",
+   "fdm": "WAGWHTD",
+   "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u15-masculins-departementale-32727/poule-196328/rencontre-2719607/"
+  },
+  {
    "id": "2719616",
    "date": "2027-03-14T11:00:00+01:00",
    "journee": 14,
@@ -615,25 +634,6 @@
    "venue": "2687",
    "fdm": "WAGWHTM",
    "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u15-masculins-departementale-32727/poule-196328/rencontre-2719616/"
-  },
-  {
-   "id": "2719607",
-   "date": null,
-   "journee": 13,
-   "phase": "U15 MASCULINS PRE EXCELLENCE 13",
-   "poule": "POULE UNIQUE",
-   "main": true,
-   "home": false,
-   "opponent": "PAYS AUBAGNE HANDBALL AGGLOMERATION 1",
-   "opponent_logo": "https://media-logos-clubs.ffhandball.fr/128/2025-07-03-e12be4af-13d8-4ac1-9044-977648d7e24d.webp",
-   "score_us": null,
-   "score_them": null,
-   "result": null,
-   "ht_us": null,
-   "ht_them": null,
-   "venue": null,
-   "fdm": "WAGWHTD",
-   "url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u15-masculins-departementale-32727/poule-196328/rencontre-2719607/"
   },
   {
    "id": "2719617",
